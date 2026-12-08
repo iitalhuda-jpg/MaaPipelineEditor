@@ -16,7 +16,7 @@ export const recoFieldSchema: Record<string, FieldType> = {
     key: "roi_offset",
     type: FieldTypeEnum.XYWH,
     default: [0, 0, 0, 0],
-    desc: "في أساس roi، انتقال إضافي ثم作为 نطاق، चार القيم تُضاف بشكل منفصل. اختياري، الافتراضي [0, 0, 0, 0] .",
+    desc: "في أساس roi، انتقال إضافي ثم كـ نطاق، चार القيم تُضاف بشكل منفصل. اختياري، الافتراضي [0, 0, 0, 0] .",
   },
   index: {
     key: "index",
