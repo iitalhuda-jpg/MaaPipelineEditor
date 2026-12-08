@@ -8,33 +8,21 @@ function createMemoryStorage(): Storage {
   const storage = Object.create(
     typeof Storage !== "undefined" ? Storage.prototype : Object.prototype,
   ) as Storage;
-  Object.defineProperties(storage, {
-    length: { get: () => data.size, configurable: true },
-    clear: { value: () => data.clear(), configurable: true, writable: true },
-    getItem: {
-      value: (key: string) => (data.has(key) ? data.get(key)! : null),
-      configurable: true,
-      writable: true,
-    },
-    key: {
-      value: (index: number) => Array.from(data.keys())[index] ?? null,
-      configurable: true,
-      writable: true,
-    },
-    removeItem: {
-      value: (key: string) => void data.delete(key),
-      configurable: true,
-      writable: true,
-    },
-    setItem: {
-      value: (key: string, value: string) => void data.set(String(key), String(value)),
-      configurable: true,
-      writable: true,
-    },
-  });
+  Object.defineProperty(storage, "__data", { value: data, enumerable: false });
   return storage;
 }
 
+if (typeof Storage !== "undefined" && !("__mpeShim" in Storage.prototype)) {
+  Object.defineProperty(Storage.prototype, "__mpeShim", { value: true });
+  const dataOf = (self: Storage) => (self as unknown as { __data?: Map<string, string> }).__data;
+  Object.defineProperties(Storage.prototype, {
+    getItem: { value(this: Storage, key: string) { const d = dataOf(this); return d && d.has(key) ? d.get(key)! : null; }, configurable: true, writable: true },
+    setItem: { value(this: Storage, key: string, value: string) { dataOf(this)?.set(String(key), String(value)); }, configurable: true, writable: true },
+    removeItem: { value(this: Storage, key: string) { dataOf(this)?.delete(key); }, configurable: true, writable: true },
+    clear: { value(this: Storage) { dataOf(this)?.clear(); }, configurable: true, writable: true },
+    key: { value(this: Storage, index: number) { return Array.from(dataOf(this)?.keys() ?? [])[index] ?? null; }, configurable: true, writable: true },
+  });
+}
 for (const name of ["localStorage", "sessionStorage"] as const) {
   let usable = false;
   try {
