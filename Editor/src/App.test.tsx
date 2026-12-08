@@ -233,7 +233,7 @@ describe("App startup", () => {
     ).toHaveBeenCalledOnce();
 
     expect(startupMocks.updateBootScreen).toHaveBeenCalledWith({
-      detail: "جارٍ استعادة محتوى آخر جلسة تعديل",
+      detail: "جارٍ استعادة محتوى آخر جلسة تحرير",
       progress: 72,
     });
     expect(startupMocks.finishBootScreenWhenReady).not.toHaveBeenCalled();
@@ -244,7 +244,7 @@ describe("App startup", () => {
     });
 
     expect(startupMocks.finishBootScreenWhenReady).toHaveBeenCalledWith({
-      detail: "جارٍ عرض لوحة آخر جلسة تعديل",
+      detail: "جارٍ عرض لوحة آخر جلسة تحرير",
     });
     view.unmount();
     expect(startupMocks.disposeLocalBridgeConnection).toHaveBeenCalledOnce();

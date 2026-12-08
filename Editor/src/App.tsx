@@ -201,7 +201,7 @@ function App() {
         startupContentTask = loadFromShareUrl().then(() => "shared");
       } else {
         updateBootScreen({
-          detail: "جارٍ preparar مساحة عمل المحرر",
+          detail: "جارٍ تجهيز مساحة عمل المحرر",
           progress: 82,
         });
         startupContentTask = Promise.resolve("workspace");
