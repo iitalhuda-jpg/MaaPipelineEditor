@@ -53,13 +53,13 @@ describe("调试悬浮状态条", () => {
   it("历史会话不会唤起状态条，关闭面板的实时运行仍可停止和打开详情", () => {
     const stop = vi.fn();
     render(<DebugRunIsland stopPending={false} onStop={stop} />);
-    expect(screen.queryByRole("button", { name: "打开调试面板" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "فتح لوحة التصحيح" })).toBeNull();
     act(() => startRun());
     expect(screen.getByText("入口节点")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /停.*止/ }));
+    fireEvent.click(screen.getByRole("button", { name: /إيقاف/ }));
     expect(stop).toHaveBeenCalledOnce();
     expect(useDebugSessionStore.getState().modalOpen).toBe(false);
-    fireEvent.click(screen.getByRole("button", { name: "打开调试面板" }));
+    fireEvent.click(screen.getByRole("button", { name: "فتح لوحة التصحيح" }));
     expect(useDebugSessionStore.getState().activePanel).toBe("overview");
     expect(useDebugSessionStore.getState().modalOpen).toBe(true);
   });
@@ -68,7 +68,7 @@ describe("调试悬浮状态条", () => {
     startRun();
     render(<DebugRunIsland stopPending={false} onStop={vi.fn()} />);
     act(() => useDebugSessionStore.getState().setSessionSnapshot({ ...session, status: "completed" }));
-    expect(screen.getByText("已完成")).toBeInTheDocument();
+    expect(screen.getByText("اكتمل")).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(3100));
     act(() => startRun("run-2"));
     act(() => vi.advanceTimersByTime(5000));
@@ -81,16 +81,16 @@ describe("调试悬浮状态条", () => {
     startRun();
     render(<DebugRunIsland stopPending={false} onStop={vi.fn()} />);
     act(() => useDebugTraceStore.setState({ displaySessions: [{ id: "live-session:run-1", sessionId: "live-session", runId: "run-1", status: "stopped", firstSeq: 1, lastSeq: 2, eventCount: 2 }] }));
-    expect(screen.getByText("已停止")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /^停.*止$/ })).toBeNull();
+    expect(screen.getByText("تم الإيقاف")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^إيقاف$/ })).toBeNull();
     act(() => vi.advanceTimersByTime(4999));
-    expect(screen.getByText("已停止")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "打开调试面板" }).closest('[data-terminal]')).toHaveAttribute("data-exiting", "false");
+    expect(screen.getByText("تم الإيقاف")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "فتح لوحة التصحيح" }).closest('[data-terminal]')).toHaveAttribute("data-exiting", "false");
     act(() => vi.advanceTimersByTime(241));
-    expect(screen.getByText("已停止")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "打开调试面板" }).closest('[data-terminal]')).toHaveAttribute("data-exiting", "true");
+    expect(screen.getByText("تم الإيقاف")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "فتح لوحة التصحيح" }).closest('[data-terminal]')).toHaveAttribute("data-exiting", "true");
     act(() => vi.advanceTimersByTime(240));
-    expect(screen.queryByText("已停止")).toBeNull();
+    expect(screen.queryByText("تم الإيقاف")).toBeNull();
   });
 
   it("停止超过十秒提供恢复入口，保留真实状态，晚到的完成结果移除入口", () => {
@@ -99,26 +99,26 @@ describe("调试悬浮状态条", () => {
     render(<DebugRunIsland stopPending={false} onStop={vi.fn()} />);
     act(() => useDebugSessionStore.getState().setSessionSnapshot({ ...session, status: "stopping" }));
     act(() => vi.advanceTimersByTime(9750));
-    expect(screen.queryByRole("button", { name: "打开环境管理" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "فتح إدارة البيئة" })).toBeNull();
     act(() => vi.advanceTimersByTime(500));
-    expect(screen.getByText("停止尚未完成")).toBeInTheDocument();
+    expect(screen.getByText("لم يكتمل الإيقاف بعد")).toBeInTheDocument();
     expect(useDebugSessionStore.getState().session?.status).toBe("stopping");
     expect(debugProtocolClient.stopRun).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "打开环境管理" }));
+    fireEvent.click(screen.getByRole("button", { name: "فتح إدارة البيئة" }));
     expect(desktop.invoke).toHaveBeenCalledWith("desktop_open_recovery");
     act(() => useDebugSessionStore.getState().setSessionSnapshot({ ...session, status: "completed" }));
-    expect(screen.queryByRole("button", { name: "打开环境管理" })).toBeNull();
-    expect(screen.getByText("已完成")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "فتح إدارة البيئة" })).toBeNull();
+    expect(screen.getByText("اكتمل")).toBeInTheDocument();
   });
 
   it("网页模式停止超时展示恢复指引，断线后清除", () => {
     startRun();
     render(<DebugRunIsland stopPending={true} onStop={vi.fn()} />);
     act(() => vi.advanceTimersByTime(10250));
-    expect(screen.getByRole("button", { name: "恢复指引" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "إرشادات الاستعادة" })).toBeInTheDocument();
     expect(desktop.invoke).not.toHaveBeenCalled();
     act(() => useDebugSessionStore.getState().resetForConnectionLoss());
-    expect(screen.queryByRole("button", { name: "恢复指引" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "إرشادات الاستعادة" })).toBeNull();
   });
 
   it("展开显示轮次和候选，结束后保持详情直到收起", () => {
@@ -129,28 +129,28 @@ describe("调试悬浮状态条", () => {
     ]);
     render(<DebugRunIsland stopPending={false} onStop={vi.fn()} />);
     expect(screen.getByText("识别下一步")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "展开当前阶段详情" }));
+    fireEvent.click(screen.getByRole("button", { name: "توسيع تفاصيل المرحلة الحالية" }));
     expect(screen.getByText("候选A")).toBeInTheDocument();
     expect(screen.getByText("本轮尝试")).toBeInTheDocument();
     act(() => useDebugSessionStore.getState().setSessionSnapshot({ ...session, status: "completed" }));
     act(() => vi.advanceTimersByTime(10000));
-    expect(screen.getByText("已完成")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "收起当前阶段详情" }));
+    expect(screen.getByText("اكتمل")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "طي تفاصيل المرحلة الحالية" }));
     act(() => vi.advanceTimersByTime(5500));
-    expect(screen.queryByText("已完成")).toBeNull();
+    expect(screen.queryByText("اكتمل")).toBeNull();
   });
 
   it("失败结果悬停时暂停收起，离开后重新计时", () => {
     startRun();
     render(<DebugRunIsland stopPending={false} onStop={vi.fn()} />);
     act(() => useDebugSessionStore.getState().setSessionSnapshot({ ...session, status: "failed" }));
-    const island = screen.getByRole("button", { name: "打开调试面板" }).closest('[data-terminal]')!;
+    const island = screen.getByRole("button", { name: "فتح لوحة التصحيح" }).closest('[data-terminal]')!;
     fireEvent.mouseEnter(island);
     act(() => vi.advanceTimersByTime(15000));
-    expect(screen.getByText("执行失败")).toBeInTheDocument();
+    expect(screen.getByText("فشل التنفيذ")).toBeInTheDocument();
     fireEvent.mouseLeave(island);
     act(() => vi.advanceTimersByTime(5500));
-    expect(screen.queryByText("执行失败")).toBeNull();
+    expect(screen.queryByText("فشل التنفيذ")).toBeNull();
   });
 
   it("没有新事件时搜索计时继续，轮次不会随计时刷新增加", () => {

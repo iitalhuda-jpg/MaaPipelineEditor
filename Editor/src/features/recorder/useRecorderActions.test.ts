@@ -33,7 +33,7 @@ beforeEach(() => {
     connectionStatus: "connected",
   });
   const step = newStep();
-  step.config.expected = "开始";
+  step.config.expected = "بدء";
   step.frame = { image: "before", width: 800, height: 600, controllerId: "device" };
   useRecorderStore.getState().appendCapture(step);
 });
@@ -75,7 +75,7 @@ it("keeps recorded steps and the canvas intact when template saving fails", asyn
   step.config.templateImage = "template";
   useRecorderStore.setState({ steps: [step], current: step, resourcePath: "resource" });
   const before = useFlowStore.getState().nodes;
-  io.saveAssets.mockResolvedValue({ success: false, error: "写入失败" });
+  io.saveAssets.mockResolvedValue({ success: false, error: "فشل في الكتابة" });
   const { result } = renderHook(() => useRecorderActions());
   await act(() => result.current.generate());
   expect(useRecorderStore.getState().steps).toEqual([step]);

@@ -89,7 +89,7 @@ class MermaidRenderBoundary extends Component<
     if (!this.state.failed) return this.props.children;
     return (
       <div className={style.mermaidFallback} role="alert">
-        <span>流程图渲染失败，已显示源码。</span>
+        <span>فشل عرض المخطط، تم عرض المصدر.</span>
         <pre>
           <code>{this.props.source}</code>
         </pre>
@@ -109,7 +109,7 @@ function MarkdownCode({
   if (block && isMermaidLanguage(lang) && streamStatus === "done") {
     const source = reactNodeToText(children).replace(/\n$/, "");
     return (
-      <section className={style.mermaidBlock} aria-label="Mermaid 流程图">
+      <section className={style.mermaidBlock} aria-label="مخطط Mermaid">
         <MermaidRenderBoundary key={source} source={source}>
           <Mermaid
             config={mermaidConfig}

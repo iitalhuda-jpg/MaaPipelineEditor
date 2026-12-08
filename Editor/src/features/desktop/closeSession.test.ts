@@ -71,8 +71,8 @@ describe("desktop close handshake", () => {
     try {
       requestClose();
       expect(mocks.confirm).toHaveBeenCalledTimes(1);
-      expect(mocks.confirm.mock.calls[0][0].content).toContain("未保存草稿");
-      expect(mocks.confirm.mock.calls[0][0].okText).toBe("放弃 PI 草稿并退出");
+      expect(mocks.confirm.mock.calls[0][0].content).toContain("مسودة غير محفوظة");
+      expect(mocks.confirm.mock.calls[0][0].okText).toBe("تخلي عن مسودة PI والخروج");
       expect(mocks.invoke).not.toHaveBeenCalledWith("desktop_reply", { accept: true });
       await mocks.confirm.mock.calls[0][0].onCancel();
       expect(mocks.invoke).toHaveBeenCalledWith("desktop_reply", { accept: false });

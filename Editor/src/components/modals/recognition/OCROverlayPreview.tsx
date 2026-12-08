@@ -16,9 +16,9 @@ export function OCROverlayPreview({ screenshot, result }: {
     const overlays: DebugImageOverlay[] = [];
     const groups: DebugImageOverlayGroup[] = [];
     for (const group of [
-      { key: "all", label: "原始结果", boxes: result.all ?? [] },
-      { key: "filtered", label: "过滤后结果", boxes: result.filtered ?? [] },
-      { key: "best", label: "最终命中", boxes: result.best ? [result.best] : [] },
+      { key: "all", label: "النتائج الأصلية", boxes: result.all ?? [] },
+      { key: "filtered", label: "النتائج بعد التصفية", boxes: result.filtered ?? [] },
+      { key: "best", label: "النتيجة النهائية", boxes: result.best ? [result.best] : [] },
     ]) {
       // 未命中时从原始候选框开始，避免默认选中空的 filtered 分组。
       if (group.boxes.length === 0) continue;
@@ -38,11 +38,11 @@ export function OCROverlayPreview({ screenshot, result }: {
   }, [result]);
 
   return <DebugImageViewer
-    alt="文字识别验证辅助框"
+    alt="إطار مساعد للتحقق من التعرف على النص"
     src={screenshot}
     overlays={overlays}
     overlayGroups={groups}
-    renderTrigger={(openPreview) => <Button aria-label="辅助框" size="small" icon={<BorderOutlined aria-hidden />}
-      onClick={openPreview}>辅助框</Button>}
+    renderTrigger={(openPreview) => <Button aria-label="إطار مساعد" size="small" icon={<BorderOutlined aria-hidden />}
+      onClick={openPreview}>إطار مساعد</Button>}
   />;
 }

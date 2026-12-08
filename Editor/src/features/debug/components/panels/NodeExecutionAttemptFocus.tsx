@@ -106,12 +106,12 @@ export function NodeExecutionAttemptFocus({
 
   return (
     <Space orientation="vertical" size={12} style={{ width: "100%" }}>
-      <DebugSection title="单次识别 / 动作">
+      <DebugSection title="تعرف / إجراء واحد">
         {attempts.length === 0 || !selectedAttempt ? (
           <Text type="secondary">
             {detailMode === "compact"
-              ? "当前记录暂无成功 / 失败 attempt。"
-              : "当前记录没有可选择的识别或动作 attempt。"}
+              ? "لا توجد محاولات ناجحة أو فاشلة لهذا السجل."
+              : "لا توجد محاولات تعرف أو إجراء قابلة للاختيار لهذا السجل."}
           </Text>
         ) : (
           <Space orientation="vertical" size={10} style={{ width: "100%" }}>
@@ -167,7 +167,7 @@ function AttemptListItem({
         }}
       >
         <Space wrap size={4}>
-          <Text strong>{attempt.kind === "recognition" ? "识别" : "动作"}</Text>
+          <Text strong>{attempt.kind === "recognition" ? "تعرف" : "إجراء"}</Text>
           <Tag>
             #{attempt.firstSeq}
             {attempt.lastSeq !== attempt.firstSeq ? `-${attempt.lastSeq}` : ""}
@@ -186,8 +186,8 @@ function AttemptListItem({
               {attempt.success ? "success" : "failed"}
             </Tag>
           )}
-          {attempt.detailRefs.length > 0 && <Tag color="purple">详情</Tag>}
-          {attempt.screenshotRefs.length > 0 && <Tag color="cyan">图像</Tag>}
+          {attempt.detailRefs.length > 0 && <Tag color="purple">تفاصيل</Tag>}
+          {attempt.screenshotRefs.length > 0 && <Tag color="cyan">صورة</Tag>}
           {attempt.sourceNextOwnerLabel && (
             <Tag color="geekblue">
               来源 {attempt.sourceNextOwnerLabel} NextList
@@ -247,7 +247,7 @@ function AttemptSummary({
   return (
     <Space orientation="vertical" size={8} style={{ width: "100%" }}>
       <Space wrap size={4}>
-        <Tag>{attempt.kind === "recognition" ? "识别 attempt" : "动作 attempt"}</Tag>
+        <Tag>{attempt.kind === "recognition" ? "محاولة تعرف" : "محاولة إجراء"}</Tag>
         <Tag>
           seq {attempt.firstSeq}
           {attempt.lastSeq !== attempt.firstSeq ? `-${attempt.lastSeq}` : ""}
@@ -305,17 +305,17 @@ function AttemptArtifactActions({
   return (
     <DebugArtifactSelector
       box={selectedAttemptBox}
-      emptyText="该 attempt 没有 artifact 引用。"
+      emptyText="لا توجد مراجع مخرجات لهذه المحاولة."
       groups={[
         {
-          title: "详情 JSON",
+          title: "تفاصيل JSON",
           refs: attempt.detailRefs.map((ref) => ({
             ref,
-            label: "详情 JSON",
+            label: "تفاصيل JSON",
           })),
         },
         {
-          title: "图像",
+          title: "صورة",
           refs: imageRefs.map((item) => ({
             ref: item.ref,
             label: item.label,
@@ -334,7 +334,7 @@ function refsToScreenshotImageRefs(refs: string[]): DebugDetailImageRef[] {
   return refs.map((ref) => ({
     ref,
     kind: "screenshot",
-    label: "图像",
+    label: "صورة",
   }));
 }
 
@@ -374,7 +374,7 @@ function collectAttemptDerivedImageRefs(
     refs.push({
       ref: attempt.rawImageRef,
       kind: "raw",
-      label: "原图",
+      label: "الصورة الأصلية",
     });
   }
   for (const [index, ref] of attempt.drawImageRefs.entries()) {
@@ -383,7 +383,7 @@ function collectAttemptDerivedImageRefs(
     refs.push({
       ref,
       kind: "draw",
-      label: attempt.drawImageRefs.length > 1 ? `绘制图 ${index + 1}` : "绘制图",
+      label: attempt.drawImageRefs.length > 1 ? `صورة الرسم ${index + 1}` : "صورة الرسم",
     });
   }
 

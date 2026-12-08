@@ -56,7 +56,7 @@ export function AnchorReferenceList({
             key={node.id}
             type="button"
             className={itemClassName}
-            aria-label={`跳转到节点 ${node.label}`}
+            aria-label={`الانتقال إلى العقدة ${node.label}`}
             onClick={() => onNavigate(node)}
           >
             <ReferenceDetails node={node} />

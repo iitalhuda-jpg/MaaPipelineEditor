@@ -37,15 +37,15 @@ describe("DebugSetupChecks", () => {
     const controller = makeController("error");
     render(<DebugSetupChecks controller={controller} compact />);
     expect(screen.getByText("1 个错误 · 0 个警告")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "查看调试配置与检查结果" }));
+    fireEvent.click(screen.getByRole("button", { name: "عرض إعدادات التصحيح ونتائج الفحص" }));
     expect(controller.handlePanelClick).toHaveBeenCalledWith("setup");
   });
 
   it("shows warnings without describing a passed preflight as blocked", () => {
     render(<DebugSetupChecks controller={makeController("ready")} />);
-    expect(screen.getByText("调试检查通过")).toBeTruthy();
+    expect(screen.getByText("فحص التصحيح ناجح")).toBeTruthy();
     expect(screen.getByText("0 个错误 · 1 个警告")).toBeTruthy();
-    expect(screen.getByText(/警告不会阻止调试/)).toBeTruthy();
+    expect(screen.getByText(/التحذيرات لا تمنع التصحيح/)).toBeTruthy();
   });
 
   it("allows static checks to pass without a device while keeping the run readiness guard", () => {
@@ -58,7 +58,7 @@ describe("DebugSetupChecks", () => {
     expect(controller.debugReadiness.ready).toBe(false);
     expect(selectSetupChecks(controller).ready).toBe(true);
     render(<DebugSetupChecks controller={controller} />);
-    expect(screen.getByText("调试检查通过")).toBeTruthy();
+    expect(screen.getByText("فحص التصحيح ناجح")).toBeTruthy();
     expect(screen.getByText("0 个错误 · 1 个警告")).toBeTruthy();
     expect(screen.queryByText(/设备未连接/)).toBeNull();
     expect(screen.queryByText("控制器与设备")).toBeNull();
@@ -68,7 +68,7 @@ describe("DebugSetupChecks", () => {
   it("hides results from the previous check while checking again", () => {
     render(<DebugSetupChecks controller={makeController("checking")} />);
     expect(screen.queryByText("缺失图片 TODO.png")).toBeNull();
-    expect(screen.getByText("正在检查调试准备状态")).toBeTruthy();
+    expect(screen.getByText("جارٍ التحقق من جاهزية التصحيح")).toBeTruthy();
   });
 
   it("uses the full check once and keeps graph errors beside resource errors", () => {
@@ -97,7 +97,7 @@ describe("DebugSetupChecks", () => {
     const controller = makeController("ready");
     controller.resourceHealthRequest = {} as DebugModalController["resourceHealthRequest"];
     render(<DebugSetupChecks controller={controller} />);
-    fireEvent.click(screen.getByRole("button", { name: /重新检查/ }));
+    fireEvent.click(screen.getByRole("button", { name: /إعادة الفحص/ }));
     expect(controller.requestResourcePreflight).toHaveBeenCalledOnce();
     expect(controller.requestResourceHealth).toHaveBeenCalledOnce();
   });

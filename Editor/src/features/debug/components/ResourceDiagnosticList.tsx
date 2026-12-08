@@ -15,20 +15,20 @@ export function getResourceDiagnosticTitle(diagnostic: DebugDiagnostic): string 
     if (diagnostic.code === "debug.resource.pipeline_image_missing") return `图片「${target}」不存在`;
   }
   const titles: Record<string, string> = {
-    "debug.resource.load_failed": "资源包加载失败",
-    "debug.resource.load_skipped": "资源包尚未加载",
-    "debug.resource.load_unavailable": "MaaFW 尚未初始化",
-    "debug.resource.pipeline_json_invalid": "Pipeline 文件格式错误",
-    "debug.resource.pipeline_node_name_duplicate": "Pipeline 节点名称重复",
-    "debug.resource.pipeline_node_missing": "引用的节点不存在",
-    "debug.resource.pipeline_image_missing": "引用的图片不存在",
-    "debug.resource.pipeline_image_dynamic": "图片需要在运行时提供",
-    "debug.resource.pipeline_image_unreadable": "无法检查图片文件",
-    "debug.resource.pipeline_image_path_separator": "图片路径存在跨平台风险",
-    "debug.graph.empty": "当前没有可检查的流程",
-    "debug.resolver.runtime_duplicate": "运行时节点来源不明确",
-    "debug.resolver.edge_target_unknown": "快照中未找到连线终点",
-    "debug.target.not_in_resolver": "调试目标无法映射到运行节点",
+    "debug.resource.load_failed": "فشل تحميل حزمة الموارد",
+    "debug.resource.load_skipped": "لم يتم تحميل حزمة الموارد بعد",
+    "debug.resource.load_unavailable": "لم تتم تهيئة MaaFW بعد",
+    "debug.resource.pipeline_json_invalid": "صيغة ملف Pipeline غير صحيحة",
+    "debug.resource.pipeline_node_name_duplicate": "اسم عقدة Pipeline مكرر",
+    "debug.resource.pipeline_node_missing": "العقدة المشار إليها غير موجودة",
+    "debug.resource.pipeline_image_missing": "الصورة المشار إليها غير موجودة",
+    "debug.resource.pipeline_image_dynamic": "الصورة يجب توفيرها أثناء التشغيل",
+    "debug.resource.pipeline_image_unreadable": "تعذر فحص ملف الصورة",
+    "debug.resource.pipeline_image_path_separator": "مسار الصورة قد يسبب مشكلات بين المنصات",
+    "debug.graph.empty": "لا يوجد مسار يمكن فحصه حاليًا",
+    "debug.resolver.runtime_duplicate": "مصدر عقدة وقت التشغيل غير واضح",
+    "debug.resolver.edge_target_unknown": "لم يتم العثور على نهاية الوصلة في اللقطة",
+    "debug.target.not_in_resolver": "لا يمكن ربط هدف التصحيح بعقدة وقت التشغيل",
   };
   return titles[diagnostic.code] ?? (diagnostic.message.length > 60 ? `${diagnostic.message.slice(0, 60)}…` : diagnostic.message);
 }
@@ -55,14 +55,14 @@ function DiagnosticRow({ diagnostics, focusFile, focusNode }: ResourceDiagnostic
   const location = (item: DebugDiagnostic) => {
     const line = item.data?.line;
     const column = item.data?.column;
-    return typeof line === "number" ? `L${line}${typeof column === "number" ? `:${column}` : ""}` : "打开文件";
+    return typeof line === "number" ? `L${line}${typeof column === "number" ? `:${column}` : ""}` : "فتح الملف";
   };
 
   return (
     <li className={styles.item}>
       <div className={styles.row}>
         <Text type={diagnostic.severity === "error" ? "danger" : diagnostic.severity === "warning" ? "warning" : "secondary"}>
-          {diagnostic.severity === "error" ? "错误" : diagnostic.severity === "warning" ? "警告" : "提示"}
+          {diagnostic.severity === "error" ? "خطأ" : diagnostic.severity === "warning" ? "تحذير" : "تلميح"}
         </Text>
         {node && (diagnostic.nodeId ? (
           <Button type="link" size="small" className={styles.node} title={`定位节点：${node}`}
@@ -75,7 +75,7 @@ function DiagnosticRow({ diagnostics, focusFile, focusNode }: ResourceDiagnostic
           {expanded ? <DownOutlined aria-hidden /> : <RightOutlined aria-hidden />}
         </button>
         {!multiple && (diagnostic.fileId || diagnostic.sourcePath) && (
-          <Button type="link" size="small" title={diagnostic.sourcePath} aria-label={`打开文件：${location(diagnostic)}`}
+          <Button type="link" size="small" title={diagnostic.sourcePath} aria-label={`فتح الملف: ${location(diagnostic)}`}
             onClick={() => openFile(diagnostic)}>{location(diagnostic)}</Button>
         )}
       </div>
@@ -85,14 +85,14 @@ function DiagnosticRow({ diagnostics, focusFile, focusNode }: ResourceDiagnostic
             <div key={index} className={styles.detailItem}>
               {(multiple || item.message !== title) && <div>{item.message}</div>}
               {multiple && (item.fileId || item.sourcePath) && (
-                <Button type="link" size="small" title={item.sourcePath} aria-label={`打开文件：${location(item)}`}
+                <Button type="link" size="small" title={item.sourcePath} aria-label={`فتح الملف: ${location(item)}`}
                   onClick={() => openFile(item)}>{location(item)}</Button>
               )}
             </div>
           ))}
           {suggestions.map((suggestion) => <Text key={suggestion} type="secondary">建议：{suggestion}</Text>)}
           {searchedPaths.length > 0 && (
-            <div><Text type="secondary">查找范围：</Text>
+            <div><Text type="secondary">نطاق البحث:</Text>
               {searchedPaths.map((path) => <div key={path}>{path}</div>)}
             </div>
           )}
@@ -103,7 +103,7 @@ function DiagnosticRow({ diagnostics, focusFile, focusNode }: ResourceDiagnostic
 }
 
 export function ResourceDiagnosticList({ diagnostics, ...actions }: ResourceDiagnosticListProps) {
-  return <ul aria-label="资源诊断" className={styles.list}>
+  return <ul aria-label="تشخيص الموارد" className={styles.list}>
     {collectDiagnosticRows(diagnostics).map(({ key, items }) => <DiagnosticRow key={key} diagnostics={items} {...actions} />)}
   </ul>;
 }

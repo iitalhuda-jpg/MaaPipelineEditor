@@ -27,7 +27,7 @@ export const GamepadForm = memo(
           type="secondary"
           style={{ fontSize: 12, marginBottom: 8, display: "block" }}
         >
-          手柄类型 *
+          نوع اليد *
         </Text>
         <Select
           value={gamepadType}
@@ -45,12 +45,12 @@ export const GamepadForm = memo(
           type="secondary"
           style={{ fontSize: 12, marginBottom: 8, display: "block" }}
         >
-          窗口句柄 (可选,用于截图)
+          مقبض النافذة (اختياري، للالتقاط)
         </Text>
         <input
           value={hwnd}
           onChange={(e) => onHwndChange(e.target.value)}
-          placeholder="例: 0x123456 (可以为空)"
+          placeholder="مثال: 0x123456 (يمكن تركه فارغًا)"
           style={{
             width: "93%",
             padding: "8px 12px",
@@ -67,10 +67,10 @@ export const GamepadForm = memo(
           type="secondary"
           style={{ fontSize: 12, marginBottom: 8, display: "block" }}
         >
-          截图方法 (可选)
+          طريقة الالتقاط (اختياري)
         </Text>
         <Select
-          placeholder="自动选择"
+          placeholder="اختيار تلقائي"
           allowClear
           value={screencap || undefined}
           onChange={(value) => onScreencapChange(value || "")}
@@ -78,7 +78,7 @@ export const GamepadForm = memo(
           options={[
             { label: "FramePool", value: "FramePool" },
             {
-              label: "FramePool (伪最小化)",
+              label: "FramePool (تصغير وهمي)",
               value: "FramePoolWithPseudoMinimize",
             },
             { label: "GDI", value: "GDI" },
@@ -89,7 +89,7 @@ export const GamepadForm = memo(
             },
             { label: "PrintWindow", value: "PrintWindow" },
             {
-              label: "PrintWindow (伪最小化)",
+              label: "PrintWindow (تصغير وهمي)",
               value: "PrintWindowWithPseudoMinimize",
             },
             { label: "ScreenDC", value: "ScreenDC" },
@@ -98,8 +98,8 @@ export const GamepadForm = memo(
       </div>
 
       <Alert
-        title="前置要求"
-        description="需要安装 ViGEm Bus Driver 才能使用手柄功能。下载: https://github.com/ViGEm/ViGEmBus/releases"
+        title="متطلبات مسبقة"
+        description="يلزم تثبيت ViGEm Bus Driver لاستخدام وظائف يد التحكم. التحميل: https://github.com/ViGEm/ViGEmBus/releases"
         type="info"
         showIcon
       />

@@ -93,28 +93,28 @@ export function validateConfig(
   recognitionOnly = false,
 ): string | undefined {
   if (config.recognition === "OCR" && !config.expected.trim())
-    return "请填写 OCR 文字";
+    return "يرجى إدخال نص OCR";
   if (config.recognition === "TemplateMatch" && !config.templateImage)
-    return "请框选并裁剪模板";
+    return "يرجى تحديد وقص القالب";
   if (
     !recognitionOnly &&
     config.action === "Click" &&
     (config.recognition === "DirectHit" || config.targetMode === "fixed") &&
     !config.target
   )
-    return "请在画面上选择固定点击位置";
+    return "يرجى تحديد موقع النقر الثابت على الشاشة";
   if (
     !Number.isFinite(config.threshold) ||
     config.threshold < 0 ||
     config.threshold > 1
   )
-    return "阈值必须在 0 到 1 之间";
+    return "يجب أن تكون القيمة العتبة بين 0 و 1";
   if (
     [config.roi, config.offset, config.target].some((rect) =>
       rect?.some((value) => !Number.isSafeInteger(value)),
     )
   )
-    return "坐标必须是整数";
+    return "يجب أن تكون الإحداثيات أعدادًا صحيحة";
 }
 export function escapeOCRText(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

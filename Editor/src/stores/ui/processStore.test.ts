@@ -32,10 +32,10 @@ describe("processStore", () => {
   it("keeps the process visible for two frames before running the task", async () => {
     const task = vi.fn(() => "done");
 
-    const result = runWithProcess("正在重排节点", task);
+    const result = runWithProcess("جارٍ إعادة ترتيب العقد", task);
 
     expect(useProcessStore.getState().entries).toEqual([
-      expect.objectContaining({ label: "正在重排节点" }),
+      expect.objectContaining({ label: "جارٍ إعادة ترتيب العقد" }),
     ]);
     expect(task).not.toHaveBeenCalled();
 
@@ -49,7 +49,7 @@ describe("processStore", () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(task).toHaveBeenCalledOnce();
     expect(useProcessStore.getState().entries).toEqual([
-      expect.objectContaining({ label: "正在重排节点" }),
+      expect.objectContaining({ label: "جارٍ إعادة ترتيب العقد" }),
     ]);
 
     animationFrames.shift()?.(32);
@@ -92,12 +92,12 @@ describe("processStore", () => {
   });
 
   it("finishes concurrent processes independently", () => {
-    const firstProcess = useProcessStore.getState().begin("第一项");
-    const secondProcess = useProcessStore.getState().begin("第二项");
+    const firstProcess = useProcessStore.getState().begin("العنصر الأول");
+    const secondProcess = useProcessStore.getState().begin("العنصر الثاني");
 
     firstProcess.finish();
     expect(useProcessStore.getState().entries.map((entry) => entry.label)).toEqual([
-      "第二项",
+      "العنصر الثاني",
     ]);
 
     secondProcess.finish();

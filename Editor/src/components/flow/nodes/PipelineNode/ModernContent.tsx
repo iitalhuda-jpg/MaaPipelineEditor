@@ -166,7 +166,7 @@ export const ModernContent = memo(
         {/* 顶部区域 */}
         <div ref={headerRef} className={style.modernHeader}>
           <div className={style.headerLeft}>
-            <span title="Pipeline节点">
+            <span title="عقدة Pipeline">
               <IconFont
                 className={style.typeIcon}
                 name={nodeTypeIconConfig.name}
@@ -193,7 +193,7 @@ export const ModernContent = memo(
                   size={recoIconConfig.size}
                 />
               )}
-              <span>识别 - {data.recognition.type}</span>
+              <span>التعرف - {data.recognition.type}</span>
             </div>
             {showNodeDetailFields && hasRecoParams && (
               <ul className={style.sectionList}>
@@ -219,7 +219,7 @@ export const ModernContent = memo(
                   size={actionIconConfig.size}
                 />
               )}
-              <span>动作 - {data.action.type}</span>
+              <span>الإجراء - {data.action.type}</span>
             </div>
             {showNodeDetailFields && hasActionParams && (
               <ul className={style.sectionList}>
@@ -241,7 +241,7 @@ export const ModernContent = memo(
                 className={classNames(style.sectionHeader, style.otherHeader)}
               >
                 <IconFont name="icon-zidingyi" size={12} />
-                <span>其他</span>
+                <span>أخرى</span>
               </div>
               <ul className={style.sectionList}>
                 {otherParamKeys.map((key) => (

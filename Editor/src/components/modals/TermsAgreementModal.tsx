@@ -108,7 +108,7 @@ export function TermsAgreementModal() {
           onClick={acceptTerms}
           size="large"
         >
-          {countdown > 0 ? `请阅读条款 (${countdown}s)` : "同意并继续"}
+          {countdown > 0 ? `يرجى قراءة الشروط (${countdown}s)` : "أوافق وأتابع"}
         </Button>
       </div>
     </Modal>

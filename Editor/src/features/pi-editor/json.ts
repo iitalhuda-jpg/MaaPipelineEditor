@@ -5,7 +5,7 @@ export function readJson(content: string): { value: Record<string, unknown>; tre
   if (errors.length) {
     const error = errors[0];
     const lines = content.slice(0, error.offset).split('\n');
-    return { value: {}, error: `第 ${lines.length} 行，第 ${lines.at(-1)!.length + 1} 列：${printParseErrorCode(error.error)}` };
+    return { value: {}, error: `السطر ${lines.length}، العمود ${lines.at(-1)!.length + 1}: ${printParseErrorCode(error.error)}` };
   }
   if (!tree || tree.type !== 'object') return { value: {}, error: '文件根值必须是对象' };
   return { value: getNodeValue(tree), tree };

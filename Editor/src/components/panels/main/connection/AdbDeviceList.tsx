@@ -85,10 +85,10 @@ export const AdbDeviceList = memo(
         {/* 设备列表 */}
         <div style={{ marginBottom: 16 }}>
           <Text type="secondary" style={{ display: "block", marginBottom: 8 }}>
-            已发现的设备
+            الأجهزة المكتشفة
           </Text>
           <Input
-            placeholder="搜索设备名称、地址或 ADB 路径..."
+            placeholder="ابحث باسم الجهاز أو عنوانه أو مسار ADB..."
             prefix={<SearchOutlined />}
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
@@ -101,8 +101,8 @@ export const AdbDeviceList = memo(
             locale={{
               emptyText:
                 devices.length === 0
-                  ? "暂无设备，请点击刷新"
-                  : "未找到匹配的设备",
+                  ? "لا توجد أجهزة، يرجى النقر على التحديث"
+                  : "لم يتم العثور على جهاز مطابق",
             }}
             split={false}
             renderItem={(device) => {
@@ -174,7 +174,7 @@ export const AdbDeviceList = memo(
         >
           <div style={{ flex: 1, height: 1, backgroundColor: "#f0f0f0" }} />
           <Text type="secondary" style={{ padding: "0 12px" }}>
-            或手动连接
+            أو الاتصال يدويًا
           </Text>
           <div style={{ flex: 1, height: 1, backgroundColor: "#f0f0f0" }} />
         </div>
@@ -200,7 +200,7 @@ export const AdbDeviceList = memo(
               fontSize: 12,
             }}
           >
-            将使用手动输入的连接信息，列表选择将被忽略
+            سيتم استخدام معلومات الاتصال المُدخلة يدويًا، وسيتم تجاهل الاختيار من القائمة
           </Text>
         )}
       </div>

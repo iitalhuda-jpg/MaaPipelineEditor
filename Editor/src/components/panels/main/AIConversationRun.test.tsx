@@ -138,11 +138,11 @@ describe("AIConversationRun", () => {
 
     renderRun(createRun(), events);
 
-    expect(screen.getByText("工具调用")).toBeInTheDocument();
+    expect(screen.getByText("استدعاء أداة")).toBeInTheDocument();
     fireEvent.click(screen.getByText("read_canvas"));
     expect(screen.getByText('{"scope":"all"}')).toBeInTheDocument();
     expect(screen.getByText("读取 2 个节点")).toBeInTheDocument();
-    expect(screen.getByText("v7 · 可撤销")).toBeInTheDocument();
+    expect(screen.getByText("v7 · قابل للتراجع")).toBeInTheDocument();
   });
 
   it("在成功 Run 的 AI 消息中展示流程架构产物并按需打开", () => {
@@ -274,7 +274,7 @@ describe("AIConversationRun", () => {
 
     renderRun(createRun(), events);
 
-    expect(screen.getByLabelText("Mermaid 流程图")).toBeInTheDocument();
+    expect(screen.getByLabelText("مخطط Mermaid")).toBeInTheDocument();
   });
 
   it("流式 mermaid 未闭合时保留源码而不提前解析", () => {
@@ -284,7 +284,7 @@ describe("AIConversationRun", () => {
       "```mermaid\nflowchart TD\n  A --> B",
     );
 
-    expect(screen.queryByLabelText("Mermaid 流程图")).toBeNull();
+    expect(screen.queryByLabelText("مخطط Mermaid")).toBeNull();
     expect(screen.getByText(/flowchart TD/).tagName).toBe("CODE");
   });
 
@@ -302,7 +302,7 @@ describe("AIConversationRun", () => {
 
     renderRun(createRun(), events);
 
-    expect(screen.queryByLabelText("Mermaid 流程图")).toBeNull();
+    expect(screen.queryByLabelText("مخطط Mermaid")).toBeNull();
     expect(screen.getByText('{"next": "B"}').tagName).toBe("CODE");
   });
 
@@ -314,7 +314,7 @@ describe("AIConversationRun", () => {
       "正在分析节点关系",
     );
 
-    expect(screen.getByText("思考中")).toBeInTheDocument();
+    expect(screen.getByText("يفكر")).toBeInTheDocument();
     expect(screen.getByText("正在分析节点关系")).toBeVisible();
 
     rerender(
@@ -329,17 +329,17 @@ describe("AIConversationRun", () => {
     );
 
     const completedThinking = screen
-      .getByText("已思考")
+      .getByText("تم التفكير")
       .closest("[data-streaming-expanded]");
     expect(completedThinking).toHaveAttribute("data-streaming-expanded", "false");
     expect(screen.queryByText("正在分析节点关系")).toBeNull();
     expect(screen.getByText("开始回答")).toBeVisible();
 
-    fireEvent.click(screen.getByText("已思考"));
+    fireEvent.click(screen.getByText("تم التفكير"));
     expect(completedThinking).toHaveAttribute("data-streaming-expanded", "true");
     expect(screen.getByText("正在分析节点关系")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText("已思考"));
+    fireEvent.click(screen.getByText("تم التفكير"));
     expect(completedThinking).toHaveAttribute("data-streaming-expanded", "false");
     expect(screen.queryByText("正在分析节点关系")).toBeNull();
   });
@@ -367,9 +367,9 @@ describe("AIConversationRun", () => {
     renderRun(createRun(), events);
 
     expect(screen.queryByText("历史思考内容")).toBeNull();
-    fireEvent.click(screen.getByText("已思考"));
+    fireEvent.click(screen.getByText("تم التفكير"));
     expect(screen.getByText("历史思考内容")).toBeInTheDocument();
-    fireEvent.click(screen.getByText("已思考"));
+    fireEvent.click(screen.getByText("تم التفكير"));
     expect(screen.queryByText("历史思考内容")).toBeNull();
   });
 });

@@ -211,9 +211,9 @@ function JsonViewer() {
     <div className={panelClassName}>
       <div className={style.header}>
         <div className={style.headerRow}>
-          <Tooltip title="点击字段值可定位到所属画布节点"><div className={style.title}>Pipeline JSON</div></Tooltip>
+          <Tooltip title="انقر على قيمة الحقل لتحديد موقع عقدة اللوحة المرتبطة"><div className={style.title}>Pipeline JSON</div></Tooltip>
           <div className={style.actions}>
-            <Tooltip title="刷新">
+            <Tooltip title="تحديث">
               <Button
                 type="text"
                 size="small"
@@ -221,7 +221,7 @@ function JsonViewer() {
                 onClick={handleRefresh}
               />
             </Tooltip>
-            <Tooltip title="关闭">
+            <Tooltip title="إغلاق">
               <Button
                 type="text"
                 size="small"
@@ -235,7 +235,7 @@ function JsonViewer() {
           <Input
             size="small"
             allowClear
-            placeholder="搜索键名或值..."
+            placeholder="ابحث عن اسم المفتاح أو القيمة..."
             prefix={<SearchOutlined />}
             value={searchText}
             onChange={handleSearchChange}
@@ -251,7 +251,7 @@ function JsonViewer() {
           />
           {searchKeyword && matchCount > 0 && (
             <div className={style.searchNav}>
-              <Tooltip title="上一个">
+              <Tooltip title="السابق">
                 <Button
                   type="text"
                   size="small"
@@ -259,7 +259,7 @@ function JsonViewer() {
                   onClick={handlePrev}
                 />
               </Tooltip>
-              <Tooltip title="下一个">
+              <Tooltip title="التالي">
                 <Button
                   type="text"
                   size="small"

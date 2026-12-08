@@ -43,13 +43,13 @@ function DefinitionActions({ tab, def }: { tab: PiTab; def: PiIndexItem }) {
       </div>
     </div>
     <Space wrap>
-      <Button onClick={() => askPiText('重命名并更新引用', def.name, name => renameDefinition(actual, name))}>重命名</Button>
-      <Button onClick={() => askPiText('复制为新对象', def.name + '_copy', name => copyDefinition(def, name))}>复制</Button>
+      <Button onClick={() => askPiText('إعادة التسمية وتحديث المراجع', def.name, name => renameDefinition(actual, name))}>إعادة التسمية</Button>
+      <Button onClick={() => askPiText('نسخ كعنصر جديد', def.name + '_copy', name => copyDefinition(def, name))}>نسخ</Button>
       {['task', 'option'].includes(def.kind) && <Button onClick={() => {
         let target = ''; let withOptions = false;
-        modal.confirm({ title: '移动到其他文件', content: <Space orientation="vertical" style={{ width: '100%' }}><Select aria-label="移动目标文件" style={{ width: '100%' }} options={project?.documents.filter(d => d.path !== tab.path && d.kind !== 'language').map(d => ({ label: d.relativePath, value: d.path }))} onChange={v => { target = v; }} />{def.kind === 'task' && <label><Switch onChange={v => { withOptions = v; }} /> 同时移动没有外部引用的专属选项</label>}</Space>, onOk: async () => { try { if (!target) throw new Error('请选择目标文件'); await moveDefinition(def, target, withOptions); } catch (error) { reportPiError(error); throw error; } } });
-      }}>移动</Button>}
-      <Button danger onClick={() => modal.confirm({ title: `删除 ${def.name}？`, content: uses.length ? `此对象存在 ${uses.length} 处引用，请先解除关联。` : '关联的选项会保留。', onOk: async () => { try { await deleteDefinition(def); } catch (error) { reportPiError(error); throw error; } } })}>删除</Button>
+        modal.confirm({ title: 'نقل إلى ملف آخر', content: <Space orientation="vertical" style={{ width: '100%' }}><Select aria-label="ملف الهدف للنقل" style={{ width: '100%' }} options={project?.documents.filter(d => d.path !== tab.path && d.kind !== 'language').map(d => ({ label: d.relativePath, value: d.path }))} onChange={v => { target = v; }} />{def.kind === 'task' && <label><Switch onChange={v => { withOptions = v; }} /> نقل الخيارات الخاصة التي لا تملك مراجع خارجية أيضًا</label>}</Space>, onOk: async () => { try { if (!target) throw new Error('يرجى اختيار الملف الهدف'); await moveDefinition(def, target, withOptions); } catch (error) { reportPiError(error); throw error; } } });
+      }}>نقل</Button>}
+      <Button danger onClick={() => modal.confirm({ title: `حذف ${def.name}؟`, content: uses.length ? `هذا العنصر له ${uses.length} مرجعًا، يرجى إلغاء الارتباط أولًا.` : 'ستبقى الخيارات المرتبطة.', onOk: async () => { try { await deleteDefinition(def); } catch (error) { reportPiError(error); throw error; } } })}>حذف</Button>
     </Space>
     {!!uses.length && <details><summary>使用位置（{uses.length}）</summary>{uses.map((r, i) => <div className={styles.usageRow} key={i}><Button className={styles.definitionLink} type="link" size="small" onClick={() => { void store.getState().open(r.file, r.pointer.startsWith('/option/') ? r.pointer.split('/').slice(0, 3).join('/') : r.pointer.split('/').slice(0, 3).join('/')).catch(reportPiError); }}>{r.file} {r.pointer}</Button></div>)}</details>}
   </section>;
@@ -58,7 +58,7 @@ function conflictDialog(tab: PiTab) {
   void (async () => {
     const project = await interfaceProtocol.requestEditor('read', { entryPath: store.getState().project?.entryPath, paths: [tab.path] });
     const disk = project.documents.find(d => d.path === tab.path);
-    modal.confirm({ title: '对比磁盘内容并处理草稿', width: 960, content: <div className={styles.compare}><label>磁盘内容<Input.TextArea readOnly value={disk?.content ?? '文件已删除'} rows={16} /></label><label>当前草稿<Input.TextArea readOnly value={tab.content} rows={16} /></label></div>, okText: '保留草稿，基于磁盘版本继续合并', cancelText: '取消', onOk: async () => { await store.getState().rebase(tab.path); store.getState().mode(tab.path, 'source'); } });
+    modal.confirm({ title: 'مقارنة محتوى القرص ومعالجة المسودة', width: 960, content: <div className={styles.compare}><label>محتوى القرص<Input.TextArea readOnly value={disk?.content ?? 'تم حذف الملف'} rows={16} /></label><label>المسودة الحالية<Input.TextArea readOnly value={tab.content} rows={16} /></label></div>, okText: 'الاحتفاظ بالمسودة والدمج على نسخة القرص', cancelText: 'إلغاء', onOk: async () => { await store.getState().rebase(tab.path); store.getState().mode(tab.path, 'source'); } });
   })().catch(reportPiError);
 }
 export function PiEditor() {
@@ -70,7 +70,7 @@ export function PiEditor() {
   const error = store(s => s.error);
   const definitions = tab ? localDefinitions(tab) : [];
   const definitionIds = usePiRowIds(path ?? '', definitions, d => JSON.stringify([d.kind, d.name]));
-  if (!tab) return <Alert title="请选择 PI 文件" type="info" />;
+  if (!tab) return <Alert title="يرجى اختيار ملف PI" type="info" />;
   const parsed = readJson(tab.content);
   const selectedIndex = definitions.findIndex(d => d.pointer === tab.selected);
   const def = definitions[selectedIndex];
@@ -84,9 +84,9 @@ export function PiEditor() {
     const value = kind === 'translation' ? '' : kind === 'option' ? { type: 'select', cases: [{ name: '默认' }] } : kind === 'controller' ? { name, type: 'Adb' } : kind === 'resource' ? { name, path: [] } : { name };
     store.getState().patch(tab.path, pointer, value); store.getState().select(tab.path, pointer);
   });
-  return <section aria-label="PI 文件编辑器" className={styles.editor} style={{ '--pi-bg': token.colorBgContainer, '--pi-border': token.colorBorderSecondary, '--pi-text': token.colorText, '--pi-active': token.colorPrimaryBg, '--pi-muted': token.colorTextSecondary, '--pi-primary': token.colorPrimary, '--pi-subtle': token.colorFillQuaternary, '--pi-surface': token.colorBgLayout } as CSSProperties}>
+  return <section aria-label="محرر ملف PI" className={styles.editor} style={{ '--pi-bg': token.colorBgContainer, '--pi-border': token.colorBorderSecondary, '--pi-text': token.colorText, '--pi-active': token.colorPrimaryBg, '--pi-muted': token.colorTextSecondary, '--pi-primary': token.colorPrimary, '--pi-subtle': token.colorFillQuaternary, '--pi-surface': token.colorBgLayout } as CSSProperties}>
     {error && <Alert type="error" showIcon title={error} />}
-    {tab.conflict && <Alert type="warning" showIcon title={tab.conflict} action={<Space><Button onClick={() => conflictDialog(tab)}>对比并合并</Button><Button onClick={() => modal.confirm({ title: '放弃关联草稿并重新载入？', onOk: async () => { store.getState().discard(tab.path); await store.getState().refresh(); } })}>重新载入</Button></Space>} />}
+    {tab.conflict && <Alert type="warning" showIcon title={tab.conflict} action={<Space><Button onClick={() => conflictDialog(tab)}>مقارنة ودمج</Button><Button onClick={() => modal.confirm({ title: 'التخلي عن المسودة المرتبطة وإعادة التحميل؟', onOk: async () => { store.getState().discard(tab.path); await store.getState().refresh(); } })}>إعادة التحميل</Button></Space>} />}
     <div className={styles.body}>
       <PiSidebar key={tab.path} tab={tab} definitions={definitions} busy={busy} invalid={!!parsed.error} onAdd={addObject} />
       <main className={styles.content} inert={busy}>

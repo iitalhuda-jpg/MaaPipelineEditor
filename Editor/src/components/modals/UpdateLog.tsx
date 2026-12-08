@@ -39,20 +39,20 @@ const typeConfig: Record<
   UpdateLogItem["type"],
   { color: string; label: string }
 > = {
-  major: { color: "red", label: "重大更新" },
-  feature: { color: "blue", label: "新功能" },
-  fix: { color: "orange", label: "问题修复" },
-  perf: { color: "green", label: "体验优化" },
+  major: { color: "red", label: "تحديث رئيسي" },
+  feature: { color: "blue", label: "ميزة جديدة" },
+  fix: { color: "orange", label: "إصلاح مشكلة" },
+  perf: { color: "green", label: "تحسين التجربة" },
 };
 
 const categoryConfig: Array<{
   key: keyof UpdateCategory;
   label: string;
 }> = [
-  { key: "features", label: "新功能" },
-  { key: "perfs", label: "体验优化" },
-  { key: "fixes", label: "问题修复" },
-  { key: "maafw", label: "MaaFramework 更新适配" },
+  { key: "features", label: "ميزات جديدة" },
+  { key: "perfs", label: "تحسين التجربة" },
+  { key: "fixes", label: "إصلاح مشكلات" },
+  { key: "maafw", label: "توافق تحديثات MaaFramework" },
 ];
 
 const getUpdateItemCount = (updates: UpdateCategory) =>
@@ -97,16 +97,16 @@ const VersionTimeline = ({
     size="small"
     title={
       <div className={style.timelineTitle}>
-        <span>版本</span>
+        <span>الإصدارات</span>
         <Text type="secondary" className={style.statText}>
-          共{logs.length}个版本
+          إجمالي {logs.length} إصدار
         </Text>
       </div>
     }
     className={style.timelineCard}
     styles={{ body: { padding: 0 } }}
   >
-    <div className={style.timelineScroll} aria-label="版本时间线">
+    <div className={style.timelineScroll} aria-label="الخط الزمني للإصدارات">
       <button
         type="button"
         className={`${style.forecastButton} ${
@@ -116,10 +116,10 @@ const VersionTimeline = ({
         onClick={onSelectForecast}
       >
         <span className={style.versionButtonTop}>
-          <span className={style.versionNumber}>下期预告 / 长期预告</span>
-          <Tag color="purple">预告</Tag>
+          <span className={style.versionNumber}>معاينة الإصدار القادم / الخطط طويلة المدى</span>
+          <Tag color="purple">معاينة</Tag>
         </span>
-        <span className={style.versionDate}>近期计划与方向规划</span>
+        <span className={style.versionDate}>الخطط القريبة والاتجاهات المستقبلية</span>
       </button>
       <Timeline
         className={style.timeline}
@@ -148,12 +148,12 @@ const VersionTimeline = ({
                   <VersionTypeTag type={log.type} />
                   {isLatest && (
                     <Tag color="cyan" variant="solid">
-                      当前版本
+                      الإصدار الحالي
                     </Tag>
                   )}
                   {log.version === lastOpenedVersion && (
                     <Tag color="magenta" variant="solid">
-                      上次打开
+                      آخر فتح
                     </Tag>
                   )}
                 </span>
@@ -224,7 +224,7 @@ const UpdateLogDetails = ({ log }: UpdateLogDetailsProps) => {
         ) : (
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
-            description="该版本暂无更新内容"
+            description="لا يوجد محتوى تحديث لهذا الإصدار"
             className={style.emptyState}
           />
         )}
@@ -304,7 +304,7 @@ const UpdateLog = ({
   const latestVersion = updateLogs[0]?.version ?? "";
   const versionTransition =
     lastOpenedVersion && lastOpenedVersion !== currentVersion
-      ? `（由 v${lastOpenedVersion} 更新至 v${currentVersion}）`
+      ? `(من v${lastOpenedVersion} إلى v${currentVersion})`
       : null;
   const [selectedPanel, setSelectedPanel] = useState<SelectedPanel>({
     kind: "version",
@@ -331,7 +331,7 @@ const UpdateLog = ({
       title={
         <div className={style.modalTitle}>
           <ClockCircleOutlined className={style.modalTitleIcon} />
-          <span>更新日志</span>
+          <span>سجل التحديثات</span>
           {versionTransition && (
             <Text type="secondary" className={style.modalTitleDescription}>
               {versionTransition}
@@ -376,7 +376,7 @@ const UpdateLog = ({
             <Card className={style.detailsCard}>
               <Empty
                 image={Empty.PRESENTED_IMAGE_SIMPLE}
-                description="暂无更新日志"
+                description="لا يوجد سجل تحديثات حتى الآن"
                 className={style.emptyState}
               />
             </Card>

@@ -12,7 +12,7 @@ describe("VirtualList", () => {
     }));
     render(
       <VirtualList
-        ariaLabel="测试虚拟列表"
+        ariaLabel="قائمة افتراضية للاختبار"
         estimatedItemHeight={24}
         height={120}
         itemKey={(item) => item.id}
@@ -21,7 +21,7 @@ describe("VirtualList", () => {
       />,
     );
 
-    const list = screen.getByRole("list", { name: "测试虚拟列表" });
+    const list = screen.getByRole("list", { name: "قائمة افتراضية للاختبار" });
     expect(list).toHaveAttribute("tabindex", "0");
     const mountedRows = list.querySelectorAll("[data-virtual-row-key]");
     expect(mountedRows.length).toBeGreaterThan(0);
@@ -33,7 +33,7 @@ describe("VirtualList", () => {
     const items = Array.from({ length: 100 }, (_, index) => ({ id: index }));
     render(
       <VirtualList
-        ariaLabel="可滚动虚拟列表"
+        ariaLabel="قائمة افتراضية قابلة للتمرير"
         estimatedItemHeight={20}
         height={100}
         itemKey={(item) => item.id}
@@ -43,7 +43,7 @@ describe("VirtualList", () => {
     );
 
     const holder = screen
-      .getByRole("list", { name: "可滚动虚拟列表" })
+      .getByRole("list", { name: "قائمة افتراضية قابلة للتمرير" })
       .querySelector<HTMLElement>(".rc-virtual-list-holder");
     expect(holder).not.toBeNull();
     fireEvent.scroll(holder!, { target: { scrollTop: 1000 } });

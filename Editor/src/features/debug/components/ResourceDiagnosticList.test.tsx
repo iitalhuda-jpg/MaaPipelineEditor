@@ -20,10 +20,10 @@ describe("ResourceDiagnosticList", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(18);
     expect(screen.queryByText("缺失图片 TODO_17.png")).toBeNull();
     expect(screen.queryByText("建议：请修正 template 图片路径。")).toBeNull();
-    fireEvent.click(screen.getAllByRole("button", { name: "引用的图片不存在" })[17]);
+    fireEvent.click(screen.getAllByRole("button", { name: "الصورة المشار إليها غير موجودة" })[17]);
     expect(screen.getByText("缺失图片 TODO_17.png")).toBeTruthy();
     expect(screen.getAllByText("建议：请修正 template 图片路径。")).toHaveLength(1);
-    fireEvent.click(screen.getByRole("button", { name: "打开文件：L18:9" }));
+    fireEvent.click(screen.getByRole("button", { name: "فتح الملف: L18:9" }));
     expect(focusFile).toHaveBeenCalledWith(undefined, "C:/assets/resource/pipeline/battle17.json");
   });
 
@@ -43,7 +43,7 @@ describe("ResourceDiagnosticList", () => {
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByText("缺失图片 2.png")).toBeTruthy();
     expect(screen.getAllByText("建议：补充图片")).toHaveLength(1);
-    fireEvent.click(screen.getByRole("button", { name: "打开文件：L2" }));
+    fireEvent.click(screen.getByRole("button", { name: "فتح الملف: L2" }));
     expect(focusFile).toHaveBeenCalledWith(undefined, "C:/main.json");
     fireEvent.click(screen.getByRole("button", { name: "Start" }));
     expect(focusNode).toHaveBeenCalledWith("node");

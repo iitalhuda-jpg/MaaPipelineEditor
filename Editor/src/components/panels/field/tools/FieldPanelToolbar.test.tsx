@@ -50,7 +50,7 @@ describe("FieldPanelToolbarRight node navigation", () => {
       <FieldPanelToolbarRight currentNode={createNode(NodeTypeEnum.External)} />,
     );
 
-    const button = screen.getByLabelText("宿主未声明节点导航能力");
+    const button = screen.getByLabelText("المضيف لم يُعلن عن قدرة التنقل بين العقد");
     expect(button).toHaveAttribute("aria-disabled", "true");
     fireEvent.click(button);
     expect(navigate).not.toHaveBeenCalled();
@@ -65,7 +65,7 @@ describe("FieldPanelToolbarRight node navigation", () => {
       <FieldPanelToolbarRight currentNode={createNode(NodeTypeEnum.External)} />,
     );
 
-    fireEvent.click(screen.getByLabelText("跳转到目标节点"));
+    fireEvent.click(screen.getByLabelText("الانتقال إلى العقدة الهدف"));
 
     await vi.waitFor(() => expect(navigate).toHaveBeenCalledOnce());
   });

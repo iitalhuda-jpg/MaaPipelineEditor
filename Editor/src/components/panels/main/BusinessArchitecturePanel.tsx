@@ -90,7 +90,7 @@ function BusinessArchitecturePanelContent() {
   const handleStageClick = useCallback<NodeMouseHandler<BusinessStageNode>>(
     (_event, stageNode) => {
       if (!isCurrentFile) {
-        message.warning("该架构产物不属于当前文件，无法定位节点");
+        message.warning("هذا الناتج المعماري لا يتبع الملف الحالي، ولا يمكن تحديد العقدة");
         return;
       }
       const memberIds = new Set(stageNode.data.stage.nodeIds);
@@ -101,7 +101,7 @@ function BusinessArchitecturePanelContent() {
         maxZoom: 1.35,
       });
       if (focusNodes.length === 0) {
-        message.warning("该阶段的节点已不在当前画布中");
+        message.warning("عقد هذه المرحلة لم تعد موجودة في اللوحة الحالية");
         return;
       }
       closeDocument();
@@ -125,7 +125,7 @@ function BusinessArchitecturePanelContent() {
       title={
         <div className={style.modalTitle}>
           <ApartmentOutlined />
-          <span>流程架构</span>
+          <span>البنية الانسيابية</span>
           <Tag color="cyan" variant="filled" className={style.aiTag}>
             AI
           </Tag>
@@ -140,8 +140,8 @@ function BusinessArchitecturePanelContent() {
               <p>{document.summary}</p>
             </div>
             <div className={style.summaryMeta}>
-              {!isCurrentFile && <Tag color="warning">非当前文件</Tag>}
-              {stale && <Tag color="warning">画布已变化</Tag>}
+              {!isCurrentFile && <Tag color="warning">ليس الملف الحالي</Tag>}
+              {stale && <Tag color="warning">تغيّرت اللوحة</Tag>}
               <Tag>{document.stages.length} 个阶段</Tag>
               <Tag>{document.coverage.includedNodeCount} 个节点</Tag>
             </div>
@@ -172,7 +172,7 @@ function BusinessArchitecturePanelContent() {
               <Controls showInteractive={false} orientation="vertical" />
             </ReactFlow>
           </div>
-          <footer className={style.legend} aria-label="流程关系图例">
+          <footer className={style.legend} aria-label="مفتاح علاقات الانسياب">
             <span>
               <i className={style.legendNext} />候选流转
             </span>

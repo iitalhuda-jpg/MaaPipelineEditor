@@ -10,6 +10,7 @@ import { AntdFeedbackBridge } from "./components/AntdFeedbackBridge";
 // 初始化 WebSocket 服务
 import { initializeWebSocket } from "./services";
 import { initDevConsole } from "./utils/devConsole";
+import { startRuntimeTranslation } from "./i18n/runtimeTranslator";
 
 initializeWebSocket();
 initDevConsole();
@@ -26,3 +27,6 @@ createRoot(document.getElementById("root")!).render(
     </ConfigProvider>
   </StrictMode>
 );
+
+// 界面文本运行时翻译（不修改源码，升级后无需重做）
+startRuntimeTranslation();

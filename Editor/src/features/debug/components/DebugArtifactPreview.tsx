@@ -45,7 +45,7 @@ export function DebugArtifactPreview({
   }
 
   if (!artifact.payload) {
-    return <Text type="secondary">产物（Artifact）尚未加载。</Text>;
+    return <Text type="secondary">لم يتم تحميل المخرج (Artifact) بعد.</Text>;
   }
 
   const { payload } = artifact;
@@ -93,5 +93,5 @@ export function DebugArtifactPreview({
     return <pre style={preStyle}>{payload.content}</pre>;
   }
 
-  return <Text type="secondary">产物（Artifact）没有可预览内容。</Text>;
+  return <Text type="secondary">لا يوجد محتوى قابل للمعاينة في المخرج (Artifact).</Text>;
 }

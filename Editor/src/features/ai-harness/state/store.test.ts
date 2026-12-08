@@ -48,7 +48,7 @@ describe("useAIHarnessStore", () => {
     const store = useAIHarnessStore.getState();
     const firstSessionId = store.activeSessionId;
     store.addRun(createRun("run-a", firstSessionId));
-    const secondSessionId = store.createSession("第二个");
+    const secondSessionId = store.createSession("الجلسة الثانية");
     store.addRun(createRun("run-b", secondSessionId));
     store.updateRun("run-a", { status: "succeeded", finishedAt: Date.now() });
 
@@ -101,9 +101,9 @@ describe("useAIHarnessStore", () => {
 
   it("切换 Session 时清空正文与思考流缓存", () => {
     const store = useAIHarnessStore.getState();
-    const secondSessionId = store.createSession("第二个");
-    store.setStreamingText("正文");
-    store.setStreamingReasoning("思考");
+    const secondSessionId = store.createSession("الجلسة الثانية");
+    store.setStreamingText("النص الرئيسي");
+    store.setStreamingReasoning("التفكير");
 
     store.switchSession(secondSessionId);
 

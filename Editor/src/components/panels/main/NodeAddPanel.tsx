@@ -66,11 +66,11 @@ function formatParamValue(value: unknown): string {
 function getTemplateDescription(template: NodeTemplateType): string {
   const data = template.data?.();
   if (!data) {
-    if (template.nodeType === NodeTypeEnum.External) return "引用外部节点";
-    if (template.nodeType === NodeTypeEnum.Anchor) return "重定向到其他节点";
-    if (template.nodeType === NodeTypeEnum.Sticker) return "记录注释信息的便签";
-    if (template.nodeType === NodeTypeEnum.Group) return "对节点进行分组管理";
-    return "空白节点模板";
+    if (template.nodeType === NodeTypeEnum.External) return "مرجع إلى عقدة خارجية";
+    if (template.nodeType === NodeTypeEnum.Anchor) return "إعادة توجيه إلى عقدة أخرى";
+    if (template.nodeType === NodeTypeEnum.Sticker) return "ملاحظة لتسجيل التعليقات";
+    if (template.nodeType === NodeTypeEnum.Group) return "تجميع العقد وإدارتها";
+    return "قالب عقدة فارغة";
   }
 
   const parts: string[] = [];
@@ -80,14 +80,14 @@ function getTemplateDescription(template: NodeTemplateType): string {
   if (data.action?.type) {
     parts.push(`动作: ${data.action.type}`);
   }
-  return parts.join(" | ") || "自定义节点";
+  return parts.join(" | ") || "عقدة مخصصة";
 }
 
 // 节点预览组件
 const NodePreview = memo(
   ({ template }: { template: NodeTemplateType | null }) => {
     if (!template) {
-      return <div className={style.emptyPreview}>选择一个模板以预览</div>;
+      return <div className={style.emptyPreview}>اختر قالبًا للمعاينة</div>;
     }
 
     const data = template.data?.();
@@ -190,7 +190,7 @@ const NodePreview = memo(
       <div className={style.previewNode}>
         <div className={style.previewHeader}>
           <div className={style.headerLeft}>
-            <span title="Pipeline节点">
+            <span title="عقدة Pipeline">
               <IconFont
                 className={style.typeIcon}
                 name={nodeTypeIconConfig.name}
@@ -265,7 +265,7 @@ const NodePreview = memo(
                 className={classNames(style.sectionHeader, style.otherHeader)}
               >
                 <IconFont name="icon-zidingyi" size={10} />
-                <span>其他</span>
+                <span>أخرى</span>
               </div>
               <div className={style.paramList}>
                 {Object.entries(data.others).map(([key, value]) => (
@@ -339,7 +339,7 @@ function NodeAddPanel({
 
       // 在空节点后插入粘贴项
       if (
-        template.label === "空节点" &&
+        template.label === "عقدة فارغة" &&
         hasClipboardContent &&
         !searchText.trim()
       ) {
@@ -432,10 +432,10 @@ function NodeAddPanel({
       if (!template.isCustom) return;
 
       modal.confirm({
-        title: "删除自定义模板",
+        title: "حذف القالب المخصص",
         content: `确定要删除模板“${template.label}”吗？此操作不可恢复。`,
-        okText: "确定",
-        cancelText: "取消",
+        okText: "موافق",
+        cancelText: "إلغاء",
         okButtonProps: { danger: true },
         onOk: () => {
           removeTemplate(template.label);
@@ -574,7 +574,7 @@ function NodeAddPanel({
       >
         {/* 左侧预览 */}
         <div className={style.previewSection}>
-          <div className={style.previewTitle}>节点预览</div>
+          <div className={style.previewTitle}>معاينة العقدة</div>
           <div className={style.previewContainer}>
             {selectedItem?.type === "clipboard" ? (
               <div className={style.clipboardPreview}>
@@ -598,7 +598,7 @@ function NodeAddPanel({
           <div className={style.searchBox}>
             <Input
               ref={inputRef}
-              placeholder="搜索节点模板..."
+              placeholder="ابحث عن قالب عقدة..."
               prefix={
                 <IconFont
                   name="icon-AIsousuo1"
@@ -650,7 +650,7 @@ function NodeAddPanel({
                       <div className={style.templateInfo}>
                         <div className={style.templateName}>
                           {getPasteTitle()}
-                          <span className={style.clipboardBadge}>粘贴板</span>
+                          <span className={style.clipboardBadge}>الحافظة</span>
                         </div>
                         <div className={style.templateDesc}>
                           粘贴 {clipboardNodes.length} 个节点
@@ -688,7 +688,7 @@ function NodeAddPanel({
                       <div className={style.templateName}>
                         {template.label}
                         {template.isCustom && (
-                          <span className={style.customBadge}>自定义</span>
+                          <span className={style.customBadge}>مخصص</span>
                         )}
                       </div>
                       <div className={style.templateDesc}>
@@ -700,7 +700,7 @@ function NodeAddPanel({
                         <div
                           className={style.deleteBtn}
                           onClick={(e) => handleDeleteTemplate(e, template)}
-                          title="删除模板"
+                          title="حذف القالب"
                         >
                           <IconFont
                             name="icon-shanchu"
@@ -720,7 +720,7 @@ function NodeAddPanel({
                   size={48}
                   className={style.emptyIcon}
                 />
-                <div className={style.emptyText}>未找到匹配的模板</div>
+                <div className={style.emptyText}>لم يتم العثور على قالب مطابق</div>
               </div>
             )}
           </div>

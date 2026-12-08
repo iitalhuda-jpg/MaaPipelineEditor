@@ -211,26 +211,26 @@ export function NewcomerGuideModal() {
         size="small"
         style={{ marginBottom: 24 }}
         items={[
-          { title: "了解", icon: <BookOutlined /> },
-          { title: "基础", icon: <FormOutlined /> },
-          { title: "通关", icon: <TrophyOutlined /> },
+          { title: "التعرف", icon: <BookOutlined /> },
+          { title: "الأساسيات", icon: <FormOutlined /> },
+          { title: "الاجتياز", icon: <TrophyOutlined /> },
         ]}
       />
 
       {step === 0 && <IntroPage onNext={startQuiz} />}
       {step === 1 && (
         <QuizPage
-          title="基础知识测试"
+          title="اختبار المعرفة الأساسية"
           elapsedSeconds={elapsedSeconds}
-          description="以下为 MaaFW 基本常识，必须全部答对才能进入下一步。如果您首次接触 MaaFW 项目，可配合文档或 AI 作答，这将对您后续项目维护有很大帮助；如果您了解过这些内容，将非常快速通过！"
+          description="فيما يلي المعلومات الأساسية لـ MaaFW، ويجب الإجابة عن جميعها بشكل صحيح للانتقال للخطوة التالية. إن كانت هذه أول مرة تتعامل فيها مع مشروع MaaFW فيمكنك الاستعانة بالتوثيق أو الذكاء الاصطناعي، فهذا سيفيد كثيرًا في صيانة مشاريعك لاحقًا؛ وإن كنت تعرف هذه المعلومات فستجتاز الاختبار بسرعة!"
           quiz={fixedQuiz}
           answers={fixedAnswers}
           setAnswer={setFixedAnswer}
           error={fixedError}
           errorMessage={
             fixedScore
-              ? `得分 ${fixedScore.correct}/${fixedScore.total}，请修正标红题目后重新提交。`
-              : "存在错误答案，请全部答对后再提交。"
+              ? `النتيجة ${fixedScore.correct}/${fixedScore.total}، يرجى تصحيح الأسئلة المعلّمة بالأحمر ثم إعادة الإرسال.`
+              : "توجد إجابات خاطئة، يرجى الإجابة الصحيحة عن الكل قبل الإرسال."
           }
           wrongIndices={fixedWrongIndices}
           onSubmit={handleSubmitFixed}
@@ -239,17 +239,17 @@ export function NewcomerGuideModal() {
       )}
       {step === 2 && (
         <QuizPage
-          title="常用技巧测试"
+          title="اختبار المهارات الشائعة"
           elapsedSeconds={elapsedSeconds}
-          description="以下为常用小知识，答对 60% 即可通过。"
+          description="فيما يلي معلومات مفيدة شائعة، ويكفي الإجابة الصحيحة عن 60% منها للاجتياز."
           quiz={randomQuiz}
           answers={randomAnswers}
           setAnswer={setRandomAnswer}
           error={randomError}
           errorMessage={
             randomScore
-              ? `得分 ${randomScore.correct}/${randomScore.total}，正确率不足 60%，请修正标红题目后重新提交。`
-              : "正确率不足 60%，请重新检查后再提交。"
+              ? `النتيجة ${randomScore.correct}/${randomScore.total}، ونسبة الصحة أقل من 60%، يرجى تصحيح الأسئلة المعلّمة بالأحمر ثم إعادة الإرسال.`
+              : "نسبة الصحة أقل من 60%، يرجى المراجعة قبل الإرسال."
           }
           wrongIndices={randomWrongIndices}
           onSubmit={handleSubmitRandom}
@@ -269,26 +269,25 @@ export function NewcomerGuideModal() {
 function IntroPage({ onNext }: { onNext: () => void }) {
   return (
     <div>
-      <Title level={4}>欢迎使用 MaaPipelineEditor</Title>
+      <Title level={4}>مرحبًا بك في MaaPipelineEditor</Title>
       <Paragraph>
-        <Text strong>MaaPipelineEditor (MPE)</Text> 是{" "}
-        <Text strong>MaaFramework (MaaFW)</Text> 的可视化 Pipeline
-        编辑器，帮助您以图形化方式编辑任务流程。
+        <Text strong>MaaPipelineEditor (MPE)</Text> هو محرر مرئي لـ Pipeline الخاص{" "}
+        <Text strong>بـ MaaFramework (MaaFW)</Text>، يساعدك على تحرير مسارات المهام بشكل رسومي.
       </Paragraph>
 
       <Alert
         type="warning"
         showIcon
-        title="重要提示"
-        description="MPE 是 MaaFW 的辅助工具，不能替代对 MaaFW 本身的学习。请确保您已经了解 MaaFW 的基本概念（如 Node、Task、Pipeline 等）后再使用本编辑器。"
+        title="ملاحظة مهمة"
+        description="MPE أداة مساعدة لـ MaaFW، ولا تغني عن تعلم MaaFW نفسه. يرجى التأكد من فهمك للمفاهيم الأساسية لـ MaaFW (مثل Node وTask وPipeline) قبل استخدام هذا المحرر."
         style={{ marginBottom: 16 }}
       />
 
-      <Paragraph>如果您还不熟悉 MaaFramework，请先阅读官方文档：</Paragraph>
+      <Paragraph>إذا لم تكن على دراية بـ MaaFramework بعد، فيُرجى قراءة التوثيق الرسمي أولًا:</Paragraph>
 
       <Space orientation="vertical" style={{ marginBottom: 24 }}>
         <Link href="https://maafw.com/docs/1.1-QuickStarted" target="_blank">
-          MaaFramework 官方文档
+          التوثيق الرسمي لـ MaaFramework
         </Link>
       </Space>
 
@@ -296,7 +295,7 @@ function IntroPage({ onNext }: { onNext: () => void }) {
 
       <div style={{ textAlign: "right" }}>
         <Button type="primary" onClick={onNext}>
-          我已了解，开始答题
+          فهمت، ابدأ الاختبار
         </Button>
       </div>
     </div>
@@ -313,7 +312,7 @@ interface QuizGroup {
 
 function groupQuizByCategory(quiz: QuizQuestion[]): QuizGroup[] {
   return quiz.reduce<QuizGroup[]>((groups, question, index) => {
-    const title = question.category ?? "综合题目";
+    const title = question.category ?? "سؤال عام";
     const existingGroup = groups.find((group) => group.title === title);
     const item = { question, index };
 
@@ -392,7 +391,7 @@ function QuizPage({
             fontVariantNumeric: "tabular-nums",
           }}
         >
-          用时 {formatElapsedTime(elapsedSeconds)}
+          الوقت المستغرق {formatElapsedTime(elapsedSeconds)}
         </Tag>
       </div>
       <Paragraph type="secondary">{description}</Paragraph>
@@ -444,7 +443,7 @@ function QuizPage({
                   {group.title}
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  {group.items.length} 题
+                  {group.items.length} سؤال
                 </Text>
               </div>
               <Space
@@ -471,9 +470,9 @@ function QuizPage({
       <Divider />
 
       <div style={{ display: "flex", justifyContent: "space-between" }}>
-        <Button onClick={onBack}>上一步</Button>
+        <Button onClick={onBack}>السابق</Button>
         <Button type="primary" disabled={!allAnswered} onClick={onSubmit}>
-          提交答案
+          إرسال الإجابات
         </Button>
       </div>
     </div>
@@ -510,10 +509,10 @@ function QuizItem({
   isWrong?: boolean;
 }) {
   const typeMeta = {
-    choice: { label: "单选", color: "blue" },
-    judge: { label: "判断", color: "cyan" },
-    multi: { label: "多选", color: "purple" },
-    input: { label: "填空", color: "gold" },
+    choice: { label: "اختيار واحد", color: "blue" },
+    judge: { label: "صح أو خطأ", color: "cyan" },
+    multi: { label: "اختيار متعدد", color: "purple" },
+    input: { label: "إكمال الفراغ", color: "gold" },
   };
   const meta = typeMeta[question.type];
 
@@ -577,7 +576,7 @@ function QuizItem({
         <Input
           value={typeof value === "string" ? value : ""}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="请输入答案"
+          placeholder="أدخل الإجابة"
           style={{ marginTop: 8 }}
         />
       </div>
@@ -665,8 +664,8 @@ function CertificatePage({
       <Result
         status="success"
         icon={<TrophyOutlined style={{ color: "#faad14" }} />}
-        title="恭喜通过测试！"
-        subTitle={`您已具备 MaaFW 的基础知识，本次用时 ${formatElapsedTime(elapsedSeconds)}，欢迎开始使用 MaaPipelineEditor！`}
+        title="تهانينا على اجتياز الاختبار!"
+        subTitle={`لديك الآن المعرفة الأساسية بـ MaaFW، واستغرقت ${formatElapsedTime(elapsedSeconds)}، مرحبًا ببدء استخدام MaaPipelineEditor!`}
         extra={
           <Space
             orientation="vertical"
@@ -676,17 +675,17 @@ function CertificatePage({
             <Alert
               type="info"
               showIcon
-              title="下次可通过控制台直接跳过答题"
+              title="في المرة القادمة يمكنك تجاوز الاختبار من وحدة التحكم مباشرة"
               description={
                 <Paragraph style={{ margin: 0 }}>
-                  如果切换设备或清除浏览器数据，请打开
+                  إذا بدّلت الجهاز أو مسحت بيانات المتصفح، فافتح
                   <Link
                     href="https://mpe.codax.site/docs/guide/other/devtools.html"
                     target="_blank"
                   >
-                    开发者工具文档
+                    توثيق أدوات المطور
                   </Link>
-                  ，并在浏览器控制台执行 <Text code>mpedev("skipNewcomer")</Text>。
+                  ، ثم نفّذ في وحدة تحكم المتصفح <Text code>mpedev("skipNewcomer")</Text>.
                 </Paragraph>
               }
               style={{ width: "100%", textAlign: "left" }}
@@ -695,10 +694,10 @@ function CertificatePage({
               href="https://mpe.codax.site/docs/guide/start/quick-start.html"
               target="_blank"
             >
-              查看 MaaPipelineEditor 使用文档
+              عرض توثيق استخدام MaaPipelineEditor
             </Link>
             <Button type="primary" size="large" onClick={onFinish}>
-              开始使用 MPE
+              ابدأ استخدام MPE
             </Button>
           </Space>
         }

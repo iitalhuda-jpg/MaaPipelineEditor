@@ -207,7 +207,7 @@ export function OverviewPanel({
         value: item.id,
         label: `${formatDebugRunDisplayName(item.runId, item.startedAt)} · ${
           item.status ?? "-"
-        } · ${item.eventCount} 事件`,
+        } · ${item.eventCount} حدث`,
       })),
     [displaySessions],
   );
@@ -258,13 +258,13 @@ export function OverviewPanel({
   );
   const displaySessionSelectionLabel =
     displaySessions.length === 0
-      ? "暂无"
+      ? "لا يوجد"
       : `${selectedDisplaySessionIds.length}/${displaySessions.length}`;
   const overrideSummaryText = overrideValidationError
-    ? "当前 JSON 无效，启动调试会被阻止。"
+    ? "JSON الحالي غير صالح، وسيتم منع بدء التصحيح."
     : overrideEntries.length > 0
-      ? `当前会覆盖 ${overrideEntries.length} 个运行时节点。`
-      : "当前没有额外 override，将直接使用基础 pipeline。";
+      ? `سيتم تجاوز ${overrideEntries.length} من عقد وقت التشغيل.`
+      : "لا يوجد Override إضافي، وسيتم استخدام Pipeline الأساسي مباشرة.";
   const overrideEditorOptions = useMemo(
     () => createMfwJsonEditorOptions(jsonIndent, { fontSize: 13 }),
     [jsonIndent],
@@ -314,7 +314,7 @@ export function OverviewPanel({
         <Alert
           type="error"
           showIcon
-          title="调试能力读取失败"
+          title="فشل قراءة إمكانات التصحيح"
           description={capabilityError}
         />
       )}
@@ -332,8 +332,8 @@ export function OverviewPanel({
           showIcon
           title={
             summary.failure.source === "maafw"
-              ? "MaaFramework 运行错误"
-              : "调试运行失败"
+              ? "خطأ تشغيل MaaFramework"
+              : "فشل تشغيل التصحيح"
           }
           description={
             <span style={{ overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
@@ -342,7 +342,7 @@ export function OverviewPanel({
           }
         />
       )}
-      <DebugSection title="当前 / 最新运行">
+      <DebugSection title="التشغيل الحالي / الأحدث">
         <div style={runSummaryStyle}>
           <div style={runControlStyle}>
             <div style={nodePickerStyle}>
@@ -350,7 +350,7 @@ export function OverviewPanel({
                 showSearch
                 value={selectedRunTargetKey}
                 style={nodeSelectStyle}
-                placeholder="搜索并选择 Pipeline 节点"
+                placeholder="ابحث عن عقدة Pipeline واختَرها"
                 filterOption={(input, option) =>
                   String(nodeSearchTextMap.get(option?.value ?? "") ?? "")
                     .toLowerCase()
@@ -358,7 +358,7 @@ export function OverviewPanel({
                 }
                 onChange={selectPipelineNode}
                 options={nodeOptions}
-                notFoundContent="当前图没有可调试 Pipeline 节点"
+                notFoundContent="لا توجد عقد Pipeline قابلة للتصحيح في المخطط الحالي"
                 optionRender={(option) => {
                   const node = runTargetNodes.find(
                     (item) => getDebugNodeTargetKey(item) === option.value,
@@ -381,7 +381,7 @@ export function OverviewPanel({
                   setIncludeAllJsonRunTargets(event.target.checked)
                 }
               >
-                跨文件检索节点
+                البحث عن العقدة عبر الملفات
               </Checkbox>
             </div>
             <Space wrap style={runActionsStyle}>
@@ -397,7 +397,7 @@ export function OverviewPanel({
                   !availableModeIds.has("run-from-node")
                 }
               >
-                从此节点运行
+                تشغيل من هذه العقدة
               </Button>
               <Button
                 icon={<CaretRightOutlined />}
@@ -410,7 +410,7 @@ export function OverviewPanel({
                   !availableModeIds.has("single-node-run")
                 }
               >
-                单节点运行
+                تشغيل عقدة واحدة
               </Button>
               <Button
                 icon={<FileSearchOutlined />}
@@ -423,7 +423,7 @@ export function OverviewPanel({
                   !availableModeIds.has("recognition-only")
                 }
               >
-                仅识别
+                التعرف فقط
               </Button>
               <Button
                 danger
@@ -435,7 +435,7 @@ export function OverviewPanel({
                   !availableModeIds.has("action-only")
                 }
               >
-                仅动作
+                الإجراء فقط
               </Button>
               <Button
                 danger
@@ -444,57 +444,57 @@ export function OverviewPanel({
                 loading={stopPending}
                 disabled={!canStopRun || stopPending}
               >
-                {stopPending ? "正在停止…" : "停止"}
+                {stopPending ? "جارٍ الإيقاف…" : "إيقاف"}
               </Button>
             </Space>
           </div>
           <div style={metaListStyle}>
             <MetaItem
-              label="会话"
-              value={summary.sessionId ?? session?.sessionId ?? "未创建会话"}
+              label="الجلسة"
+              value={summary.sessionId ?? session?.sessionId ?? "لم تُنشأ جلسة"}
               wide
             />
-            <MetaItem label="状态" value={session?.status ?? summary.status} />
-            <MetaItem label="运行" value={currentRunLabel} />
-            <MetaItem label="模式" value={summary.runMode ?? lastRunMode} />
-            <MetaItem label="展示" value={displaySessionSelectionLabel} />
-            <MetaItem label="事件" value={events.length} />
+            <MetaItem label="الحالة" value={session?.status ?? summary.status} />
+            <MetaItem label="التشغيل" value={currentRunLabel} />
+            <MetaItem label="الوضع" value={summary.runMode ?? lastRunMode} />
+            <MetaItem label="العرض" value={displaySessionSelectionLabel} />
+            <MetaItem label="الأحداث" value={events.length} />
             <MetaItem
-              label="实时事件"
+              label="الأحداث المباشرة"
               value={liveSummary.lastEvent?.seq ?? 0}
             />
             <MetaItem
-              label="当前节点"
+              label="العقدة الحالية"
               value={summary.currentRuntimeName ?? "-"}
               wide
             />
-            <MetaItem label="追踪" value="实时" />
-            <MetaItem label="已访问" value={summary.visitedNodeIds.length} />
-            <MetaItem label="失败" value={summary.failedNodeIds.length} />
+            <MetaItem label="التتبع" value="مباشر" />
+            <MetaItem label="تمت زيارتها" value={summary.visitedNodeIds.length} />
+            <MetaItem label="فشلت" value={summary.failedNodeIds.length} />
           </div>
           <div style={metaListStyle}>
             <MetaItem
-              label="耗时"
+              label="المدة"
               value={`${summary.durationMs ?? 0}ms`}
             />
             <MetaItem
-              label="节点"
+                  label="العقدة"
               value={summary.visitedNodeIds.length + summary.failedNodeIds.length}
             />
             <MetaItem
-              label="识别"
+              label="التعرف"
               value={summary.recognitionCount}
             />
             <MetaItem
-              label="动作"
+              label="الإجراء"
               value={summary.actionCount}
             />
             <MetaItem
-              label="产物"
+              label="المخرجات"
               value={summary.artifactRefCount}
             />
             <MetaItem
-              label="会话"
+              label="الجلسة"
               value={displaySessions.length || 1}
             />
           </div>
@@ -505,7 +505,7 @@ export function OverviewPanel({
                 allowClear
                 value={selectedDisplaySessionIds}
                 style={sessionSelectStyle}
-                placeholder="选择要展示的调试会话"
+                placeholder="اختر جلسة التصحيح المراد عرضها"
                 options={displaySessionOptions}
                 onChange={selectDisplaySessions}
                 filterOption={(input, option) =>
@@ -527,7 +527,7 @@ export function OverviewPanel({
                         {formatDebugRunDisplayName(item.runId, item.startedAt)}
                       </Text>
                       <Text type="secondary" style={{ fontSize: 12 }}>
-                        {item.status ?? "-"} · {item.eventCount} 事件 ·{" "}
+                        {item.status ?? "-"} · {item.eventCount} حدث ·{" "}
                         {item.sessionId.slice(0, 8)}
                       </Text>
                     </Space>
@@ -540,14 +540,14 @@ export function OverviewPanel({
                   onClick={selectLatestDisplaySession}
                   disabled={!latestDisplaySessionId}
                 >
-                  仅最新
+                  الأحدث فقط
                 </Button>
                 <Button
                   size="small"
                   onClick={selectAllDisplaySessions}
                   disabled={displaySessions.length === 0}
                 >
-                  全选
+                  تحديد الكل
                 </Button>
               </Space>
             </div>
@@ -555,14 +555,14 @@ export function OverviewPanel({
         </div>
       </DebugSection>
       <DebugSection
-        title="运行时 Override"
+        title="تجاوز وقت التشغيل (Override)"
         collapsible
         defaultCollapsed={overrideDefaultCollapsed}
       >
         <div style={overrideSectionStyle}>
           <div style={overrideToolbarStyle}>
             <Text type="secondary">
-              使用 MaaFW `pipeline_override` 兼容结构：
+                بنية متوافقة مع `pipeline_override` في MaaFW:
               {` { "RuntimeName": { ...partial pipeline... } } `}
             </Text>
             <Space wrap>
@@ -575,10 +575,10 @@ export function OverviewPanel({
                   )
                 }
               >
-                格式化
+                تنسيق
               </Button>
               <Button size="small" onClick={resetOverrideDraft}>
-                清空
+                مسح
               </Button>
             </Space>
           </div>
@@ -601,7 +601,7 @@ export function OverviewPanel({
             <Alert
               type="error"
               showIcon
-              title="Override JSON 无效"
+              title="صيغة Override JSON غير صالحة"
               description={overrideValidationError}
             />
           )}
@@ -609,15 +609,15 @@ export function OverviewPanel({
       </DebugSection>
       {failedNodeExecutionRecords.length > 0 &&
         latestFailedNodeExecutionRecord && (
-          <DebugSection title="失败节点">
+          <DebugSection title="العقد الفاشلة">
             <Space orientation="vertical" size={8} style={{ width: "100%" }}>
               <div style={metaListStyle}>
                 <MetaItem
-                  label="失败记录"
+                  label="سجل الفشل"
                   value={failedNodeExecutionRecords.length}
                 />
                 <MetaItem
-                  label="节点"
+              label="العقدة"
                   value={
                     latestFailedNodeExecutionRecord.label ??
                     latestFailedNodeExecutionRecord.runtimeName
@@ -635,7 +635,7 @@ export function OverviewPanel({
                 icon={<NodeIndexOutlined />}
                 onClick={openLatestFailedNode}
               >
-                查看失败节点
+                عرض العقد الفاشلة
               </Button>
             </Space>
           </DebugSection>

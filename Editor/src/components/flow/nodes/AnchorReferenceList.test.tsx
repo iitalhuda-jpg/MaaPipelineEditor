@@ -40,7 +40,7 @@ describe("AnchorReferenceList", () => {
     );
 
     fireEvent.click(
-      screen.getByRole("button", { name: "跳转到节点 RemoteNode" }),
+      screen.getByRole("button", { name: "الانتقال إلى العقدة RemoteNode" }),
     );
 
     expect(onNavigate).toHaveBeenCalledWith(reference);

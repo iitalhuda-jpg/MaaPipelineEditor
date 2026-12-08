@@ -47,7 +47,7 @@ describe("LoggerPanel", () => {
     useOperationLogStore.setState({ logs });
     render(<LoggerPanel />);
 
-    const list = await screen.findByRole("list", { name: /操作记录，共 100 条/ });
+    const list = await screen.findByRole("list", { name: /سجلات العمليات، إجمالي 100 سجل/ });
     const holder = list.querySelector<HTMLElement>(".rc-virtual-list-holder")!;
     setScrollPosition(holder, 1200);
 
@@ -78,26 +78,26 @@ describe("LoggerPanel", () => {
     render(<LoggerPanel />);
 
     const operationList = await screen.findByRole("list", {
-      name: /操作记录，共 100 条/,
+      name: /سجلات العمليات، إجمالي 100 سجل/,
     });
     setScrollPosition(
       operationList.querySelector<HTMLElement>(".rc-virtual-list-holder")!,
       1200,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "后端日志" }));
+    fireEvent.click(screen.getByRole("button", { name: "سجلات الواجهة الخلفية" }));
     const backendList = await screen.findByRole("list", {
-      name: /后端日志，共 100 条/,
+      name: /سجلات الخلفية، إجمالي 100 سجل/,
     });
     setScrollPosition(
       backendList.querySelector<HTMLElement>(".rc-virtual-list-holder")!,
       700,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "操作记录" }));
+    fireEvent.click(screen.getByRole("button", { name: "سجلات التشغيل" }));
     await waitForAnimationFrames();
     const restoredHolder = screen
-      .getByRole("list", { name: /操作记录，共 100 条/ })
+      .getByRole("list", { name: /سجلات العمليات، إجمالي 100 سجل/ })
       .querySelector<HTMLElement>(".rc-virtual-list-holder")!;
     await waitFor(() => expect(restoredHolder.scrollTop).toBe(1200));
   });

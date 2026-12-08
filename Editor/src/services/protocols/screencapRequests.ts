@@ -40,10 +40,10 @@ export class ScreencapRequestManager {
     signal?: AbortSignal,
   ): Promise<ScreencapResult> {
     if (!wsClient) {
-      return Promise.reject(new Error("LocalBridge 未连接"));
+      return Promise.reject(new Error("LocalBridge غير متصل"));
     }
     if (signal?.aborted) {
-      return Promise.reject(new DOMException("截图请求已取消", "AbortError"));
+      return Promise.reject(new DOMException("تم إلغاء طلب لقطة الشاشة", "AbortError"));
     }
 
     const requestId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -52,12 +52,12 @@ export class ScreencapRequestManager {
         ? () => {
             this.reject(
               requestId,
-              new DOMException("截图请求已取消", "AbortError"),
+              new DOMException("تم إلغاء طلب لقطة الشاشة", "AbortError"),
             );
           }
         : undefined;
       const timeoutId = setTimeout(() => {
-        this.reject(requestId, new Error("截图请求超时"));
+        this.reject(requestId, new Error("انتهت مهلة طلب لقطة الشاشة"));
       }, REQUEST_TIMEOUT_MS);
 
       this.pendingRequests.set(requestId, {
@@ -76,7 +76,7 @@ export class ScreencapRequestManager {
         request_id: requestId,
       });
       if (!sent) {
-        this.reject(requestId, new Error("截图请求发送失败"));
+        this.reject(requestId, new Error("فشل إرسال طلب لقطة الشاشة"));
       }
     });
   }

@@ -10,7 +10,7 @@ function FieldHelp({ help }: { help: PiFieldHelp }) {
   return <div className={styles.fieldHelp} style={{ '--pi-muted': token.colorTextSecondary, '--pi-primary': token.colorPrimary, '--pi-border': token.colorBorderSecondary, '--pi-subtle': token.colorFillQuaternary, '--pi-text': token.colorText } as CSSProperties}>
     <div>{help.description}</div>
     {help.example && <div className={styles.helpExample}>
-      <div>填写示例</div>
+      <div>مثال للتعبئة</div>
       <pre>{help.example}</pre>
     </div>}
   </div>;

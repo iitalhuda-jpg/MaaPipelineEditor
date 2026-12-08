@@ -24,14 +24,14 @@ import { localServer, aiProtocol } from "../../services/server";
 import { SSEParser } from "./sse";
 
 function createAbortError(): Error {
-  const error = new Error("请求已取消");
+  const error = new Error("تم إلغاء الطلب");
   error.name = "AbortError";
   return error;
 }
 
 class AIRequestTimeoutError extends Error {
   constructor(timeoutMs: number) {
-    super(`模型请求超时（${Math.round(timeoutMs / 1000)}s）`);
+    super(`انتهت مهلة طلب النموذج (${Math.round(timeoutMs / 1000)}s)`);
     this.name = "AIRequestTimeoutError";
   }
 }
@@ -40,7 +40,7 @@ function parseStreamToolArguments(value: string): Record<string, unknown> {
   if (!value.trim()) return {};
   const parsed = JSON.parse(value);
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    throw new Error("模型返回的工具参数必须是 JSON 对象");
+    throw new Error("يجب أن تكون المعلمات الخاصة بالأدوات التي يعيدها النموذج كائن JSON");
   }
   return parsed;
 }
@@ -114,9 +114,9 @@ export class AIClient {
   /** 校验配置 */
   private async validateConfig(): Promise<string | null> {
     const config = await this.getConfig();
-    if (!config.apiUrl) return "API URL 未配置";
-    if (!config.apiKey) return "API Key 未配置";
-    if (!config.model) return "模型名称未配置";
+    if (!config.apiUrl) return "عنوان URL لـ API غير مضمن";
+    if (!config.apiKey) return "مفتاح API غير مضمن";
+    if (!config.model) return "اسم النموذج غير مضمن";
     return null;
   }
 
@@ -180,7 +180,7 @@ export class AIClient {
   private getAbortMessage(signal: AbortSignal): string {
     return signal.reason instanceof AIRequestTimeoutError
       ? signal.reason.message
-      : "请求已取消";
+      : "تم إلغاء الطلب";
   }
 
   private isRequestTimeout(signal: AbortSignal): boolean {
@@ -211,10 +211,10 @@ export class AIClient {
   /** 将错误转为用户友好的提示信息 */
   private formatError(err: any): string {
     if (this.isCorsLikeError(err)) {
-      return (
-        "请求失败，可能是浏览器跨域(CORS)限制。" +
-        "请开启 LocalBridge 代理（设置 → AI → 使用 LocalBridge 代理），" +
-        "或确认 API 服务已允许当前域的跨域请求。"
+return (
+        "فشل الطلب، ربما بسبب قيود CORS في المتصفح." +
+        " يرجى تمكين وكيل LocalBridge (الإعدادات → AI → استخدام وكيل LocalBridge)," +
+        " أو تأكيد أن خدمة API قد سمحت بطلبات المجال المتقاطع للنطاق الحالي."
       );
     }
     return err.message || String(err);
@@ -294,7 +294,7 @@ export class AIClient {
     ) => Promise<T>,
   ): Promise<T> {
     if (this.requestInFlight) {
-      throw new Error("当前 AIClient 已有请求正在进行");
+      throw new Error("هناك طلب جارٍ بالفعل في AIClient الحالي");
     }
 
     const controller = new AbortController();
@@ -439,7 +439,7 @@ export class AIClient {
           }
 
           reader = response.body?.getReader() ?? null;
-          if (!reader) throw new Error("无法获取响应流");
+          if (!reader) throw new Error("تعذر الحصول على تدفق الاستجابة");
 
           const decoder = new TextDecoder();
           const parser = new SSEParser();
@@ -644,7 +644,7 @@ export class AIClient {
     signal: AbortSignal,
   ): Promise<UnifiedResponse> {
     const reader = response.body?.getReader();
-    if (!reader) throw new Error("无法获取响应流");
+    if (!reader) throw new Error("تعذر الحصول على تدفق الاستجابة");
 
     const parser = new SSEParser();
     const decoder = new TextDecoder();

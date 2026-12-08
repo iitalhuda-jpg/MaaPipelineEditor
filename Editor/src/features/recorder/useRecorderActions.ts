@@ -28,8 +28,8 @@ export function useRecorderActions() {
     exclusive(async () => {
       const state = useRecorderStore.getState();
       if (state.steps.some((s) => s.suggestion === "pending"))
-        throw new Error("文字分析尚未完成，请等待或跳过分析");
-      if (!state.steps.length) throw new Error("请先录制至少一个步骤");
+        throw new Error("لم يكتمل تحليل النصوص بعد، يرجى الانتظار أو تخطي التحليل");
+      if (!state.steps.length) throw new Error("الرجاء تسجيل خطوة واحدة على الأقل");
       for (const step of state.steps) {
         const error = validateConfig(step.config);
         if (error) throw new Error(`${step.config.name}：${error}`);
@@ -41,14 +41,14 @@ export function useRecorderActions() {
         .map((s) => ({ id: s.id, image: s.config.templateImage! }));
       let paths: Record<string, string> = {};
       if (assets.length) {
-        if (!state.resourcePath) throw new Error("请选择模板要保存到的资源包");
+        throw new Error("الرجاء تحديد حزمة الموارد لحفظ القالب فيها");
         const response = await recorderProtocol.saveAssets(
           state.resourcePath,
           state.sessionId,
           assets,
         );
         if (!response.success || !response.paths)
-          throw new Error(response.error || "模板保存失败");
+          throw new Error(response.error || "فشل حفظ القالب");
         paths = response.paths;
       }
       if (
@@ -56,7 +56,7 @@ export function useRecorderActions() {
         useLocalFileStore.getState().rootPath !== rootPath
       )
         throw new Error(
-          "当前文件已切换，请重新生成草稿；已保存模板仍保留在资源包中",
+          "تم تغيير الملف الحالي، يرجى إعادة إنشاء المسودة؛ القالب المحفوظ لا يزال محتفظ به في حزمة الموارد",
         );
       const flow = useFlowStore.getState();
       const graph = buildRecorderGraph(
@@ -77,7 +77,7 @@ export function useRecorderActions() {
         useFileStore.getState().currentFile.fileName !== fileName ||
         useLocalFileStore.getState().rootPath !== rootPath
       ) {
-        throw new Error("画布或项目已变化，请重新生成草稿");
+        throw new Error("تغير اللوحة أو المشروع، يرجى إعادة إنشاء المسودة");
       }
       assignNodeOrders(nodes.map((n) => n.id));
       flow.replace(
@@ -89,7 +89,7 @@ export function useRecorderActions() {
       fitFlowView(flow.instance, flow.viewport, { focusNodes: nodes });
       useRecorderStore.getState().reset();
       if (assets.length) resourceProtocol.requestRefreshResources();
-      message.success(`已生成 ${nodes.length} 个节点，可在画布继续编辑`);
+      message.success(`تم إنشاء ${nodes.length} عقدة، يمكن الاستمرار في التحرير على اللوحة`);
     });
   return { generate };
 }

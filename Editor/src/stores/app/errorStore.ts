@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 export enum ErrorTypeEnum {
-  NodeNameRepeat = "节点名重复",
+  NodeNameRepeat = "اسم العقدة مكرر",
 }
 export type ErrorType = {
   type: ErrorTypeEnum;

@@ -36,26 +36,26 @@ export class ErrorProtocol extends BaseProtocol {
     // 根据错误码显示不同的提示
     const errorMessages: Record<string, string> = {
       // 文件相关错误
-      FILE_NOT_FOUND: "文件不存在或已被删除",
-      FILE_READ_ERROR: "文件读取失败，请检查权限",
-      FILE_WRITE_ERROR: `文件保存失败：${msg || "未知错误"}`,
-      FILE_NAME_CONFLICT: "文件名已存在，请使用不同的名称",
-      INVALID_JSON: `JSON 格式错误：${msg || ""}`,
-      PERMISSION_DENIED: "无权限访问该文件",
+      FILE_NOT_FOUND: "الملف غير موجود أو تم حذفه",
+      FILE_READ_ERROR: "فشل قراءة الملف، يرجى التحقق من الأذونات",
+      FILE_WRITE_ERROR: `فشل حفظ الملف: ${msg || "خطأ غير معروف"}`,
+      FILE_NAME_CONFLICT: "اسم الملف موجود بالفعل، يرجى استخدام اسم مختلف",
+      INVALID_JSON: `خطأ في تنسيق JSON: ${msg || ""}`,
+      PERMISSION_DENIED: "لا يوجد إذن للوصول إلى هذا الملف",
       // MFW 相关错误
-      MFW_NOT_INITIALIZED: `MaaFramework 未初始化：${
+      MFW_NOT_INITIALIZED: `MaaFramework غير مهيأ：${
         typeof detail === "string" ? detail : msg
       }`,
-      MFW_CONTROLLER_CREATE_FAIL: `控制器创建失败：${
-        (typeof detail === "string" && detail) || msg || "未知错误"
+      MFW_CONTROLLER_CREATE_FAIL: `فشل إنشاء وحدة التحكم：${
+        (typeof detail === "string" && detail) || msg || "خطأ غير معروف"
       }`,
-      MFW_CONTROLLER_NOT_FOUND: "控制器不存在",
-      MFW_CONTROLLER_CONNECT_FAIL: `控制器连接失败：${
-        (typeof detail === "string" && detail) || msg || "未知错误"
+      MFW_CONTROLLER_NOT_FOUND: "وحدة التحكم غير موجودة",
+      MFW_CONTROLLER_CONNECT_FAIL: `فشل اتصال وحدة التحكم：${
+        (typeof detail === "string" && detail) || msg || "خطأ غير معروف"
       }`,
-      MFW_CONTROLLER_NOT_CONNECTED: "控制器未连接",
-      MFW_DEVICE_NOT_FOUND: `设备列表刷新失败：${msg || "未知错误"}`,
-      MFW_OCR_RESOURCE_NOT_CONFIGURED: `OCR 资源未配置：${
+      MFW_CONTROLLER_NOT_CONNECTED: "وحدة التحكم غير متصلة",
+      MFW_DEVICE_NOT_FOUND: `فشل تحديث قائمة الأجهزة：${msg || "خطأ غير معروف"}`,
+      MFW_OCR_RESOURCE_NOT_CONFIGURED: `مورد OCR غير مهيأ：${
         typeof detail === "string" ? detail : msg
       }`,
     };
@@ -79,7 +79,7 @@ export class ErrorProtocol extends BaseProtocol {
       wasConnecting && isConnectionError && !!this.connectionFailureHandler;
     if (wasConnecting && isConnectionError) {
       const failureMessage =
-        (typeof detail === "string" && detail) || msg || "控制器连接失败";
+        (typeof detail === "string" && detail) || msg || "فشل اتصال وحدة التحكم";
       if (this.connectionFailureHandler) {
         this.connectionFailureHandler(failureMessage);
       } else {
@@ -96,7 +96,7 @@ export class ErrorProtocol extends BaseProtocol {
     ) {
       this.showOCRErrorModal(data);
     } else if (!delegatedConnectionFailure) {
-      const displayMessage = errorMessages[code] || msg || "未知错误";
+      const displayMessage = errorMessages[code] || msg || "خطأ غير معروف";
       message.error(displayMessage, 5);
     }
   }
@@ -108,23 +108,23 @@ export class ErrorProtocol extends BaseProtocol {
     const { detail, message: msg } = data;
 
     if (detail && typeof detail === "object") {
-      const reason = detail.reason || "未知原因";
+      const reason = detail.reason || "سبب غير معروف";
       const resourceDir = detail.resource_dir || "";
       const suggestions: string[] = detail.suggestions || [];
 
-      let content = `原因: ${reason}`;
+      let content = `السبب: ${reason}`;
       if (resourceDir) {
-        content += `\n\n资源目录:\n${resourceDir}`;
+        content += `\n\nدليل الموارد:\n${resourceDir}`;
       }
       if (suggestions.length > 0) {
-        content += "\n\n排查建议:";
+        content += "\n\nاقتراحات استكشاف الأخطاء وإصلاحها:";
         suggestions.forEach((s) => {
           content += `\n• ${s}`;
         });
       }
 
       modal.error({
-        title: "OCR 资源加载失败",
+        title: "فشل تحميل مورد OCR",
         content: React.createElement(
           "pre",
           { style: { whiteSpace: "pre-wrap", fontFamily: "inherit" } },
@@ -136,8 +136,8 @@ export class ErrorProtocol extends BaseProtocol {
     }
 
     modal.error({
-      title: "OCR 错误",
-      content: msg || "未知错误",
+      title: "خطأ OCR",
+      content: msg || "خطأ غير معروف",
     });
   }
 }

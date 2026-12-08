@@ -144,11 +144,11 @@ export const MethodConfig = memo(
                 display: "block",
               }}
             >
-              截图方法 {activeTab === "adb" && "(可多选)"}
+              طريقة الالتقاط {activeTab === "adb" && "(يمكن اختيار أكثر من واحدة)"}
             </Text>
             <Select
               mode={activeTab === "adb" ? "multiple" : undefined}
-              placeholder="自动选择"
+              placeholder="اختيار تلقائي"
               allowClear
               value={customScreencap}
               onChange={onScreencapChange}
@@ -175,11 +175,11 @@ export const MethodConfig = memo(
                 display: "block",
               }}
             >
-              输入方法 {activeTab === "adb" && "(可多选)"}
+              طريقة الإدخال {activeTab === "adb" && "(يمكن اختيار أكثر من واحدة)"}
             </Text>
             <Select
               mode={activeTab === "adb" ? "multiple" : undefined}
-              placeholder="自动选择"
+              placeholder="اختيار تلقائي"
               allowClear
               value={customInput}
               onChange={onInputChange}
@@ -199,17 +199,17 @@ export const MethodConfig = memo(
           </div>
         </div>
         {activeTab === "win32" && <div style={{ marginTop: 12 }}>
-          <Text type="secondary">键盘输入方式</Text>
-          <Select aria-label="键盘输入方式" style={{ width: "100%" }} value={customKeyboard} onChange={onKeyboardChange}
+          <Text type="secondary">طريقة إدخال لوحة المفاتيح</Text>
+          <Select aria-label="طريقة إدخال لوحة المفاتيح" style={{ width: "100%" }} value={customKeyboard} onChange={onKeyboardChange}
             options={selectedDeviceMethods.input.filter((name) => name !== "AnchoredTouch").map((name) => ({ value: name, label: name }))} />
-          {customInput === "AnchoredTouch" && <Alert type="info" showIcon title="AnchoredTouch 仅支持点击和滑动，不支持滚轮。需要 Windows 10 1809 或更新系统；目标窗口遮挡时可能短暂闪烁。" />}
+          {customInput === "AnchoredTouch" && <Alert type="info" showIcon title="يدعم AnchoredTouch النقر والسحب فقط، ولا يدعم عجلة الفأرة. يتطلب Windows 10 الإصدار 1809 أو أحدث؛ وقد يومض الإطار قليلًا عند تغطية النافذة المستهدفة." />}
         </div>}
         {usesInterception && (
           <Alert
             type="warning"
             showIcon
-            title="Interception 驱动要求"
-            description="需要安装 Interception 驱动，并以不低于目标程序的权限运行。鼠标和按键操作通过驱动发送，文本输入仍使用系统 Unicode 输入。"
+            title="متطلبات تعريف Interception"
+            description="يلزم تثبيت تعريف Interception، وتشغيله بصلاحيات لا تقل عن صلاحيات البرنامج المستهدف. تُرسل عمليات الفأرة والمفاتيح عبر التعريف، بينما يبقى إدخال النص عبر إدخال Unicode الخاص بالنظام."
             style={{ marginTop: 12 }}
           />
         )}

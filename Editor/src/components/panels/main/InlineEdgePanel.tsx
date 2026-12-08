@@ -88,8 +88,8 @@ function InlineEdgePanel() {
         (node) => node.id === currentEdge.target,
       );
       return {
-        sourceLabel: sourceNode?.data.label ?? "未知",
-        targetLabel: currentTargetNode?.data.label ?? "未知",
+        sourceLabel: sourceNode?.data.label ?? "غير معروف",
+        targetLabel: currentTargetNode?.data.label ?? "غير معروف",
         targetIsAnchor: currentTargetNode?.type === NodeTypeEnum.Anchor,
       };
     }),
@@ -223,10 +223,10 @@ function InlineEdgePanel() {
         <div className="header">
           <div className="header-left"></div>
           <div className="header-center">
-            <div className="title">连接设置</div>
+            <div className="title">إعدادات الاتصال</div>
           </div>
           <div className="header-right">
-            <Tooltip placement="top" title="删除连接">
+            <Tooltip placement="top" title="حذف الاتصال">
               <IconFont
                 className="icon-interactive"
                 name="icon-shanchu"
@@ -242,15 +242,15 @@ function InlineEdgePanel() {
         <div className={inlineStyle.content}>
           <div className={edgeStyle.info}>
             <div className={edgeStyle["info-item"]}>
-              <span className={edgeStyle.label}>源节点</span>
+              <span className={edgeStyle.label}>العقدة المصدر</span>
               <span className={edgeStyle.content}>{sourceLabel}</span>
             </div>
             <div className={edgeStyle["info-item"]}>
-              <span className={edgeStyle.label}>目标节点</span>
+              <span className={edgeStyle.label}>العقدة الهدف</span>
               <span className={edgeStyle.content}>{targetLabel}</span>
             </div>
             <div className={edgeStyle["info-item"]}>
-              <span className={edgeStyle.label}>连接类型</span>
+              <span className={edgeStyle.label}>نوع الاتصال</span>
               <span className={edgeStyle.content}>
                 {tags.map((tag, index) => (
                   <Tag key={index} color={tag.color}>
@@ -260,7 +260,7 @@ function InlineEdgePanel() {
               </span>
             </div>
             <div className={edgeStyle["info-item"]}>
-              <span className={edgeStyle.label}>顺序</span>
+              <span className={edgeStyle.label}>الترتيب</span>
               <span className={edgeStyle.content}>
                 <InputNumber
                   size="small"

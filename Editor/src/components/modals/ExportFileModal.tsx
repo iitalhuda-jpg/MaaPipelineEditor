@@ -138,17 +138,17 @@ export const ExportFileModal: React.FC<ExportFileModalProps> = ({
 
         message.success(
           exportTarget === "both"
-            ? `已导出 ${pipelineFileName} 和 ${configFileName}`
+            ? `تم تصدير ${pipelineFileName} و ${configFileName}`
             : exportTarget === "pipeline"
-            ? `已导出 ${pipelineFileName}`
-            : `已导出 ${configFileName}`
+            ? `تم تصدير ${pipelineFileName}`
+            : `تم تصدير ${configFileName}`
         );
       } else {
         // 集成模式导出
         const content = flowToPipelineString();
         await exportFile(`${trimmedName}.${format}`, content, format);
         recordPipelineExport(content);
-        message.success(`已导出 ${trimmedName}.${format}`);
+        message.success(`تم تصدير ${trimmedName}.${format}`);
       }
 
       onCancel();
@@ -217,14 +217,14 @@ export const ExportFileModal: React.FC<ExportFileModalProps> = ({
       title={
         <span>
           <DownloadOutlined />
-          <span style={{ marginLeft: 8 }}>导出为文件</span>
+          <span style={{ marginLeft: 8 }}>تصدير كملف</span>
         </span>
       }
       open={visible}
       onOk={handleOk}
       onCancel={handleCancel}
-      okText="导出"
-      cancelText="取消"
+      okText="تصدير"
+      cancelText="إلغاء"
       okButtonProps={{
         disabled: !previewFileName,
       }}
@@ -240,12 +240,12 @@ export const ExportFileModal: React.FC<ExportFileModalProps> = ({
       >
         <Form.Item
           name="fileName"
-          label="文件名"
+          label="اسم الملف"
           rules={[
             {
               validator: (_, value) => {
                 if (!value || !value.trim()) {
-                  return Promise.reject("请输入文件名");
+                  return Promise.reject("يرجى إدخال اسم الملف");
                 }
                 if (!validateFileName(value)) {
                   return Promise.reject(
@@ -258,7 +258,7 @@ export const ExportFileModal: React.FC<ExportFileModalProps> = ({
           ]}
         >
           <Input
-            placeholder="输入文件名（不含后缀）"
+            placeholder="أدخل اسم الملف (بدون اللاحقة)"
             prefix={<FileOutlined />}
             onChange={handleFileNameChange}
           />
@@ -266,8 +266,8 @@ export const ExportFileModal: React.FC<ExportFileModalProps> = ({
 
         <Form.Item
           name="format"
-          label="导出格式"
-          rules={[{ required: true, message: "请选择导出格式" }]}
+          label="صيغة التصدير"
+          rules={[{ required: true, message: "يرجى اختيار صيغة التصدير" }]}
         >
           <Select
             options={[
@@ -279,20 +279,20 @@ export const ExportFileModal: React.FC<ExportFileModalProps> = ({
         </Form.Item>
 
         {configHandlingMode === "separated" && (
-          <Form.Item label="导出目标">
+          <Form.Item label="هدف التصدير">
             <Radio.Group
               value={exportTarget}
               onChange={(e) => handleExportTargetChange(e.target.value)}
             >
-              <Radio value="both">导出 Pipeline 和配置</Radio>
-              <Radio value="pipeline">仅导出 Pipeline</Radio>
-              <Radio value="config">仅导出配置</Radio>
+              <Radio value="both">تصدير Pipeline والإعدادات</Radio>
+              <Radio value="pipeline">تصدير Pipeline فقط</Radio>
+              <Radio value="config">تصدير الإعدادات فقط</Radio>
             </Radio.Group>
           </Form.Item>
         )}
 
         {previewFileName && (
-          <Form.Item label="预览文件名">
+          <Form.Item label="معاينة اسم الملف">
             <div
               style={{
                 padding: "8px 12px",
@@ -309,12 +309,12 @@ export const ExportFileModal: React.FC<ExportFileModalProps> = ({
 
         <Form.Item>
           <div style={{ fontSize: 12, color: "#8c8c8c" }}>
-            <div>提示：</div>
-            <div>• 将当前画布内容编译为 Pipeline 并导出</div>
+            <div>تلميح:</div>
+            <div>• يتم تحويل محتوى اللوحة الحالي إلى Pipeline ثم تصديره</div>
             {configHandlingMode === "separated" && (
-              <div>• 分离模式下可选择导出 Pipeline、配置或两者</div>
+              <div>• في الوضع المنفصل يمكن اختيار تصدير Pipeline أو الإعدادات أو كليهما</div>
             )}
-            <div>• 使用浏览器下载功能保存到本地</div>
+            <div>• يتم الحفظ محليًا عبر وظيفة التنزيل في المتصفح</div>
           </div>
         </Form.Item>
       </Form>

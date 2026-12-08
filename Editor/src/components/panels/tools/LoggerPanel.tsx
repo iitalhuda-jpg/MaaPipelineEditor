@@ -173,7 +173,7 @@ export function LoggerPanel() {
 
   const handleExport = useCallback(() => {
     if (!connected) {
-      message.warning("未连接 LocalBridge，无法导出完整日志");
+      message.warning("غير متصل بـ LocalBridge، لا يمكن تصدير السجل الكامل");
       return;
     }
     setExporting(true);
@@ -186,7 +186,7 @@ export function LoggerPanel() {
     const sent = mfwProtocol.requestExportLogs(payload);
     if (!sent) {
       setExporting(false);
-      message.error("发送日志导出请求失败");
+      message.error("فشل إرسال طلب تصدير السجل");
     }
   }, [backendLogs, connected, embedLogs, isEmbed, message, opLogs]);
 
@@ -194,16 +194,16 @@ export function LoggerPanel() {
     return mfwProtocol.onLogsExported(async (data) => {
       if (!data.success || !data.download_path) {
         setExporting(false);
-        message.error(data.message || "日志导出失败");
+        message.error(data.message || "فشل تصدير السجل");
         return;
       }
       try {
         const saved = await saveLogArchive(data.download_path, data.filename || "mpe-logs.zip");
         if (!saved) return;
         emitAchievementEvent("achievement:logs_exported");
-        message.success(saved.path ? `日志已保存至：${saved.path}` : "日志导出成功", 6);
+        message.success(saved.path ? `تم حفظ السجل في: ${saved.path}` : "تم تصدير السجل بنجاح", 6);
       } catch (error) {
-        message.error(`日志保存失败：${String(error)}`);
+        message.error(`فشل حفظ السجل: ${String(error)}`);
       } finally {
         setExporting(false);
       }
@@ -211,7 +211,7 @@ export function LoggerPanel() {
   }, [message]);
 
   const exportButton = !isEmbed ? (
-    <Tooltip placement="right" title="导出 MPE 日志">
+    <Tooltip placement="right" title="تصدير سجل MPE">
       <button
         className={styles.exportBtn}
         onClick={(event) => { event.stopPropagation(); handleExport(); }}
@@ -250,7 +250,7 @@ export function LoggerPanel() {
                 </span>
               </>
             ) : (
-              <span className={styles.barMessage}>暂无操作记录</span>
+              <span className={styles.barMessage}>لا توجد سجلات تشغيل</span>
             )
           ) : activeTab === "backend" && latestBackendLog ? (
             <>
@@ -275,7 +275,7 @@ export function LoggerPanel() {
               <span className={styles.barMessage}>{latestEmbedLog.type}</span>
             </>
           ) : (
-            <span className={styles.barMessage}>暂无日志</span>
+            <span className={styles.barMessage}>لا توجد سجلات</span>
           )}
         </div>
         {exportButton}
@@ -293,21 +293,21 @@ export function LoggerPanel() {
               className={`${styles.tab} ${activeTab === "operation" ? styles.tabActive : ""}`}
               onClick={() => handleTabChange("operation")}
             >
-              操作记录
+              سجلات التشغيل
             </button>
             <button
               className={`${styles.tab} ${activeTab === "backend" ? styles.tabActive : ""} ${!connected ? styles.tabDisabled : ""}`}
               onClick={() => handleTabChange("backend")}
-              title={!connected ? "未连接 LocalBridge" : "后端日志"}
+              title={!connected ? "غير متصل بـ LocalBridge" : "سجلات الواجهة الخلفية"}
             >
-              后端日志
+              سجلات الواجهة الخلفية
             </button>
             {isEmbed && (
               <button
                 className={`${styles.tab} ${activeTab === "embed" ? styles.tabActive : ""}`}
                 onClick={() => handleTabChange("embed")}
               >
-                嵌入通信
+                التواصل المضمّن
               </button>
             )}
           </div>
@@ -315,14 +315,14 @@ export function LoggerPanel() {
             <button
               className={styles.headerBtn}
               onClick={handleClear}
-              title="清空"
+              title="مسح"
             >
               <DeleteOutlined />
             </button>
             <button
               className={styles.headerBtn}
               onClick={toggleExpanded}
-              title="收起"
+              title="طي"
             >
               <DownOutlined />
             </button>

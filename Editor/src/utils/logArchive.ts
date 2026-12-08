@@ -14,7 +14,7 @@ export async function saveLogArchive(
     return path === null ? null : { path };
   }
   if (!/^\/diagnostics\/[A-Za-z0-9]+$/.test(downloadPath)) {
-    throw new Error("无效的日志下载地址");
+    throw new Error("عنوان تنزيل السجل غير صالح");
   }
   const address = new URL(localServer.getAddress());
   address.protocol = address.protocol === "wss:" ? "https:" : "http:";
@@ -22,7 +22,7 @@ export async function saveLogArchive(
   address.search = "";
   address.hash = "";
   const response = await fetch(address, { credentials: "omit", cache: "no-store" });
-  if (!response.ok) throw new Error("日志下载失败，请重新导出");
+  if (!response.ok) throw new Error("فشل تنزيل السجل، يرجى إعادة التصدير");
   const url = URL.createObjectURL(await response.blob());
   const anchor = document.createElement("a");
   anchor.href = url;

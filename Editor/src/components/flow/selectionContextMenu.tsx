@@ -132,7 +132,7 @@ async function handleCopySelection(
   selection: SelectionContextMenuSelection,
 ): Promise<void> {
   if (!hasSelectedNodes(selection)) {
-    message.error("未选中节点");
+    message.error("لم يتم تحديد عقدة");
     return;
   }
 
@@ -145,14 +145,14 @@ async function handleDuplicateSelection(
   selection: SelectionContextMenuSelection,
 ): Promise<void> {
   if (!hasSelectedNodes(selection)) {
-    message.error("未选中节点");
+    message.error("لم يتم تحديد عقدة");
     return;
   }
 
   await useFlowStore
     .getState()
     .paste(selection.selectedNodes, getSelectionRelatedEdges(selection));
-  message.success("已创建副本");
+  message.success("تم إنشاء النسخة");
 }
 
 async function handleDeleteSelection(
@@ -202,7 +202,7 @@ async function handleDeleteSelection(
 
 function handlePartialExport(selection: SelectionContextMenuSelection): void {
   if (!hasSelectedNodes(selection)) {
-    message.error("未选中节点");
+    message.error("لم يتم تحديد عقدة");
     return;
   }
 
@@ -216,7 +216,7 @@ function handlePartialExport(selection: SelectionContextMenuSelection): void {
   }
 
   void ClipboardHelper.write(exported, {
-    successMsg: "已将选中内容导出到剪贴板",
+      successMsg: "تم تصدير المحتوى المحدد إلى الحافظة",
   });
 }
 
@@ -225,7 +225,7 @@ function handleAlignSelection(
   selection: SelectionContextMenuSelection,
 ): void {
   if (!hasMultiSelectedNodes(selection)) {
-    message.error("请至少选择两个节点");
+    message.error("يرجى تحديد عقدتين على الأقل");
     return;
   }
 
@@ -238,7 +238,7 @@ function handleShiftSelection(
   selection: SelectionContextMenuSelection,
 ): void {
   if (!hasMultiSelectedNodes(selection)) {
-    message.error("请至少选择两个节点");
+    message.error("يرجى تحديد عقدتين على الأقل");
     return;
   }
 
@@ -251,12 +251,12 @@ function handleShiftSelection(
 
 function handleCreateGroup(selection: SelectionContextMenuSelection): void {
   if (!hasNonGroupNodes(selection)) {
-    message.error("未选中可分组节点");
+    message.error("لم يتم تحديد عقد قابلة للتجميع");
     return;
   }
 
   useFlowStore.getState().groupSelectedNodes();
-  message.success("已创建分组");
+  message.success("تم إنشاء المجموعة");
 }
 
 function handleDetachSelectionFromGroup(
@@ -270,13 +270,13 @@ function handleDetachSelectionFromGroup(
     .map((node) => node.id);
 
   if (nodeIds.length === 0) {
-    message.error("选中节点不在分组中");
+    message.error("العقد المحددة ليست ضمن مجموعة");
     return;
   }
 
   const { detachNodeFromGroup } = useFlowStore.getState();
   nodeIds.forEach((nodeId) => detachNodeFromGroup(nodeId));
-  message.success("已将节点移出分组");
+  message.success("تم نقل العقد خارج المجموعة");
 }
 
 function handleUngroupSelection(
@@ -287,20 +287,20 @@ function handleUngroupSelection(
     .map((node) => node.id);
 
   if (groupIds.length === 0) {
-    message.error("未选中分组");
+    message.error("لم يتم تحديد مجموعة");
     return;
   }
 
   const { ungroupNodes } = useFlowStore.getState();
   groupIds.forEach((groupId) => ungroupNodes(groupId));
-  message.success("已解散所选分组");
+  message.success("تم فك المجموعات المحددة");
 }
 
 function handleAutoLayoutSelection(
   selection: SelectionContextMenuSelection,
 ): void {
   if (!hasMultiSelectedNodes(selection)) {
-    message.error("请至少选择两个节点");
+    message.error("يرجى تحديد عقدتين على الأقل");
     return;
   }
 
@@ -315,12 +315,12 @@ function handleResetEdgeControls(
   );
 
   if (targetEdgeIds.length === 0) {
-    message.error("未选中可还原的连线");
+    message.error("لم يتم تحديد وصلات قابلة للاستعادة");
     return;
   }
 
   useFlowStore.getState().resetEdgeControls(targetEdgeIds);
-  message.success("已还原所选连线路径");
+  message.success("تمت استعادة مسار الوصلات المحددة");
 }
 
 export function getSelectionContextMenuConfig(
@@ -332,7 +332,7 @@ export function getSelectionContextMenuConfig(
   return [
     {
       key: "copy-selection",
-      label: "复制",
+      label: "نسخ",
       icon: "icon-a-copyfubenfuzhi",
       iconSize: 16,
       onClick: handleCopySelection,
@@ -340,7 +340,7 @@ export function getSelectionContextMenuConfig(
     },
     {
       key: "duplicate-selection",
-      label: "创建副本",
+      label: "إنشاء نسخة",
       icon: "icon-beifen",
       iconSize: 16,
       onClick: handleDuplicateSelection,
@@ -348,7 +348,7 @@ export function getSelectionContextMenuConfig(
     },
     {
       key: "partial-export-selection",
-      label: "部分导出",
+      label: "تصدير جزئي",
       icon: "icon-daoru",
       iconSize: 16,
       onClick: handlePartialExport,
@@ -361,48 +361,48 @@ export function getSelectionContextMenuConfig(
     },
     {
       key: "align-selection",
-      label: "对齐",
+      label: "محاذاة",
       icon: "icon-jurassic_horizalign-center",
       iconSize: 16,
       children: [
         {
           key: "align-left",
-          label: "左对齐",
+          label: "محاذاة لليسار",
           onClick: (selection) =>
             handleAlignSelection(AlignmentEnum.Left, selection),
           disabled: (selection) => !hasMultiSelectedNodes(selection),
         },
         {
           key: "align-center",
-          label: "水平居中",
+          label: "توسيط أفقي",
           onClick: (selection) =>
             handleAlignSelection(AlignmentEnum.Center, selection),
           disabled: (selection) => !hasMultiSelectedNodes(selection),
         },
         {
           key: "align-right",
-          label: "右对齐",
+          label: "محاذاة لليمين",
           onClick: (selection) =>
             handleAlignSelection(AlignmentEnum.Right, selection),
           disabled: (selection) => !hasMultiSelectedNodes(selection),
         },
         {
           key: "align-top",
-          label: "顶部对齐",
+          label: "محاذاة للأعلى",
           onClick: (selection) =>
             handleAlignSelection(AlignmentEnum.Top, selection),
           disabled: (selection) => !hasMultiSelectedNodes(selection),
         },
         {
           key: "align-middle",
-          label: "垂直居中",
+          label: "توسيط عمودي",
           onClick: (selection) =>
             handleAlignSelection(AlignmentEnum.Middle, selection),
           disabled: (selection) => !hasMultiSelectedNodes(selection),
         },
         {
           key: "align-bottom",
-          label: "底部对齐",
+          label: "محاذاة للأسفل",
           onClick: (selection) =>
             handleAlignSelection(AlignmentEnum.Bottom, selection),
           disabled: (selection) => !hasMultiSelectedNodes(selection),
@@ -412,34 +412,34 @@ export function getSelectionContextMenuConfig(
     },
     {
       key: "spacing-selection",
-      label: "间距",
+      label: "المسافات",
       icon: "icon-jurassic_HorFensan-align",
       iconSize: 16,
       children: [
         {
           key: "spacing-horizontal-decrease",
-          label: "减小水平间距",
+          label: "تقليل المسافة الأفقية",
           onClick: (selection) =>
             handleShiftSelection("horizontal", -5, selection),
           disabled: (selection) => !hasMultiSelectedNodes(selection),
         },
         {
           key: "spacing-horizontal-increase",
-          label: "增大水平间距",
+          label: "زيادة المسافة الأفقية",
           onClick: (selection) =>
             handleShiftSelection("horizontal", 5, selection),
           disabled: (selection) => !hasMultiSelectedNodes(selection),
         },
         {
           key: "spacing-vertical-decrease",
-          label: "减小垂直间距",
+          label: "تقليل المسافة العمودية",
           onClick: (selection) =>
             handleShiftSelection("vertical", -5, selection),
           disabled: (selection) => !hasMultiSelectedNodes(selection),
         },
         {
           key: "spacing-vertical-increase",
-          label: "增大垂直间距",
+          label: "زيادة المسافة العمودية",
           onClick: (selection) =>
             handleShiftSelection("vertical", 5, selection),
           disabled: (selection) => !hasMultiSelectedNodes(selection),
@@ -449,7 +449,7 @@ export function getSelectionContextMenuConfig(
     },
     {
       key: "auto-layout-selection",
-      label: "局部自动布局",
+      label: "تخطيط تلقائي محلي",
       icon: "icon-liuchengtu",
       iconSize: 16,
       onClick: handleAutoLayoutSelection,
@@ -458,7 +458,7 @@ export function getSelectionContextMenuConfig(
     },
     {
       key: "reset-edge-controls",
-      label: "还原连线路径",
+      label: "استعادة مسار الوصلات",
       icon: "icon-connecting_line",
       iconSize: 16,
       onClick: handleResetEdgeControls,
@@ -467,25 +467,25 @@ export function getSelectionContextMenuConfig(
     },
     {
       key: "group-selection",
-      label: "分组",
+      label: "تجميع",
       icon: "icon-kuangxuanzhong",
       iconSize: 16,
       children: [
         {
           key: "create-group",
-          label: "创建分组",
+          label: "إنشاء مجموعة",
           onClick: handleCreateGroup,
           disabled: (selection) => !hasNonGroupNodes(selection),
         },
         {
           key: "detach-from-group",
-          label: "移出当前分组",
+          label: "نقل خارج المجموعة الحالية",
           onClick: handleDetachSelectionFromGroup,
           disabled: (selection) => !hasGroupedNodes(selection),
         },
         {
           key: "ungroup-selection",
-          label: "解散所选分组",
+          label: "فك المجموعات المحددة",
           onClick: handleUngroupSelection,
           disabled: (selection) => !hasGroupNodes(selection),
         },
@@ -498,7 +498,7 @@ export function getSelectionContextMenuConfig(
     },
     {
       key: "delete-selection",
-      label: "删除",
+      label: "حذف",
       icon: "icon-shanchu",
       iconSize: 16,
       onClick: handleDeleteSelection,

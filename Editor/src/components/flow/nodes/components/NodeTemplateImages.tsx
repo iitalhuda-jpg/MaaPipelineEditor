@@ -71,7 +71,7 @@ export const NodeTemplateImages = memo(
               {image && displaySize && (
                 <button
                   type="button"
-                  aria-label={`编辑模板 ${path}`}
+                  aria-label={`تحرير القالب ${path}`}
                   onClick={() => setSession({ path, image, root: useLocalFileStore.getState().rootPath })}
                   style={{
                     padding: 0,

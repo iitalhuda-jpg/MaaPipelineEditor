@@ -35,14 +35,14 @@ it("opens without recording when disconnected and waits for manual start after c
     useRecorderStore.getState().setOpen(true);
     await import("./RecorderWorkbench");
   });
-  expect(await screen.findByRole("button", { name: /开始录制/ })).toBeDisabled();
+  expect(await screen.findByRole("button", { name: /بدء التسجيل/ })).toBeDisabled();
   expect(useRecorderStore.getState().recording).toBe(false);
   act(() => {
     useMFWStore.setState({ connectionStatus: "connected", controllerId: "device" });
     useRecorderStore.getState().setLiveFrame({ image: "frame", width: 800, height: 600, controllerId: "device" });
   });
   expect(useRecorderStore.getState().recording).toBe(false);
-  const start = screen.getByRole("button", { name: /开始录制/ });
+  const start = screen.getByRole("button", { name: /بدء التسجيل/ });
   expect(start).toBeEnabled();
   fireEvent.click(start);
   expect(useRecorderStore.getState().recording).toBe(true);
@@ -73,16 +73,16 @@ it("cancels without losing steps, then clears and unmounts the session", async (
   const session = state.sessionId;
   render(<RecorderHost />);
   fireEvent.click(await screen.findByRole("button", { name: /close/i }));
-  fireEvent.click(await screen.findByRole("button", { name: /取\s*消/ }));
+  fireEvent.click(await screen.findByRole("button", { name: /إلغاء/ }));
   expect(useRecorderStore.getState().steps).toEqual([step]);
   expect(useRecorderStore.getState().recording).toBe(true);
   await waitFor(() => {
-    const closing = screen.queryByText("结束本次录制？")?.closest('[role="dialog"]');
+    const closing = screen.queryByText("إنهاء التسجيل الحالي؟")?.closest('[role="dialog"]');
     if (closing) fireEvent.animationEnd(closing);
-    expect(screen.queryByRole("button", { name: "清除并关闭" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "مسح وإغلاق" })).not.toBeInTheDocument();
   });
   fireEvent.click(screen.getByRole("button", { name: /close/i }));
-  fireEvent.click(await screen.findByRole("button", { name: "清除并关闭" }));
+  fireEvent.click(await screen.findByRole("button", { name: "مسح وإغلاق" }));
   await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   expect(io.unmount).toHaveBeenCalledTimes(1);
   expect(useRecorderStore.getState().steps).toEqual([]);
@@ -104,12 +104,12 @@ it("keeps the session after failed application and unmounts only after successfu
   io.generate.mockResolvedValueOnce(undefined);
   render(<RecorderHost />);
   fireEvent.click(await screen.findByRole("button", { name: /close/i }));
-  fireEvent.click(await screen.findByRole("button", { name: "应用并关闭" }));
+  fireEvent.click(await screen.findByRole("button", { name: "تطبيق وإغلاق" }));
   expect(io.generate).toHaveBeenCalledTimes(1);
   expect(useRecorderStore.getState().open).toBe(true);
   expect(useRecorderStore.getState().steps).toEqual([step]);
   io.generate.mockImplementationOnce(() => useRecorderStore.getState().reset());
-  fireEvent.click(screen.getByRole("button", { name: "应用并关闭" }));
+  fireEvent.click(screen.getByRole("button", { name: "تطبيق وإغلاق" }));
   await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   expect(io.unmount).toHaveBeenCalledTimes(1);
 });
@@ -121,7 +121,7 @@ it("resumes recording from review even before a live frame is available", async 
   state.appendCapture(step);
   state.select(step.id);
   render(<RecorderHost />);
-  const resume = await screen.findByRole("button", { name: /继续录制/ });
+  const resume = await screen.findByRole("button", { name: /استمر في التسجيل/ });
   expect(resume).toBeEnabled();
   fireEvent.click(resume);
   expect(useRecorderStore.getState().detailsOpen).toBe(false);

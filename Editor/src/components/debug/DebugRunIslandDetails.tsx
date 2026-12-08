@@ -21,13 +21,13 @@ export function DebugRunIslandDetails({ activity, run, now, terminal, failure }:
         {view.rows.map((row) => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
       </dl>
       {view.search && <>
-        <div className={styles.sectionLabel}>本轮候选</div>
+        <div className={styles.sectionLabel}>مرشحو هذه الجولة</div>
         <ul className={styles.candidates}>
           {view.search.candidates.map((candidate, index) => (
             <li key={index} data-state={candidate.status}>
               <span title={candidate.name}>{candidate.anchor ? "[Anchor] " : ""}{candidate.name}{candidate.jumpBack ? " ↩" : ""}</span>
               <span>
-                {{ pending: "未观测到识别", running: terminal ? "未收到结果" : "识别中", hit: "已命中", miss: "未命中" }[candidate.status]}
+                {{ pending: "لم يُرصد التعرف", running: terminal ? "لم يُستلم نتيجة" : "جارٍ التعرف", hit: "تم التطابق", miss: "لم يتطابق" }[candidate.status]}
                 {candidate.startedAt !== undefined && ` · ${activityDuration(candidate.startedAt, candidate.endedAt ?? now)}`}
               </span>
             </li>
@@ -36,10 +36,10 @@ export function DebugRunIslandDetails({ activity, run, now, terminal, failure }:
       </>}
       <div className={styles.footer}>
         <span>{getRunModeLabel(run.mode)}</span>
-        <span>总耗时 {activityDuration(Date.parse(run.startedAt), now)}</span>
+        <span>المدة الإجمالية {activityDuration(Date.parse(run.startedAt), now)}</span>
       </div>
       {terminal && <div className={styles.totals}>
-        扫描 {activity.totalRounds} 轮 · 识别 {activity.recognitionCount} 次 · 动作 {activity.actionCount} 次
+        مسح {activity.totalRounds} جولة · تعرف {activity.recognitionCount} مرة · إجراء {activity.actionCount} مرة
       </div>}
     </IslandDetails>
   );

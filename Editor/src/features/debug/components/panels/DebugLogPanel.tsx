@@ -85,7 +85,7 @@ export function DebugLogPanel({
 
   const refreshLog = useCallback(() => {
     if (!connected) {
-      message.warning("未连接本地服务，无法读取 maafw.log");
+      message.warning("الخدمة المحلية غير متصلة، تعذر قراءة maafw.log");
       return;
     }
     setLogState((prev) => ({ ...prev, status: "loading" }));
@@ -94,7 +94,7 @@ export function DebugLogPanel({
       setLogState((prev) => ({
         ...prev,
         status: "error",
-        message: "发送读取 maafw.log 请求失败",
+        message: "فشل إرسال طلب قراءة maafw.log",
       }));
     }
   }, [connected, message]);
@@ -108,7 +108,7 @@ export function DebugLogPanel({
           exists: data.exists ?? false,
           dir: data.dir,
           path: data.path,
-          message: data.message ?? "读取 maafw.log 失败",
+          message: data.message ?? "فشلت قراءة maafw.log",
         });
         return;
       }
@@ -134,15 +134,15 @@ export function DebugLogPanel({
     const unsubscribeExported = mfwProtocol.onMFWLogsExported(async (data) => {
       if (!data.success || !data.download_path) {
         setExporting(false);
-        message.error(data.message ?? "诊断日志打包失败");
+        message.error(data.message ?? "فشل تجميع سجلات التشخيص");
         return;
       }
 
       try {
         const saved = await saveLogArchive(data.download_path, data.filename ?? "mfw-logs.zip");
-        if (saved) message.success(saved.path ? `日志已保存至：${saved.path}` : "诊断日志打包成功", 6);
+        if (saved) message.success(saved.path ? `تم حفظ السجل في: ${saved.path}` : "تم تجميع سجلات التشخيص بنجاح", 6);
       } catch (error) {
-        message.error(`日志保存失败：${String(error)}`);
+        message.error(`فشل حفظ السجل: ${String(error)}`);
       } finally {
         setExporting(false);
       }
@@ -170,40 +170,40 @@ export function DebugLogPanel({
 
   const openDir = () => {
     if (!connected) {
-      message.warning("未连接本地服务");
+      message.warning("الخدمة المحلية غير متصلة");
       return;
     }
     if (!mfwProtocol.requestOpenMaafwLogDir()) {
-      message.error("发送打开 maafw.log 目录请求失败");
+      message.error("فشل إرسال طلب فتح مجلد maafw.log");
     }
   };
 
   const exportMFWLogs = () => {
     if (!connected) {
-      message.warning("未连接本地服务");
+      message.warning("الخدمة المحلية غير متصلة");
       return;
     }
     setExporting(true);
     if (!mfwProtocol.requestExportMFWLogs(buildMPELogExportPayload())) {
       setExporting(false);
-      message.error("发送 诊断日志打包请求失败");
+      message.error("فشل إرسال طلب تجميع سجلات التشخيص");
     }
   };
 
   return (
     <Space orientation="vertical" size={14} style={{ width: "100%" }}>
-      <DebugSection title="关于调试日志">
+      <DebugSection title="حول سجل التصحيح">
         <MaaLogAnalyzerIntro />
       </DebugSection>
       {logState.status === "error" && (
         <Alert
           type="error"
           showIcon
-          title="读取 maafw.log 失败"
+          title="فشلت قراءة maafw.log"
           description={logState.message}
         />
       )}
-      <DebugSection title="调试日志（maafw.log）">
+      <DebugSection title="سجل التصحيح (maafw.log)">
         <Space orientation="vertical" size={10} style={{ width: "100%" }}>
           <Space wrap>
             <Button
@@ -211,37 +211,37 @@ export function DebugLogPanel({
               loading={logState.status === "loading"}
               onClick={refreshLog}
             >
-              刷新
+              تحديث
             </Button>
             <Button icon={<FolderOpenOutlined />} onClick={openDir}>
-              打开所在文件夹
+              فتح المجلد الذي يحويه
             </Button>
             <Button
               icon={<DownloadOutlined />}
               loading={exporting}
               onClick={exportMFWLogs}
             >
-              一键打包诊断日志
+              تجميع سجلات التشخيص بنقرة
             </Button>
             {logState.status === "loaded" && logState.content && (
               <Button
                 icon={<CopyOutlined />}
                 onClick={() => {
                   navigator.clipboard.writeText(logState.content).then(
-                    () => message.success("已复制日志全文"),
-                    () => message.error("复制失败"),
+                    () => message.success("تم نسخ السجل كاملًا"),
+                    () => message.error("فشل النسخ"),
                   );
                 }}
               >
-                复制全文
+                نسخ النص كاملًا
               </Button>
             )}
-            {logState.truncated && <Tag color="orange">仅显示末尾片段</Tag>}
+            {logState.truncated && <Tag color="orange">يتم عرض المقطع الأخير فقط</Tag>}
             {logState.size !== undefined && (
               <Tag>{formatSize(logState.size)}</Tag>
             )}
             {logState.modTime && (
-              <Text type="secondary">更新于 {logState.modTime}</Text>
+              <Text type="secondary">آخر تحديث {logState.modTime}</Text>
             )}
           </Space>
           {logState.path && (
@@ -254,11 +254,11 @@ export function DebugLogPanel({
               {logState.content}
             </pre>
           ) : logState.status === "loaded" ? (
-            <Empty description="maafw.log 内容为空" />
+            <Empty description="محتوى maafw.log فارغ" />
           ) : logState.status === "error" && !logState.exists ? (
-            <Empty description="maafw.log 不存在，执行一次调试任务后再试" />
+            <Empty description="ملف maafw.log غير موجود، شغّل مهمة تصحيح واحدة ثم أعد المحاولة" />
           ) : (
-            <Empty description="点击刷新读取 maafw.log" />
+            <Empty description="انقر على التحديث لقراءة maafw.log" />
           )}
         </Space>
       </DebugSection>

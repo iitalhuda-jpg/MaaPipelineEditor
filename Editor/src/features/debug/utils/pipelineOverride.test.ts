@@ -109,7 +109,7 @@ describe("parseDebugPipelineOverrideDraft", () => {
     const result = parseDebugPipelineOverrideDraft("[]");
 
     expect(result.overrides).toBeUndefined();
-    expect(result.error).toContain("Override 必须是 JSON 对象");
+    expect(result.error).toContain("يجب أن يكون Override كائن JSON");
   });
 
   it("rejects non-object node payloads", () => {

@@ -117,7 +117,7 @@ function WikiAnchorBase({ path, title, description }: WikiAnchorProps) {
     <div className={style.tipContent}>
       <div className={style.tipTitle}>{title}</div>
       {description && <div className={style.tipDesc}>{description}</div>}
-      <div className={style.tipHint}>长按 W 或长按图标查看详情</div>
+      <div className={style.tipHint}>اضغط مطولاً على W أو على الأيقونة للتفاصيل</div>
       <div className={style.progressBar} style={{ opacity: holding ? 1 : 0 }}>
         <div
           className={style.progressFill}

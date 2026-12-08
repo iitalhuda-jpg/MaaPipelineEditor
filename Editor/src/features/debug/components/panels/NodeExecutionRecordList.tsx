@@ -33,10 +33,10 @@ const selectedItemStyle: CSSProperties = {
 };
 
 const statusLabels: Record<DebugNodeExecutionStatus, string> = {
-  running: "运行中",
-  succeeded: "成功",
-  failed: "失败",
-  visited: "已访问",
+  running: "قيد التشغيل",
+  succeeded: "نجاح",
+  failed: "فشل",
+  visited: "تمت زيارتها",
 };
 
 const statusColors: Record<DebugNodeExecutionStatus, string> = {
@@ -201,21 +201,21 @@ function GroupTitle({
   return (
     <Space wrap size={4}>
       <Text strong>{group.label ?? group.runtimeName}</Text>
-      {group.syntheticKind && <Tag color="purple">系统记录</Tag>}
+      {group.syntheticKind && <Tag color="purple">سجل نظامي</Tag>}
       <Tag>
-        运行{" "}
+        التشغيل{" "}
         {formatDebugRunDisplayName(
           group.runId,
           findDebugRunFirstTimestamp(group.runId, events),
         )}
       </Tag>
-      <Tag>{group.occurrenceCount} 次</Tag>
+      <Tag>{group.occurrenceCount} مرة</Tag>
       <Tag>
         seq {group.firstSeq}-{group.lastSeq}
       </Tag>
-      <Tag>事件 {group.eventCount}</Tag>
-      {group.hasFailure && <Tag color="red">含失败</Tag>}
-      {group.hasArtifact && <Tag color="purple">含产物</Tag>}
+      <Tag>أحداث {group.eventCount}</Tag>
+      {group.hasFailure && <Tag color="red">يحوي فشلًا</Tag>}
+      {group.hasArtifact && <Tag color="purple">يحوي مخرجات</Tag>}
     </Space>
   );
 }
@@ -225,11 +225,11 @@ function RecordTitle({ record }: { record: DebugNodeExecutionRecord }) {
     <Space wrap size={4}>
       <Text strong>{record.label ?? record.runtimeName}</Text>
       <StatusTag status={record.status} />
-      <Tag>第 {record.occurrence} 次</Tag>
-      {record.syntheticKind && <Tag color="purple">系统记录</Tag>}
+      <Tag>المرة {record.occurrence}</Tag>
+      {record.syntheticKind && <Tag color="purple">سجل نظامي</Tag>}
       {record.unmapped && <Tag color="orange">runtimeName-only</Tag>}
       {record.hasFailure && record.status !== "failed" && (
-        <Tag color="red">含失败</Tag>
+        <Tag color="red">يحوي فشلًا</Tag>
       )}
     </Space>
   );
@@ -250,7 +250,7 @@ function RecordMeta({
 
   return (
     <Space wrap size={4} style={{ marginTop: 6 }}>
-      <Tag>运行 {runLabel}</Tag>
+      <Tag>التشغيل {runLabel}</Tag>
       <Tag>{formatDebugNodeDisplayName(record, record.runtimeName)}</Tag>
       {record.fileId && <Tag>{record.fileId}</Tag>}
       {record.nodeId && <Tag>{record.nodeId}</Tag>}
@@ -259,32 +259,32 @@ function RecordMeta({
       </Tag>
       {record.durationMs !== undefined && (
         <Tag>
-          耗时 {formatDebugNodeExecutionDuration(record.durationMs)}
+          المدة {formatDebugNodeExecutionDuration(record.durationMs)}
           {record.durationSource === "performance" ? " · performance" : ""}
         </Tag>
       )}
-      <Tag>事件 {record.eventCount}</Tag>
-      <Tag>识别 {record.recognitionCount}</Tag>
-      <Tag>动作 {record.actionCount}</Tag>
+      <Tag>أحداث {record.eventCount}</Tag>
+      <Tag>التعرف {record.recognitionCount}</Tag>
+      <Tag>إجراء {record.actionCount}</Tag>
       <Tag>Next {record.nextListCount}</Tag>
       {record.attributionMode === "next" &&
         record.nextCandidateSummary.candidateCount > 0 && (
           <Tag color="blue">
-            候选 {record.nextCandidateSummary.candidateCount} · 命中{" "}
-            {record.nextCandidateSummary.hitCount} · 映射边{" "}
+            المرشحون {record.nextCandidateSummary.candidateCount} · تطابق{" "}
+            {record.nextCandidateSummary.hitCount} · وصلات مرتبطة{" "}
             {record.nextCandidateSummary.edgeCount}
           </Tag>
         )}
       {record.attributionMode === "node" &&
         record.sourceNextOwnerLabel && (
           <Tag color="geekblue">
-            来源 {record.sourceNextOwnerLabel} NextList
+            المصدر {record.sourceNextOwnerLabel} NextList
           </Tag>
         )}
       {record.attributionMode === "node" &&
         record.recognitionTargetRuntimeNames.length > 0 && (
           <Tag>
-            目标 {record.recognitionTargetRuntimeNames.slice(0, 3).join(", ")}
+            الهدف {record.recognitionTargetRuntimeNames.slice(0, 3).join(", ")}
           </Tag>
         )}
       <Tag>Artifact {record.detailRefs.length + record.screenshotRefs.length}</Tag>
@@ -320,27 +320,27 @@ function CompactRecordMeta({
 
   return (
     <Space wrap size={4} style={{ marginTop: 6 }}>
-      <Tag>运行 {runLabel}</Tag>
+      <Tag>التشغيل {runLabel}</Tag>
       {record.durationMs !== undefined && (
-        <Tag>耗时 {formatDebugNodeExecutionDuration(record.durationMs)}</Tag>
+        <Tag>المدة {formatDebugNodeExecutionDuration(record.durationMs)}</Tag>
       )}
       {terminalRecognitionCount > 0 && (
         <Tag>
-          识别 {terminalRecognitionCount} · hit {hitCount} · miss {missCount}
+          التعرف {terminalRecognitionCount} · تطابق {hitCount} · لم يتطابق {missCount}
         </Tag>
       )}
       {terminalActionCount > 0 && (
-        <Tag>动作 {terminalActionCount}</Tag>
+        <Tag>إجراء {terminalActionCount}</Tag>
       )}
       {record.nextCandidateSummary.candidateCount > 0 && (
         <Tag color="blue">
-          Next {record.nextCandidateSummary.candidateCount} · 命中{" "}
+          Next {record.nextCandidateSummary.candidateCount} · تطابق{" "}
           {record.nextCandidateSummary.hitCount}
         </Tag>
       )}
       {record.sourceNextOwnerLabel && (
         <Tag color="geekblue">
-          来源 {record.sourceNextOwnerLabel} NextList
+          المصدر {record.sourceNextOwnerLabel} NextList
         </Tag>
       )}
       {artifactCount > 0 && <Tag color="purple">Artifact {artifactCount}</Tag>}

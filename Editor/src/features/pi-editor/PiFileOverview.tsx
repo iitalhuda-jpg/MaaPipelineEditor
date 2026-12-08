@@ -10,39 +10,39 @@ export function PiFileOverview({ tab, definitions, onAdd }: {
   const language = tab.kind === 'language';
   const filename = (tab.relativePath || tab.path).split(/[\\/]/).pop();
   return <div className={styles.overview}>
-    <section className={styles.fileInfo} aria-label="文件信息">
+    <section className={styles.fileInfo} aria-label="معلومات الملف">
       <header className={styles.header}>
         <span className={styles.fileIcon} aria-hidden><FileTextOutlined /></span>
         <div className={styles.title}>
-          <span className={styles.eyebrow}>文件信息</span>
+          <span className={styles.eyebrow}>معلومات الملف</span>
           <h2>{filename}</h2>
         </div>
       </header>
       <dl className={styles.metadata}>
-        <div className={styles.path}><dt>文件路径</dt><dd>{tab.path}</dd></div>
-        <div><dt>文件类型</dt><dd>{language ? '语言文件' : '任务与选项文件'}</dd></div>
-        <div><dt>项目关联</dt><dd>{tab.imported ? '已加入项目' : '未加入项目 · 不参与运行'}</dd></div>
-        <div><dt>本文件对象</dt><dd>{definitions.length} 个{language ? '文案' : '对象'}</dd></div>
-        <div><dt>保存状态</dt><dd>{tab.conflict ? '磁盘内容有变更' : piDirty(tab) ? '有未保存的修改' : '无未保存修改'}</dd></div>
+        <div className={styles.path}><dt>مسار الملف</dt><dd>{tab.path}</dd></div>
+        <div><dt>نوع الملف</dt><dd>{language ? 'ملف لغة' : 'ملف مهام وخيارات'}</dd></div>
+        <div><dt>ارتباط المشروع</dt><dd>{tab.imported ? 'مضاف إلى المشروع' : 'غير مضاف إلى المشروع · لا يشارك في التشغيل'}</dd></div>
+        <div><dt>عناصر هذا الملف</dt><dd>{definitions.length} {language ? 'نص' : 'عنصر'}</dd></div>
+        <div><dt>حالة الحفظ</dt><dd>{tab.conflict ? 'تغيّر محتوى القرص' : piDirty(tab) ? 'توجد تعديلات غير محفوظة' : 'لا توجد تعديلات غير محفوظة'}</dd></div>
       </dl>
     </section>
-    <section className={styles.guide} aria-label="文件编辑指引">
+    <section className={styles.guide} aria-label="إرشادات تحرير الملف">
       <h3>{definitions.length ? '继续编辑文件' : '从这里开始编辑'}</h3>
       <p>{definitions.length ? '从左侧目录选择对象查看详情，也可以继续添加内容。' : language ? '这个文件还没有文案，添加第一条文案开始编辑。' : '这个文件还没有对象，添加任务或选项开始组织配置。'}</p>
       <div className={styles.methods}>
         <div className={styles.method}>
-          <h4><UnorderedListOutlined aria-hidden />结构化编辑</h4>
+          <h4><UnorderedListOutlined aria-hidden />تحرير منظّم</h4>
           <p>{language ? '逐条填写文案内容，便于查找和维护。' : '通过表单填写配置，对象会出现在左侧目录中。'}</p>
           <div className={styles.actions}>
-            <Button type="primary" icon={<PlusOutlined aria-hidden />} onClick={() => onAdd(language ? 'translation' : 'task')}>{language ? '新建文案' : '新建任务'}</Button>
-            {!language && <Button onClick={() => onAdd('option')}>新建选项</Button>}
+            <Button type="primary" icon={<PlusOutlined aria-hidden />} onClick={() => onAdd(language ? 'translation' : 'task')}>{language ? 'إنشاء نص' : 'إنشاء مهمة'}</Button>
+            {!language && <Button onClick={() => onAdd('option')}>إنشاء خيار</Button>}
           </div>
         </div>
         <div className={styles.method}>
-          <h4><CodeOutlined aria-hidden />源码编辑</h4>
-          <p>查看或编辑整个文件，适合粘贴配置、批量调整内容。</p>
+          <h4><CodeOutlined aria-hidden />تحرير المصدر</h4>
+          <p>عرض الملف كاملًا أو تحريره، مناسب للصق الإعدادات وتعديل المحتوى دفعة واحدة.</p>
           <div className={styles.actions}>
-            <Button icon={<CodeOutlined aria-hidden />} onClick={() => store.getState().mode(tab.path, 'source')}>编辑源码</Button>
+            <Button icon={<CodeOutlined aria-hidden />} onClick={() => store.getState().mode(tab.path, 'source')}>تحرير المصدر</Button>
           </div>
         </div>
       </div>

@@ -30,7 +30,7 @@ function ToolbarPanel() {
       <EmbedSyncButton />
       {showLocalActions && showJsonPreviewButton && <JsonPreviewButton />}
       {showLocalActions && showOpenLocalButton && <OpenLocalButton />}
-      <WikiAnchor path="10.工作流面板/90.导入与导出.html" title="导入与导出" description="Pipeline文件的导入导出" />
+      <WikiAnchor path="10.工作流面板/90.导入与导出.html" title="الاستيراد والتصدير" description="استيراد وتصدير ملفات Pipeline" />
     </div>
   );
 }

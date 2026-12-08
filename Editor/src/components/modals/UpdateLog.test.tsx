@@ -20,22 +20,22 @@ describe("UpdateLog", () => {
       .closest("button");
 
     expect(versionButton).not.toBeNull();
-    expect(within(versionButton!).getByText("上次打开")).toBeInTheDocument();
-    expect(screen.getAllByText("上次打开")).toHaveLength(1);
+    expect(within(versionButton!).getByText("آخر فتح")).toBeInTheDocument();
+    expect(screen.getAllByText("آخر فتح")).toHaveLength(1);
     const currentVersionButton = within(
-      screen.getByLabelText("版本时间线"),
+      screen.getByLabelText("الخط الزمني للإصدارات"),
     )
       .getByText(`v${updateLogs[0].version}`)
       .closest("button");
 
     expect(currentVersionButton).not.toBeNull();
     expect(
-      within(currentVersionButton!).getByText("当前版本"),
+      within(currentVersionButton!).getByText("الإصدار الحالي"),
     ).toBeInTheDocument();
-    expect(screen.getAllByText("当前版本")).toHaveLength(1);
+    expect(screen.getAllByText("الإصدار الحالي")).toHaveLength(1);
     expect(
       screen.getByText(
-        `（由 v${lastOpenedVersion} 更新至 v${updateLogs[0].version}）`,
+        `(من v${lastOpenedVersion} إلى v${updateLogs[0].version})`,
       ),
     ).toBeInTheDocument();
   });

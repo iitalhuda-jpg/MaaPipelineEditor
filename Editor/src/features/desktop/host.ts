@@ -24,6 +24,6 @@ export function desktopInvoke<T>(
   args?: Record<string, unknown>,
 ): Promise<T> {
   if (!desktopContext || !window.__TAURI__)
-    return Promise.reject(new Error("桌面宿主不可用"));
+    return Promise.reject(new Error("المضيف المكتبي غير متاح"));
   return window.__TAURI__.core.invoke<T>(command, args);
 }

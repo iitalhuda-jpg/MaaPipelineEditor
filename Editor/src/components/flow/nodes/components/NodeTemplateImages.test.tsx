@@ -48,14 +48,14 @@ it("opens the template editor and closes without propagating gestures to the nod
     </div>,
   );
   const button = screen.getByRole("button", {
-    name: "编辑模板 templates/button.png",
+    name: "تحرير القالب templates/button.png",
   });
   fireEvent.mouseDown(button);
   fireEvent.click(button);
   const dialog = await screen.findByRole("dialog");
-  expect(screen.getByText("模板图片编辑")).toBeInTheDocument();
-  expect(screen.queryByText("暂无 ROI")).not.toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "保存到原文件" })).toBeDisabled();
+  expect(screen.getByText("تحرير صورة القالب")).toBeInTheDocument();
+  expect(screen.queryByText("لا توجد ROI")).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "حفظ في الملف الأصلي" })).toBeDisabled();
   fireEvent.mouseDown(dialog);
   expect(drag).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: /close/i }));

@@ -49,7 +49,7 @@ export const useProcessStore = create<ProcessState>((set) => ({
         {
           id,
           label,
-          detail: initial?.detail ?? "正在准备操作",
+          detail: initial?.detail ?? "جارٍ Vorbereite العملية",
           progress: initial?.progress ?? 8,
         },
       ],
@@ -129,7 +129,7 @@ export async function runWithProcess<T>(
       await wait(
         Math.max(0, minimumVisibleMs - elapsedMs - completeHoldMs),
       );
-      process.update({ detail: "操作已完成", progress: 100 });
+      process.update({ detail: "انتهت العملية", progress: 100 });
       await wait(completeHoldMs);
     } else {
       // Keep the layer mounted while React commits and paints task results.

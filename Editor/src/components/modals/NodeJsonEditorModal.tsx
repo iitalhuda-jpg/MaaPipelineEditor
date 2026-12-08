@@ -54,7 +54,7 @@ function validateMfwNodeJson(jsonString: string): {
 }
 
 function getErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : "无法解析";
+  return error instanceof Error ? error.message : "تعذر التحليل";
 }
 
 export const NodeJsonEditorModal = memo(
@@ -122,7 +122,7 @@ export const NodeJsonEditorModal = memo(
       const validationResult = validateMfwNodeJson(jsonValue);
 
       if (!validationResult.valid) {
-        setValidationError(validationResult.error || "验证失败");
+        setValidationError(validationResult.error || "فشل التحقق");
         return;
       }
 
@@ -170,9 +170,9 @@ export const NodeJsonEditorModal = memo(
         title={
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <CodeOutlined style={{ fontSize: 20 }} />
-            <span style={{ fontSize: 18, fontWeight: 600 }}>编辑节点 JSON</span>
+            <span style={{ fontSize: 18, fontWeight: 600 }}>تحرير JSON للعقدة</span>
             <Text type="secondary" style={{ fontSize: 14, marginLeft: 8 }}>
-              {getNodeTypeLabel(node.type)} - {node.data.label || "未命名"}
+              {getNodeTypeLabel(node.type)} - {node.data.label || "بدون اسم"}
             </Text>
           </div>
         }
@@ -185,7 +185,7 @@ export const NodeJsonEditorModal = memo(
           <Button key="cancel" onClick={onClose} icon={<CloseOutlined />}>
             取消
           </Button>,
-          <Tooltip key="format-tooltip" title="格式化 JSON">
+          <Tooltip key="format-tooltip" title="تنسيق JSON">
             <Button
               key="format"
               onClick={handleFormat}

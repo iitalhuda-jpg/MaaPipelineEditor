@@ -139,7 +139,7 @@ describe("getEmbedHostName", () => {
   });
 
   it("falls back by locale when host information is missing", () => {
-    expect(getEmbedHostName(null, "zh-cn")).toBe("宿主");
+    expect(getEmbedHostName(null, "zh-cn")).toBe("المضيف");
     expect(getEmbedHostName(undefined, "en-us")).toBe("Host");
     expect(getEmbedHostName({ id: "custom-editor", name: "  " }, "en-us")).toBe(
       "Host",

@@ -31,8 +31,8 @@ export function parseDebugPipelineOverrideDraft(
     parsed = JSON.parse(draft);
   } catch (error) {
     return {
-      error: `Override JSON 语法错误: ${
-        error instanceof Error ? error.message : "无法解析"
+      error: `Overrid JSON syntax error: ${
+        error instanceof Error ? error.message : "لا يمكن التحليل"
       }`,
     };
   }
@@ -40,7 +40,7 @@ export function parseDebugPipelineOverrideDraft(
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
     return {
       error:
-        "Override 必须是 JSON 对象，格式示例：{ \"RuntimeName\": { ...partial pipeline... } }",
+        "يجب أن يكون Override كائن JSON، مثال على التنسيق: { \"RuntimeName\": { ...partial pipeline... } }",
     };
   }
 

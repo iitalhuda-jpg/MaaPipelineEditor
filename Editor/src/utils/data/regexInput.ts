@@ -8,8 +8,8 @@ export function formatRegexInput(value: string, mode: RegexInputMode): string {
 export function parseRegexInput(text: string, mode: RegexInputMode): string {
   if (mode !== "json") return text;
   const value: unknown = JSON.parse(`"${text}"`);
-  if (typeof value !== "string") throw new Error("请输入 JSON 转义文本");
+  if (typeof value !== "string") throw new Error("يرجى إدخال نص JSON مEscape");
   return value;
 }
 
-export const regexInputError = String.raw`JSON 转义无效，本次输入未应用。反斜杠请写成 \\，双引号写成 \"，不加外围双引号。`;
+export const regexInputError = String.raw`تشفير JSON غير صالح، لم يتم تطبيق هذا الإدخال. يرجى كتابة شرطة مائلة عكسي كـ \\، وعلامات اقتباس مزدوجة كـ \"، بدون علامات اقتباس مزدوجة محيطة.`;

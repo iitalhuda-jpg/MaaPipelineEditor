@@ -25,13 +25,13 @@ import style from "../../../styles/panels/AIHistoryPanel.module.less";
 import { renderMarkdown } from "./AIConversationMarkdown";
 
 const statusLabels: Record<HarnessRunStatus, string> = {
-  queued: "排队中",
-  running: "运行中",
-  waiting_tool: "执行工具",
-  succeeded: "已完成",
-  failed: "失败",
-  cancelled: "已停止",
-  partial: "部分完成",
+  queued: "في الانتظار",
+  running: "قيد التشغيل",
+  waiting_tool: "تنفيذ أداة",
+  succeeded: "اكتمل",
+  failed: "فشل",
+  cancelled: "تم الإيقاف",
+  partial: "اكتمل جزئيًا",
 };
 
 const bubbleRoles: ComponentProps<typeof Bubble.List>["role"] = {
@@ -142,29 +142,29 @@ function renderToolDetails(projection: ToolProjection): ReactNode {
   const result = projection.result?.result;
   return (
     <div className={style.toolDetails}>
-      <ToolField label="参数">
+      <ToolField label="المعاملات">
         {projection.requested.argumentsSummary || "{}"}
       </ToolField>
       <PiToolDetails result={result} />
       {result?.data !== undefined && (
-        <ToolField label="结果">{formatToolValue(result.data)}</ToolField>
+        <ToolField label="النتيجة">{formatToolValue(result.data)}</ToolField>
       )}
       {result?.changes?.length ? (
-        <ToolField label="变更">{result.changes.join("；")}</ToolField>
+        <ToolField label="التغييرات">{result.changes.join("؛ ")}</ToolField>
       ) : null}
       {result?.validationErrors?.length ? (
-        <ToolField label="校验" error>
+        <ToolField label="التحقق" error>
           {result.validationErrors.join("；")}
         </ToolField>
       ) : null}
       {result?.error && (
-        <ToolField label="错误" error>
+        <ToolField label="خطأ" error>
           {result.error.message}
         </ToolField>
       )}
       {result && (
-        <ToolField label="状态">
-          {result.stateDomain === "pi" ? "PI 草稿 " : ""}v{result.stateVersion}{result.undoable ? " · 可撤销" : ""}
+        <ToolField label="الحالة">
+          {result.stateDomain === "pi" ? "مسودة PI " : ""}v{result.stateVersion}{result.undoable ? " · قابل للتراجع" : ""}
         </ToolField>
       )}
     </div>
@@ -191,7 +191,7 @@ function createToolChain(
     const status = getToolStatus(projection, runStatus);
     return {
       key: projection.requested.id,
-      title: projection.requested.toolName || "无效工具调用",
+      title: projection.requested.toolName || "استدعاء أداة غير صالح",
       status,
       blink: status === "loading",
       collapsible: true,
@@ -202,7 +202,7 @@ function createToolChain(
 }
 
 function createMessageHeader(
-  role: "你" | "MPE Harness",
+  role: "أنت" | "MPE Harness",
   timestamp?: number,
 ): ReactNode {
   return (
@@ -240,7 +240,7 @@ function ReasoningThink({
 
   return (
     <Think
-      title={thinking ? "思考中" : "已思考"}
+      title={thinking ? "يفكر" : "تم التفكير"}
       loading={thinking}
       blink={thinking}
       expanded={expanded}
@@ -277,7 +277,7 @@ function createBubbleItems(
       key: `${run.id}-tools-${firstRequest.id}`,
       role: "tools",
       content: createToolChain(toolSegment, run.status),
-      header: "工具调用",
+      header: "استدعاء أداة",
     });
     toolSegment = [];
   };
@@ -296,7 +296,7 @@ function createBubbleItems(
         key: event.id,
         role: "user",
         content: { text: event.text ?? "" },
-        header: createMessageHeader("你", event.timestamp),
+        header: createMessageHeader("أنت", event.timestamp),
         status: "local",
       });
       return;

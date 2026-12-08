@@ -29,7 +29,7 @@ export async function saveNodesToImage(
     // 确定节点
     const targetNodes = selectedNodes.length > 0 ? selectedNodes : allNodes;
     if (targetNodes.length === 0) {
-      message.warning("没有可保存的节点");
+      message.warning("لا توجد عقد قابلة للحفظ");
       return;
     }
 
@@ -38,7 +38,7 @@ export async function saveNodesToImage(
       ".react-flow__viewport"
     ) as HTMLElement;
     if (!viewportElement) {
-      message.error("无法找到画布元素");
+      message.error("لم يتم العثور على عنصر اللوحة");
       return;
     }
 
@@ -78,11 +78,11 @@ export async function saveNodesToImage(
 
     message.success(
       selectedNodes.length > 0
-        ? `已保存 ${selectedNodes.length} 个选中节点为图片`
-        : `已保存全部 ${allNodes.length} 个节点为图片`
+        ? `تم حفظ ${selectedNodes.length} عقدة مختارة كصورة`
+        : `تم حفظ كافة ${allNodes.length} عقد كصورة`
     );
   } catch (error) {
     console.error("保存图片失败:", error);
-    message.error("保存图片失败");
+    message.error("فشل حفظ الصورة");
   }
 }

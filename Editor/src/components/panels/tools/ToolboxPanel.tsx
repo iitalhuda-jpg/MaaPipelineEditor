@@ -48,42 +48,42 @@ interface ToolConfig {
 const TOOLBOX_TOOLS: ToolConfig[] = [
   {
     key: "ocr",
-    label: "OCR 文字识别",
+    label: "التعرف الضوئي على الحروف (OCR)",
     icon: "icon-ocr1",
     iconSize: 22,
     modalType: "ocr",
   },
   {
     key: "template",
-    label: "模板截图",
+    label: "لقطة القالب",
     icon: "icon-jietu",
     iconSize: 22,
     modalType: "template",
   },
   {
     key: "color",
-    label: "颜色取点",
+    label: "اختيار اللون",
     icon: "icon-ic_quseqi",
     iconSize: 22,
     modalType: "color",
   },
   {
     key: "roi",
-    label: "区域选择",
+    label: "تحديد المنطقة",
     icon: "icon-kuangxuanzhong",
     iconSize: 22,
     modalType: "roi",
   },
   {
     key: "roi_offset",
-    label: "偏移测量",
+    label: "قياس الإزاحة",
     icon: "icon-celiang1",
     iconSize: 22,
     modalType: "roi_offset",
   },
   {
     key: "delta",
-    label: "位移差值 (dx/dy)",
+    label: "قيمة الإزاحة (dx/dy)",
     icon: "icon-celiang2",
     iconSize: 22,
     modalType: "delta",
@@ -123,7 +123,7 @@ function ToolboxPanel() {
   // 检查连接状态
   const checkConnection = useCallback(() => {
     if (connectionStatus !== "connected") {
-      message.error("请先连接本地服务与设备");
+      message.error("يرجى الاتصال بالخادم المحلي والجهاز أولاً");
       return false;
     }
     return true;
@@ -133,7 +133,7 @@ function ToolboxPanel() {
   const openTool = useCallback(
     (modalType: ToolConfig["modalType"]) => {
       if (isEmbed) {
-        showEmbedServiceNotice("字段快捷工具");
+        showEmbedServiceNotice("أدوات الحقول السريعة");
         return;
       }
       if (!checkConnection()) return;
@@ -166,7 +166,7 @@ function ToolboxPanel() {
   const handleOCRConfirm = useCallback(
     (text: string, roi?: [number, number, number, number]) => {
       setLastResult({ type: "ocr", text, roi });
-      message.success("OCR 识别完成");
+      message.success("اكتمل التعرف الضوئي على الحروف (OCR)");
     },
     [],
   );
@@ -179,7 +179,7 @@ function ToolboxPanel() {
       roi?: [number, number, number, number],
     ) => {
       setLastResult({ type: "template", path: templatePath, greenMask, roi });
-      message.success("模板截图已保存");
+      message.success("تم حفظ لقطة القالب");
     },
     [],
   );
@@ -188,7 +188,7 @@ function ToolboxPanel() {
   const handleColorConfirm = useCallback(
     (color: [number, number, number] | [number]) => {
       setLastResult({ type: "color", color });
-      message.success("颜色取点完成");
+      message.success("اكتمل اختيار اللون");
     },
     [],
   );
@@ -197,7 +197,7 @@ function ToolboxPanel() {
   const handleROIConfirm = useCallback(
     (roi: [number, number, number, number]) => {
       setLastResult({ type: "roi", roi });
-      message.success("区域选择完成");
+      message.success("اكتمل تحديد المنطقة");
     },
     [],
   );
@@ -206,7 +206,7 @@ function ToolboxPanel() {
   const handleROIOffsetConfirm = useCallback(
     (offset: [number, number, number, number]) => {
       setLastResult({ type: "roi_offset", offset });
-      message.success("偏移测量完成");
+      message.success("اكتمل قياس الإزاحة");
     },
     [],
   );
@@ -214,7 +214,7 @@ function ToolboxPanel() {
   // Delta 确认回调
   const handleDeltaConfirm = useCallback((delta: number, mode: "dx" | "dy") => {
     setLastResult({ type: mode, delta });
-    message.success(`${mode === "dx" ? "水平" : "垂直"}位移测量完成`);
+    message.success(`${mode === "dx" ? "أفقي" : "عمودي"} اكتمل قياس الإزاحة`);
   }, []);
 
   // 复制值到剪贴板
@@ -266,7 +266,7 @@ function ToolboxPanel() {
     }
 
     navigator.clipboard.writeText(valueStr).then(() => {
-      message.success("已复制值");
+      message.success("تم نسخ القيمة");
     });
   }, [lastResult]);
 
@@ -314,7 +314,7 @@ function ToolboxPanel() {
     }
 
     navigator.clipboard.writeText(keyValueStr).then(() => {
-      message.success("已复制键值对");
+      message.success("تم نسخ أزواج المفاتيح والقيم");
     });
   }, [lastResult]);
 
@@ -327,7 +327,7 @@ function ToolboxPanel() {
 
     switch (lastResult.type) {
       case "ocr":
-        label = "OCR 结果";
+        label = "نتيجة OCR";
         content = (
           <div className={style.resultContent}>
             <div className={style.resultText}>{lastResult.text}</div>
@@ -340,18 +340,18 @@ function ToolboxPanel() {
         );
         break;
       case "template":
-        label = "模板截图";
+        label = "لقطة القالب";
         content = (
           <div className={style.resultContent}>
             <div className={style.resultText}>{lastResult.path}</div>
             <div className={style.resultMeta}>
-              绿幕: {lastResult.greenMask ? "是" : "否"}
+              الشاشة الخضراء: {lastResult.greenMask ? "نعم" : "لا"}
             </div>
           </div>
         );
         break;
       case "color":
-        label = "取色结果";
+        label = "نتيجة اختيار اللون";
         // 根据颜色值长度判断模式
         if (lastResult.color.length === 1) {
           // GRAY模式
@@ -386,7 +386,7 @@ function ToolboxPanel() {
         }
         break;
       case "roi":
-        label = "区域结果";
+        label = "نتيجة المنطقة";
         content = (
           <div className={style.resultContent}>
             [{lastResult.roi.join(", ")}]
@@ -394,7 +394,7 @@ function ToolboxPanel() {
         );
         break;
       case "roi_offset":
-        label = "偏移结果";
+        label = "نتيجة الإزاحة";
         content = (
           <div className={style.resultContent}>
             [{lastResult.offset.join(", ")}]
@@ -402,11 +402,11 @@ function ToolboxPanel() {
         );
         break;
       case "dx":
-        label = "水平位移";
+        label = "الإزاحة الأفقية";
         content = <div className={style.resultContent}>{lastResult.delta}</div>;
         break;
       case "dy":
-        label = "垂直位移";
+        label = "الإزاحة الرأسية";
         content = <div className={style.resultContent}>{lastResult.delta}</div>;
         break;
     }
@@ -422,7 +422,7 @@ function ToolboxPanel() {
               icon={<CopyOutlined />}
               onClick={copyValue}
             >
-              复制值
+              نسخ القيمة
             </Button>
             <Button
               type="text"
@@ -430,7 +430,7 @@ function ToolboxPanel() {
               icon={<CopyOutlined />}
               onClick={copyKeyValue}
             >
-              复制键值对
+              نسخ أزواج المفاتيح والقيم
             </Button>
           </div>
         </div>
@@ -468,7 +468,7 @@ function ToolboxPanel() {
       {ocrModalOpen && (
         <LazyFeature
           loader={loadOCRModal}
-          loadingLabel="正在加载 OCR 工具包"
+          loadingLabel="جارٍ تحميل حزمة أدوات OCR"
           componentProps={{
             open: ocrModalOpen,
             onClose: () => setOcrModalOpen(false),
@@ -479,7 +479,7 @@ function ToolboxPanel() {
       {templateModalOpen && (
         <LazyFeature
           loader={loadTemplateModal}
-          loadingLabel="正在加载模板截图工具包"
+          loadingLabel="جارٍ تحميل حزمة أدوات لقطة القالب"
           componentProps={{
             open: templateModalOpen,
             onClose: () => setTemplateModalOpen(false),
@@ -490,7 +490,7 @@ function ToolboxPanel() {
       {colorModalOpen && (
         <LazyFeature
           loader={loadColorModal}
-          loadingLabel="正在加载取色工具包"
+          loadingLabel="جارٍ تحميل حزمة أدوات اختيار اللون"
           componentProps={{
             open: colorModalOpen,
             onClose: () => setColorModalOpen(false),
@@ -501,7 +501,7 @@ function ToolboxPanel() {
       {roiModalOpen && (
         <LazyFeature
           loader={loadROIModal}
-          loadingLabel="正在加载 ROI 工具包"
+          loadingLabel="جارٍ تحميل حزمة أدوات ROI"
           componentProps={{
             open: roiModalOpen,
             onClose: () => setRoiModalOpen(false),
@@ -512,7 +512,7 @@ function ToolboxPanel() {
       {roiOffsetModalOpen && (
         <LazyFeature
           loader={loadROIOffsetModal}
-          loadingLabel="正在加载偏移测量工具包"
+          loadingLabel="جارٍ تحميل حزمة أدوات قياس الإزاحة"
           componentProps={{
             open: roiOffsetModalOpen,
             onClose: () => setRoiOffsetModalOpen(false),
@@ -523,7 +523,7 @@ function ToolboxPanel() {
       {deltaModalOpen && (
         <LazyFeature
           loader={loadDeltaModal}
-          loadingLabel="正在加载位移测量工具包"
+          loadingLabel="جارٍ تحميل حزمة أدوات قياس الإزاحة"
           componentProps={{
             open: deltaModalOpen,
             onClose: () => setDeltaModalOpen(false),

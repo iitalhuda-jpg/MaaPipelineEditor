@@ -78,7 +78,7 @@ function SearchPanel() {
         value: `${node.label}__${index}`,
         label: node.label,
         nodeName: node.label,
-        filePath: node.isCurrentFile ? "当前文件" : node.relativePath,
+        filePath: node.isCurrentFile ? "الملف الحالي" : node.relativePath,
         matchedFieldValue: node.matchedFieldValue,
       }));
       setOptions(filtered);
@@ -91,7 +91,7 @@ function SearchPanel() {
     (label: string) => {
       const targetNodeId = findNodeIdByLabel(label);
       if (!targetNodeId || !selectAndCenterNode(targetNodeId)) {
-        message.warning("未找到该节点");
+        message.warning("لم يتم العثور على هذه العقدة");
         return;
       }
 
@@ -116,7 +116,7 @@ function SearchPanel() {
           : `已跳转到 ${nodeInfo.relativePath} 并定位节点: ${nodeInfo.label}`,
       );
     } else {
-      message.warning("跳转失败");
+      message.warning("فشل الانتقال");
     }
     setIsOpen(false);
     setOptions([]);
@@ -161,11 +161,11 @@ function SearchPanel() {
         if (results.length > 0) {
           navigateToNode(results[0]);
         } else {
-          message.warning("未找到匹配节点");
+          message.warning("لم يتم العثور على عقدة مطابقة");
         }
       }
     } else {
-      message.info("请输入节点名或字段值");
+      message.info("يرجى إدخال اسم العقدة أو قيمة الحقل");
     }
   }, [searchValue, searchResults, enableCrossFileSearch, navigateToNode]);
 
@@ -198,7 +198,7 @@ function SearchPanel() {
           if (results.length > 0) {
             navigateToNode(results[0]);
           } else {
-            message.warning("未找到匹配节点");
+            message.warning("لم يتم العثور على عقدة مطابقة");
           }
         }
       }
@@ -245,7 +245,7 @@ function SearchPanel() {
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         onKeyDown={handleKeyDown}
-        placeholder="搜索节点名或字段值..."
+        placeholder="ابحث باسم العقدة أو قيمة الحقل..."
         size="large"
         allowClear
         // 自定义下拉选项渲染
@@ -270,7 +270,7 @@ function SearchPanel() {
         )}
       />
       <div className={style["search-buttons"]}>
-        <Tooltip placement="bottom" title="搜索节点">
+        <Tooltip placement="bottom" title="بحث عن العقد">
           <IconFont
             className={style["search-icon"]}
             name="icon-AIsousuo1"
@@ -282,7 +282,7 @@ function SearchPanel() {
         <div className={style.devider}>
           <div></div>
         </div>
-        <Tooltip placement="left" title="节点列表">
+        <Tooltip placement="left" title="قائمة العقد">
           <DownOutlined
             className={classNames(
               style["search-icon"],

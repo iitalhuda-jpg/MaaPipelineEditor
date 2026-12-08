@@ -43,16 +43,16 @@ const NodeListItem = forwardRef<HTMLDivElement, NodeListItemProps>(function Node
       return `${node.recognitionType} → ${node.actionType}`;
     }
     if (node.nodeType === "external") {
-      return "外部引用";
+      return "مرجع خارجي";
     }
     if (node.nodeType === "anchor") {
-      return "重定向";
+      return "إعادة توجيه";
     }
     if (node.nodeType === "sticker") {
-      return "注释";
+      return "ملاحظة";
     }
     if (node.nodeType === "group") {
-      return "分组";
+      return "مجموعة";
     }
     return "";
   };

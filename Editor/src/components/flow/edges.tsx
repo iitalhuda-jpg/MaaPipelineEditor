@@ -590,7 +590,7 @@ function MarkedEdge(props: EdgeProps) {
             style={controlPointStyle}
             onMouseDown={handleMouseDown}
             onDoubleClick={handleDoubleClick}
-            title="拖拽调整路径，双击重置"
+            title="اسحب لضبط المسار، انقر مرتين لإعادة الضبط"
           />
         )}
         {/* 标签 */}

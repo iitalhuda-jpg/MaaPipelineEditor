@@ -39,28 +39,28 @@ interface PanelItem {
 const panels: PanelItem[] = [
   {
     id: "setup",
-    label: "调试配置",
+    label: "إعدادات التصحيح",
     icon: <SettingOutlined />,
-    description: "配置资源、控制器和 Agent，统一检查调试准备状态并定位问题。",
+    description: "ضبط الموارد والمتحكم والوكيل، والتحقق من حالة الاستعداد للتصحيح وتحديد المشكلات.",
   },
   {
     id: "overview",
-    label: "中控台",
+    label: "لوحة التحكم",
     icon: <ProfileOutlined />,
-    description: "运行控制、展示会话选择和当前/最新运行摘要。",
+    description: "التحكم في التشغيل، واختيار جلسات العرض، وملخص التشغيل الحالي/الأخير.",
   },
   {
     id: "node-execution",
-    label: "节点线",
+    label: "مسار العقد",
     icon: <NodeIndexOutlined />,
-    description: "按 Pipeline 节点聚合已选展示会话，查看执行路径和节点详情。",
+    description: "تجميع جلسات العرض المحددة حسب عقد Pipeline، وعرض مسار التنفيذ وتفاصيل العقد.",
   },
   {
     id: "debug-log",
-    label: "调试日志",
+    label: "سجل التصحيح",
     icon: <FileSearchOutlined />,
     description:
-      "查看调试产物 maafw.log 的末尾内容，可直接打开日志文件或其所在文件夹。",
+      "عرض نهاية ملف التصحيح maafw.log، ويمكن فتح ملف السجل مباشرة أو المجلد الذي يوجد فيه.",
   },
 ];
 
@@ -69,14 +69,14 @@ const nodeExecutionHeadings: Record<
   Pick<PanelItem, "label" | "description">
 > = {
   next: {
-    label: "节点线（Next 模式）",
+    label: "مسار العقد (وضع Next)",
     description:
-      "以节点为单位查看调试结果。\nNext 模式：以 MFW 内部执行逻辑为单位组织，将当前节点的 action 与 next-list 中的所有 reco 放在一起",
+      "عرض نتائج التصحيح لكل عقدة.\nوضع Next: التنظيم حسب منطق تنفيذ MFW الداخلي، حيث يتم تجميع action للعقدة الحالية مع جميع reco في next-list معًا",
   },
   node: {
-    label: "节点线（Pair 模式）",
+    label: "مسار العقد (وضع Pair)",
     description:
-      "以节点为单位查看调试结果。\nPair 模式：以物理节点（即定义的JSON）为单位组织，将某个节点的一次 reco-action 对放在一起",
+      "عرض نتائج التصحيح لكل عقدة.\nوضع Pair: التنظيم حسب العقدة الفعلية (أي JSON المعرّف)، حيث يتم تجميع زوج reco-action الواحد لعقدة معينة معًا",
   },
 };
 
@@ -220,8 +220,8 @@ function DebugModalContent({ onRuntimeReady }: DebugModalProps) {
           <span style={{ marginTop: 5 }}>
             <WikiAnchor
               path="20.本地服务/40.流程级调试.html"
-              title="流程级调试"
-              description="快速验证节点行为与流程执行"
+              title="تصحيح على مستوى المسار"
+              description="التحقق السريع من سلوك العقد وتنفيذ المسار"
             />
           </span>
         </span>
@@ -294,18 +294,18 @@ function DebugModalContent({ onRuntimeReady }: DebugModalProps) {
               <Alert
                 type="warning"
                 showIcon
-                title="调试前置条件未满足"
+                title="شروط التصحيح المسبقة غير مستوفاة"
                 description={
                   <div>
                     <div>{controller.debugReadinessDescription}</div>
                     <div>
-                      详情请参考{" "}
+                      للتفاصيل راجع{" "}
                       <a
                         href="https://mpe.codax.site/docs/guide/server/debug.html#%E5%89%8D%E7%BD%AE%E6%9D%A1%E4%BB%B6"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        流程级调试-前置条件
+                        تصحيح المسار - الشروط المسبقة
                       </a>
                     </div>
                   </div>

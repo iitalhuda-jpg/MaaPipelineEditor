@@ -28,7 +28,7 @@ const startupMocks = vi.hoisted(() => ({
 }));
 
 vi.mock("./features/project-interface/projectInterfaceService", () => ({ initializeProjectInterface: startupMocks.initializePI }));
-vi.mock("./features/project-interface/ProjectHome", () => ({ ProjectHome: () => <div>项目首页内容</div> }));
+vi.mock("./features/project-interface/ProjectHome", () => ({ ProjectHome: () => <div>محتوى الصفحة الرئيسية</div> }));
 
 vi.mock("./utils/embedBridge", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./utils/embedBridge")>()),
@@ -233,7 +233,7 @@ describe("App startup", () => {
     ).toHaveBeenCalledOnce();
 
     expect(startupMocks.updateBootScreen).toHaveBeenCalledWith({
-      detail: "正在恢复上次编辑内容",
+      detail: "جارٍ استعادة محتوى آخر جلسة تعديل",
       progress: 72,
     });
     expect(startupMocks.finishBootScreenWhenReady).not.toHaveBeenCalled();
@@ -244,7 +244,7 @@ describe("App startup", () => {
     });
 
     expect(startupMocks.finishBootScreenWhenReady).toHaveBeenCalledWith({
-      detail: "正在呈现上次编辑画布",
+      detail: "جارٍ عرض لوحة آخر جلسة تعديل",
     });
     view.unmount();
     expect(startupMocks.disposeLocalBridgeConnection).toHaveBeenCalledOnce();

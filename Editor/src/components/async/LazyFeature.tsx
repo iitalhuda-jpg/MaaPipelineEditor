@@ -105,7 +105,7 @@ function FeatureLoadingIndicator({
   return (
     <ProcessIndicator
       label={label}
-      detail="正在加载…"
+      detail="يتم التحميل…"
       mode={mode}
     />
   );
@@ -160,8 +160,8 @@ export function LazyFeature<Props extends object>({
       }}
       fallback={(retry) => (
         <ProcessIndicator
-          label={`${loadingLabel}失败`}
-          detail="功能模块未能完成加载，请重试；若持续失败，请重新打开编辑器"
+          label={`فشل: ${loadingLabel}`}
+          detail="فشل تحميل وحدة الميزة، يرجى المحاولة مرة أخرى؛ إذا استمر الفشل، يرجى إعادة فتح المحرر"
           mode={mode}
           error
           onRetry={retry}

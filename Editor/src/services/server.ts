@@ -53,17 +53,17 @@ export class LocalWebSocketServer {
           this.clearConnectTimeout();
           this.isConnecting = false;
           this.emitConnecting(false);
-          message.success(`已连接到本地服务`);
+          message.success(`تم الاتصال بالخادم المحلي`);
           this.emitStatus(true);
         } else {
           console.error(
-            "[WebSocket] 协议版本不匹配，前端需求:",
+            "[WebSocket] discrepancy in protocol version, frontend requires:",
             PROTOCOL_VERSION,
-            "，当前本地服务协议:",
+            ", current local server protocol:",
             data.required_version,
           );
           message.error(
-            `协议版本不匹配，前端需求: ${PROTOCOL_VERSION}，当前本地服务协议: ${data.required_version}，请按后端提示更新`,
+            `discrepancy in protocol version, frontend requires: ${PROTOCOL_VERSION}, current local server protocol: ${data.required_version}, please update according to backend instructions`,
           );
           // 主动断开连接
           this.disconnect();
@@ -124,7 +124,7 @@ export class LocalWebSocketServer {
     // 防止重复连接
     if (this.isConnecting) {
       console.warn("[WebSocket] Connection already in progress");
-      message.warning("正在尝试连接本地服务中，请稍候...");
+      message.warning("جاري محاولة الاتصال بالخادم المحلي، يرجى الانتظار...");
       return;
     }
 
@@ -143,8 +143,8 @@ export class LocalWebSocketServer {
           const key = `connection-error-${Date.now()}`;
           notification.error({
             key,
-            title: "连接超时",
-            description: "请检查本地服务是否已启动或端口是否可用",
+            title: "انتهت مهلة الاتصال",
+            description: "يرجى التحقق مما إذا كان الخادم المحلي قد بدأ أو ما إذا كانت المنفذ متاحاً",
             placement: "topRight",
             duration: 5,
             actions: createElement(
@@ -159,7 +159,7 @@ export class LocalWebSocketServer {
                   notification.destroy(key);
                 },
               },
-              "查看文档",
+              "عرض المستندات",
             ),
           });
           this.ws.close();
@@ -199,8 +199,8 @@ export class LocalWebSocketServer {
         const key = `connection-error-${Date.now()}`;
         notification.error({
           key,
-          title: "连接失败",
-          description: "请检查本地服务是否已启动或端口是否可用",
+          title: "فشل الاتصال",
+          description: "يرجى التحقق مما إذا كان الخادم المحلي قد بدأ أو ما إذا كانت المنفذ متاحاً",
           placement: "topRight",
           duration: 5,
           actions: createElement(
@@ -215,7 +215,7 @@ export class LocalWebSocketServer {
                 notification.destroy(key);
               },
             },
-            "查看文档",
+            "عرض المستندات",
           ),
         });
       };
@@ -224,7 +224,7 @@ export class LocalWebSocketServer {
         this.clearConnectTimeout();
         this.isConnecting = false;
         this.emitConnecting(false);
-        message.info("本地服务已断开连接");
+        message.info("تم فصل الاتصال بالخادم المحلي");
         this.emitStatus(false);
         this.ws = null;
       };
@@ -234,10 +234,10 @@ export class LocalWebSocketServer {
       this.isConnecting = false;
       this.emitConnecting(false);
       const key = `connection-error-${Date.now()}`;
-      const errorMsg = error instanceof Error ? error.message : "未知错误";
+      const errorMsg = error instanceof Error ? error.message : "خطأ غير معروف";
       notification.error({
         key,
-        title: "本地服务连接失败",
+        title: "فشل اتصال الخادم المحلي",
         description: errorMsg,
         placement: "topRight",
         duration: 5,
@@ -253,7 +253,7 @@ export class LocalWebSocketServer {
               notification.destroy(key);
             },
           },
-          "查看文档",
+          "عرض المستندات",
         ),
       });
       this.emitStatus(false);

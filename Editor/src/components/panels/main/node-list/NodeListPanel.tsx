@@ -40,7 +40,7 @@ const NODE_LIST_FIXED_CONTENT_HEIGHT = 69;
 const PREVIEW_OPEN_DELAY_MS = 300;
 
 const NODE_TYPE_OPTIONS: SelectProps["options"] = [
-  { value: "all", label: "全部类型" },
+  { value: "all", label: "جميع الأنواع" },
   { value: NodeTypeEnum.Pipeline, label: "Pipeline" },
   { value: NodeTypeEnum.External, label: "External" },
   { value: NodeTypeEnum.Anchor, label: "Anchor" },
@@ -302,7 +302,7 @@ function NodeListPanel({ visible, onClose, anchorEl }: NodeListPanelProps) {
       <div className={style["node-list-header"]}>
         <Search
           className={style["filter-input"]}
-          placeholder="筛选节点..."
+          placeholder="تصفية العقد..."
           value={keyword}
           onChange={(event) => setKeyword(event.target.value)}
           allowClear
@@ -318,8 +318,8 @@ function NodeListPanel({ visible, onClose, anchorEl }: NodeListPanelProps) {
         />
         <WikiAnchor
           path="10.工作流面板/20.节点.html"
-          title="节点"
-          description="节点类型与属性详解"
+          title="العقد"
+          description="شرح أنواع العقد وخصائصها"
         />
       </div>
 
@@ -337,7 +337,7 @@ function NodeListPanel({ visible, onClose, anchorEl }: NodeListPanelProps) {
         <div className={style["node-list-content"]}>
           <Empty
             className={style["empty-state"]}
-            description={<span className={style["empty-text"]}>暂无节点</span>}
+            description={<span className={style["empty-text"]}>لا توجد عقد</span>}
             image={Empty.PRESENTED_IMAGE_SIMPLE}
           />
         </div>

@@ -9,8 +9,8 @@ import { valueAt } from './json';
 import styles from './PiSidebar.module.less';
 
 const kindLabels: Record<string, string> = {
-  task: '任务', option: '选项', controller: '控制器', resource: '资源', group: '分组',
-  translation: '文案', preset: '预设', setting: '设置', pretask: '前置任务',
+  task: 'مهمة', option: 'خيار', controller: 'متحكم', resource: 'مورد', group: 'مجموعة',
+  translation: 'نص', preset: 'إعداد مسبق', setting: 'إعداد', pretask: 'مهمة سابقة',
 };
 
 export function PiSidebar({ tab, definitions, busy, invalid, onAdd }: {
@@ -29,23 +29,23 @@ export function PiSidebar({ tab, definitions, busy, invalid, onAdd }: {
     store.getState().select(tab.path, pointer);
     store.getState().mode(tab.path, 'form');
   };
-  return <aside className={styles.sidebar} aria-label="PI 文件导航">
+  return <aside className={styles.sidebar} aria-label="التنقل في ملفات PI">
     <div className={styles.header}>
-      <div className={styles.fileKind}>{tab.kind === 'entry' ? '项目入口' : tab.kind === 'language' ? '语言文件' : '任务与选项文件'}</div>
-      {!tab.imported && <p className={styles.notice}>未加入项目 · 不参与运行</p>}
-      <Segmented block aria-label="编辑模式" disabled={busy} value={invalid ? 'source' : tab.mode}
+      <div className={styles.fileKind}>{tab.kind === 'entry' ? 'مدخل المشروع' : tab.kind === 'language' ? 'ملف لغة' : 'ملف مهام وخيارات'}</div>
+      {!tab.imported && <p className={styles.notice}>غير مضاف إلى المشروع · لا يشارك في التشغيل</p>}
+      <Segmented block aria-label="وضع التحرير" disabled={busy} value={invalid ? 'source' : tab.mode}
         onChange={mode => store.getState().mode(tab.path, mode as 'form' | 'source')}
-        options={[{ value: 'form', label: '结构化', tooltip: '结构化编辑', disabled: invalid }, { value: 'source', label: '源码' }]} />
+        options={[{ value: 'form', label: 'منظّم', tooltip: 'تحرير منظّم', disabled: invalid }, { value: 'source', label: 'المصدر' }]} />
     </div>
     <div className={styles.directoryTools}>
       {tab.kind !== 'language' && <button className={styles.navItem} data-active={!tab.selected && tab.mode === 'form' && !invalid} aria-current={!tab.selected && tab.mode === 'form' && !invalid ? 'page' : undefined} disabled={busy || invalid} onClick={() => select('')}>
         <FileTextOutlined /><span>{tab.kind === 'entry' ? '项目与导入' : '文件概览'}</span>
       </button>}
-      <div className={styles.directoryTitle}>本文件对象</div>
-      <Input aria-label="搜索本文件对象" placeholder="搜索对象…" prefix={<SearchOutlined />} allowClear disabled={busy} value={search} onChange={e => setSearch(e.target.value)} />
+      <div className={styles.directoryTitle}>عناصر هذا الملف</div>
+      <Input aria-label="البحث في عناصر هذا الملف" placeholder="ابحث عن عنصر…" prefix={<SearchOutlined />} allowClear disabled={busy} value={search} onChange={e => setSearch(e.target.value)} />
     </div>
-    <nav className={styles.directory} aria-label="本文件对象" inert={busy}>
-      {invalid ? <p className={styles.empty}>修复源码后可浏览对象目录。</p> : kinds.map(kind => {
+    <nav className={styles.directory} aria-label="عناصر هذا الملف" inert={busy}>
+      {invalid ? <p className={styles.empty}>أصلح المصدر لتتمكن من تصفح قائمة العناصر.</p> : kinds.map(kind => {
         const all = definitions.filter(d => d.kind === kind);
         const items = matches.filter(d => d.kind === kind);
         if (query && !items.length) return null;
@@ -56,7 +56,7 @@ export function PiSidebar({ tab, definitions, busy, invalid, onAdd }: {
             <button className={styles.groupToggle} aria-expanded={open} aria-controls={`${id}-${kind}`} onClick={() => setExpanded(state => ({ ...state, [kind]: !open }))}>
               {open ? <DownOutlined /> : <RightOutlined />}<span>{label}</span><span className={styles.count}>{query ? `${items.length} / ${all.length}` : all.length}</span>
             </button>
-            {creatable.includes(kind) && <Button type="text" size="small" icon={<PlusOutlined />} aria-label={`新建${label}`} title={`新建${label}`} onClick={() => { setExpanded(state => ({ ...state, [kind]: true })); onAdd(kind); }} />}
+            {creatable.includes(kind) && <Button type="text" size="small" icon={<PlusOutlined />} aria-label={`إنشاء ${label}`} title={`إنشاء ${label}`} onClick={() => { setExpanded(state => ({ ...state, [kind]: true })); onAdd(kind); }} />}
           </div>
           <div id={`${id}-${kind}`} hidden={!open} className={styles.groupItems}>
             <PiSortableList tab={tab} pointer={'/' + kind} items={items} itemKey={d => d.name} itemLabel={d => d.name}
@@ -69,15 +69,15 @@ export function PiSidebar({ tab, definitions, busy, invalid, onAdd }: {
           </div>
         </section>;
       })}
-      {!invalid && query && <p className={styles.empty}>清空搜索后可拖动排序</p>}
-      {!invalid && query && !matches.length && <p className={styles.empty}>未找到匹配的对象</p>}
+      {!invalid && query && <p className={styles.empty}>امسح البحث لتتمكن من السحب للترتيب</p>}
+      {!invalid && query && !matches.length && <p className={styles.empty}>لم يتم العثور على عنصر مطابق</p>}
     </nav>
     <footer className={styles.footer}>
       <div className={styles.saveStatus} role="status"><span className={styles.statusDot} data-dirty={dirty} />{tab.conflict ? '磁盘内容有变更' : dirty ? '有未保存的修改' : '无未保存修改'}</div>
       <div className={styles.fileActions}>
-        <Button className={styles.saveButton} type="primary" icon={<SaveOutlined />} loading={busy} onClick={() => void savePiTab(tab.path).catch(reportPiError)}>保存</Button>
-        <Button type="text" icon={<UndoOutlined />} aria-label="撤销" title="撤销" disabled={!tab.undo.length || busy} onClick={() => store.getState().history(tab.path)} />
-        <Button type="text" icon={<RedoOutlined />} aria-label="重做" title="重做" disabled={!tab.redo.length || busy} onClick={() => store.getState().history(tab.path, true)} />
+        <Button className={styles.saveButton} type="primary" icon={<SaveOutlined />} loading={busy} onClick={() => void savePiTab(tab.path).catch(reportPiError)}>حفظ</Button>
+        <Button type="text" icon={<UndoOutlined />} aria-label="تراجع" title="تراجع" disabled={!tab.undo.length || busy} onClick={() => store.getState().history(tab.path)} />
+        <Button type="text" icon={<RedoOutlined />} aria-label="إعادة" title="إعادة" disabled={!tab.redo.length || busy} onClick={() => store.getState().history(tab.path, true)} />
       </div>
     </footer>
   </aside>;

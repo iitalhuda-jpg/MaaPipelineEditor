@@ -86,7 +86,7 @@ export function DebugImageRoiPanel({
         )}
         <Input.Search
           allowClear
-          placeholder="筛选 ROI / box / score"
+          placeholder="تصفية ROI / box / score"
           size="small"
           value={searchText}
           onChange={(event) => onSearchChange(event.target.value)}
@@ -97,12 +97,12 @@ export function DebugImageRoiPanel({
           size="small"
           onClick={toggleFiltered}
         >
-          {allFilteredVisible ? "隐藏当前结果" : "显示当前结果"}
+          {allFilteredVisible ? "إخفاء النتائج الحالية" : "عرض النتائج الحالية"}
         </Button>
         <List
           size="small"
           dataSource={filteredOverlays}
-          locale={{ emptyText: "暂无 ROI" }}
+          locale={{ emptyText: "لا توجد ROI" }}
           renderItem={(overlay, index) => {
             const active =
               overlay.id === focusedOverlayId || overlay.id === hoveredOverlayId;

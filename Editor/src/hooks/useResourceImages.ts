@@ -78,12 +78,12 @@ export function imageBlobToDataUrl(blob: Blob): Promise<string> {
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") {
-        resolve(reader.result);
+          resolve(reader.result);
       } else {
-        reject(new Error("图片数据转换失败"));
+        reject(new Error("فشل تحويل بيانات الصورة"));
       }
     };
-    reader.onerror = () => reject(reader.error ?? new Error("图片读取失败"));
+    reader.onerror = () => reject(reader.error ?? new Error("فشل قراءة الصورة"));
     reader.readAsDataURL(blob);
   });
 }

@@ -38,7 +38,7 @@ function ErrorPanel() {
   return (
     <div className={panelClass}>
       <div className="header">
-        <div className={classNames("title", style.title)}>错误列表</div>
+        <div className={classNames("title", style.title)}>قائمة الأخطاء</div>
       </div>
       {errorRows.length > 0 && (
         <VirtualList

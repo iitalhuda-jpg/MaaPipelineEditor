@@ -13,18 +13,18 @@ describe("OCR auxiliary overlays", () => {
       success: true, hit: true, all: [box],
       filtered: [{ ...box, text: "应用" }], best: { ...box, text: "应用" },
     }} />);
-    fireEvent.click(screen.getByRole("button", { name: "辅助框" }));
+    fireEvent.click(screen.getByRole("button", { name: "إطار مساعد" }));
     const dialog = await screen.findByRole("dialog");
     const panel = within(dialog).getByRole("complementary");
     const checks = within(panel).getAllByRole("checkbox");
     expect(checks[0]).not.toBeChecked();
     expect(checks[1]).toBeChecked();
-    fireEvent.click(within(panel).getByRole("button", { name: "原始结果" }));
+    fireEvent.click(within(panel).getByRole("button", { name: "النتائج الأصلية" }));
     expect(checks[0]).toBeChecked();
     expect(checks[1]).not.toBeChecked();
-    fireEvent.click(within(panel).getByRole("button", { name: "原始结果 #1" }));
-    expect(within(dialog).getByText("识别: 应 用")).toBeInTheDocument();
-    expect(within(dialog).getByText("置信度: 0.950")).toBeInTheDocument();
+    fireEvent.click(within(panel).getByRole("button", { name: "النتائج الأصلية #1" }));
+    expect(within(dialog).getByText("التعرف: 应 用")).toBeInTheDocument();
+    expect(within(dialog).getByText("الثقة: 0.950")).toBeInTheDocument();
     fireEvent.click(checks[0]);
     expect(checks[0]).not.toBeChecked();
   });
@@ -33,7 +33,7 @@ describe("OCR auxiliary overlays", () => {
     render(<OCROverlayPreview screenshot="data:image/png;base64,test" result={{
       success: true, hit: false, all: [box], filtered: [], best: null,
     }} />);
-    fireEvent.click(screen.getByRole("button", { name: "辅助框" }));
+    fireEvent.click(screen.getByRole("button", { name: "إطار مساعد" }));
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getByRole("checkbox")).toBeChecked();
   });

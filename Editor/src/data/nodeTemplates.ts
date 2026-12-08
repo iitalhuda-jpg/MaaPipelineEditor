@@ -12,36 +12,36 @@ export interface NodeTemplateType {
 
 export const nodeTemplates: NodeTemplateType[] = [
   {
-    label: "空节点",
+    label: "عقدة فارغة",
     iconName: "icon-kongjiedian",
     iconSize: 32,
   },
   {
-    label: "外部节点",
+    label: "عقدة خارجية",
     iconName: "icon-xiaofangtongdao",
     iconSize: 24,
     nodeType: NodeTypeEnum.External,
   },
   {
-    label: "重定向节点 (Anchor)",
+    label: "عقدة إعادة التوجيه (Anchor)",
     iconName: "icon-ziyuan",
     iconSize: 24,
     nodeType: NodeTypeEnum.Anchor,
   },
   {
-    label: "便签贴纸",
+    label: "ملاحظة لاصقة",
     iconName: "icon-bianqian1",
     iconSize: 26,
     nodeType: NodeTypeEnum.Sticker,
   },
   {
-    label: "分组框",
+    label: "صندوق المجموعة",
     iconName: "icon-kuangxuanzhong",
     iconSize: 26,
     nodeType: NodeTypeEnum.Group,
   },
   {
-    label: "文字识别",
+    label: "التعرف على النصوص",
     iconName: "icon-ocr",
     data: () => ({
       recognition: {
@@ -55,7 +55,7 @@ export const nodeTemplates: NodeTemplateType[] = [
     }),
   },
   {
-    label: "图像识别",
+    label: "التعرف على الصور",
     iconName: "icon-tuxiang",
     data: () => ({
       recognition: {
@@ -69,7 +69,7 @@ export const nodeTemplates: NodeTemplateType[] = [
     }),
   },
   {
-    label: "无延迟节点",
+    label: "عقدة بدون تأخير",
     iconName: "icon-weizhihang",
     iconSize: 30,
     data: () => ({
@@ -80,7 +80,7 @@ export const nodeTemplates: NodeTemplateType[] = [
     }),
   },
   {
-    label: "直接点击",
+    label: "النقر المباشر",
     iconName: "icon-dianji",
     data: () => ({
       action: {

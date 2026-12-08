@@ -20,7 +20,7 @@ describe("AIHarnessErrorBoundary", () => {
       </XProvider>,
     );
 
-    expect(screen.getByRole("alert")).toHaveTextContent("对话内容渲染失败");
+    expect(screen.getByRole("alert")).toHaveTextContent("فشل عرض محتوى المحادثة");
     expect(screen.getByRole("button", { name: /重新加载/ })).toBeInTheDocument();
     consoleError.mockRestore();
   });

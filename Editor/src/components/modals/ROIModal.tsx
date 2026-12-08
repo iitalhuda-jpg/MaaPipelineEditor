@@ -220,7 +220,7 @@ export const ROIModal = memo(
     // 确定回填
     const handleConfirm = useCallback(() => {
       if (!rectangle) {
-        message.warning("请先框选区域");
+        message.warning("يرجى تحديد المنطقة أولًا");
         return;
       }
 
@@ -308,7 +308,7 @@ export const ROIModal = memo(
       <ScreenshotModalBase
         open={open}
         onClose={onClose}
-        title="ROI 区域配置"
+        title="إعداد منطقة ROI"
         width={900}
         confirmDisabled={!rectangle}
         onConfirm={handleConfirm}
@@ -344,19 +344,19 @@ export const ROIModal = memo(
               }}
             />
             <span style={{ fontSize: 14, fontWeight: 500, color: "#262626" }}>
-              ROI 坐标
+              إحداثيات ROI
             </span>
             <span style={{ fontSize: 12, color: "#8c8c8c" }}>[x, y, w, h]</span>
             <Tooltip
               title={
                 <div>
                   <div style={{ fontWeight: 500, marginBottom: 4 }}>
-                    负数坐标说明 (v5.6+)
+                    شرح الإحداثيات السالبة (v5.6+)
                   </div>
-                  <div>• x 负数：从右边缘计算</div>
-                  <div>• y 负数：从下边缘计算</div>
-                  <div>• w/h 为 0：延伸至边缘</div>
-                  <div>• w/h 负数：取绝对值， 作为右下角</div>
+                  <div>• x السالبة: تُحسب من الحافة اليمنى</div>
+                  <div>• y السالبة: تُحسب من الحافة السفلية</div>
+                  <div>• w/h = 0: تمتد حتى الحافة</div>
+                  <div>• w/h السالبة: تُؤخذ القيمة المطلقة، وتُعتبر الزاوية اليمنى السفلية</div>
                 </div>
               }
             >
@@ -387,14 +387,14 @@ export const ROIModal = memo(
                 style={{ width: 80 }}
                 disabled={!screenshot}
               />
-              <Tooltip title="负数从右边缘计算">
+              <Tooltip title="السالبة تُحسب من الحافة اليمنى">
                 <span
                   style={{
                     fontSize: 10,
                     color: rectangle && rectangle.x < 0 ? "#faad14" : "#bfbfbf",
                   }}
                 >
-                  {rectangle && rectangle.x < 0 ? "←右" : ""}
+                  {rectangle && rectangle.x < 0 ? "←يمين" : ""}
                 </span>
               </Tooltip>
               <span
@@ -417,14 +417,14 @@ export const ROIModal = memo(
                 style={{ width: 80 }}
                 disabled={!screenshot}
               />
-              <Tooltip title="负数从下边缘计算">
+              <Tooltip title="السالبة تُحسب من الحافة السفلية">
                 <span
                   style={{
                     fontSize: 10,
                     color: rectangle && rectangle.y < 0 ? "#faad14" : "#bfbfbf",
                   }}
                 >
-                  {rectangle && rectangle.y < 0 ? "↑下" : ""}
+                  {rectangle && rectangle.y < 0 ? "↑أسفل" : ""}
                 </span>
               </Tooltip>
             </Space>
@@ -449,7 +449,7 @@ export const ROIModal = memo(
                 style={{ width: 80 }}
                 disabled={!screenshot}
               />
-              <Tooltip title="0 表示延伸至右边缘，负数取绝对值并将 作为右下角">
+              <Tooltip title="0 تعني الامتداد حتى الحافة اليمنى، والسالبة تُؤخذ قيمتها المطلقة وتُعتبر الزاوية اليمنى السفلية">
                 <span
                   style={{
                     fontSize: 10,
@@ -458,7 +458,7 @@ export const ROIModal = memo(
                   }}
                 >
                   {rectangle && rectangle.width === 0
-                    ? "→边"
+                    ? "→حافة"
                     : rectangle && rectangle.width < 0
                       ? "←→"
                       : ""}
@@ -484,7 +484,7 @@ export const ROIModal = memo(
                 style={{ width: 80 }}
                 disabled={!screenshot}
               />
-              <Tooltip title="0 表示延伸至下边缘，负数取绝对值并将 作为右下角">
+              <Tooltip title="0 تعني الامتداد حتى الحافة السفلية، والسالبة تُؤخذ قيمتها المطلقة وتُعتبر الزاوية اليمنى السفلية">
                 <span
                   style={{
                     fontSize: 10,
@@ -493,7 +493,7 @@ export const ROIModal = memo(
                   }}
                 >
                   {rectangle && rectangle.height === 0
-                    ? "↓边"
+                    ? "↓حافة"
                     : rectangle && rectangle.height < 0
                       ? "↑↓"
                       : ""}
@@ -538,7 +538,7 @@ export const ROIModal = memo(
                               marginBottom: 4,
                             }}
                           >
-                            <span style={{ color: "#1890ff" }}>左上: </span>[
+                            <span style={{ color: "#1890ff" }}>أعلى يسار: </span>[
                             {resolved.split.topLeft.x},{" "}
                             {resolved.split.topLeft.y},{" "}
                             {resolved.split.topLeft.width},{" "}
@@ -547,7 +547,7 @@ export const ROIModal = memo(
                         )}
                         {resolved.split.bottomRight && (
                           <div style={{ fontSize: 12, color: "#262626" }}>
-                            <span style={{ color: "#1890ff" }}>右下: </span>[
+                            <span style={{ color: "#1890ff" }}>أسفل يمين: </span>[
                             {resolved.split.bottomRight.x},{" "}
                             {resolved.split.bottomRight.y},{" "}
                             {resolved.split.bottomRight.width},{" "}

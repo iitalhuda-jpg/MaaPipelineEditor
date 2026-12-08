@@ -96,7 +96,7 @@ export const ScreenshotModalBase = memo(
     title,
     boundedLayout = false,
     previewFooter,
-    confirmText = "确定",
+        confirmText = "موافق",
     confirmDisabled = false,
     onConfirm,
     extraButtons,
@@ -180,11 +180,11 @@ export const ScreenshotModalBase = memo(
           setImageLoaded(false);
           onScreenshotChangeRef.current?.(result.image, "device");
         } else {
-          message.error(result.error || "截图失败");
+          message.error(result.error || "فشل التقاط الشاشة");
         }
       } catch (error) {
         if (!(error instanceof DOMException && error.name === "AbortError")) {
-          message.error(error instanceof Error ? error.message : "截图失败");
+          message.error(error instanceof Error ? error.message : "فشل التقاط الشاشة");
         }
       } finally {
         if (requestAbortControllerRef.current === abortController) {
@@ -207,7 +207,7 @@ export const ScreenshotModalBase = memo(
         if (!file) return;
 
         if (!file.type.startsWith("image/")) {
-          message.warning("请选择图片文件");
+          message.warning("يرجى اختيار ملف صورة");
           return;
         }
 
@@ -220,7 +220,7 @@ export const ScreenshotModalBase = memo(
           onScreenshotChangeRef.current?.(dataUrl, "upload");
         };
         reader.onerror = () => {
-          message.error("图片读取失败");
+          message.error("تعذر قراءة الصورة");
         };
         reader.readAsDataURL(file);
       },
@@ -308,7 +308,7 @@ export const ScreenshotModalBase = memo(
           },
         }}
       >
-        <Spin spinning={isLoading} description="截图中...">
+        <Spin spinning={isLoading} description="جارٍ التقاط الشاشة...">
           {/* 左右分栏布局 */}
           <div className={boundedLayout ? styles.boundedLayout : undefined}
             style={boundedLayout ? undefined : { display: "flex", gap: 16, minHeight: 500 }}>
@@ -335,35 +335,35 @@ export const ScreenshotModalBase = memo(
                       color: "#262626",
                     }}
                   >
-                    截图预览
+                    معاينة لقطة الشاشة
                   </span>
                   <Button
                     icon={<UploadOutlined />}
                     onClick={handleUploadClick}
                     size="small"
                   >
-                    上传图片
+                    رفع صورة
                   </Button>
                 </Space>
 
                 {/* 视图控制 */}
                 {screenshot && (
                   <Space size={4}>
-                    <Tooltip title="缩小 (滚轮向下)">
+                    <Tooltip title="تصغير (عجلة الفأرة للأسفل)">
                       <Button
                         size="small"
                         icon={<ZoomOutOutlined />}
                         onClick={handleZoomOut}
                       />
                     </Tooltip>
-                    <Tooltip title="放大 (滚轮向上)">
+                    <Tooltip title="تكبير (عجلة الفأرة للأعلى)">
                       <Button
                         size="small"
                         icon={<ZoomInOutlined />}
                         onClick={handleZoomIn}
                       />
                     </Tooltip>
-                    <Tooltip title="适应窗口">
+                    <Tooltip title="ملاءمة النافذة">
                       <Button
                         size="small"
                         icon={<FullscreenOutlined />}
@@ -415,8 +415,8 @@ export const ScreenshotModalBase = memo(
                   >
                     <span style={{ color: "#999" }}>
                       {isConnected
-                        ? "等待截图..."
-                        : "未连接设备，请点击上方“上传图片”选择本地图片作为底图"}
+                        ? "بانتظار التقاط الشاشة..."
+                        : "الجهاز غير متصل، يرجى الضغط على «رفع صورة» بالأعلى لاختيار صورة محلية كخلفية"}
                     </span>
                     {!isConnected && (
                       <Button
@@ -426,7 +426,7 @@ export const ScreenshotModalBase = memo(
                           openConnectionPanel();
                         }}
                       >
-                        打开连接设备面板
+                        فتح لوحة الاتصال بالجهاز
                       </Button>
                     )}
                   </div>
@@ -437,7 +437,7 @@ export const ScreenshotModalBase = memo(
               {screenshot && (
                 <div style={{ marginTop: 8, textAlign: "center" }}>
                   <span style={{ color: "#8c8c8c", fontSize: 12 }}>
-                    💡 滚轮缩放 | 按住空格或中键拖动
+                    💡 تكبير/تصغير بعجلة الفأرة | اضغط مطولًا على المسافة أو الزر الأوسط للسحب
                   </span>
                 </div>
               )}
@@ -462,7 +462,7 @@ export const ScreenshotModalBase = memo(
                   color: "#262626",
                 }}
               >
-                调节参数
+                  ضبط المعاملات
               </div>
 
               {/* 自定义工具栏 */}
@@ -496,14 +496,14 @@ export const ScreenshotModalBase = memo(
                 }}
               >
                 <Space size="small">
-                  <Tooltip title={isConnected ? "" : "未连接设备"}>
+                  <Tooltip title={isConnected ? "" : "الجهاز غير متصل"}>
                     <Button
                       icon={<ReloadOutlined />}
                       onClick={requestScreenshot}
                       disabled={isLoading || !isConnected}
                       size={boundedLayout ? undefined : "small"}
                     >
-                      重新截图
+                      إعادة التقاط
                     </Button>
                   </Tooltip>
                   {!boundedLayout && <Button
@@ -511,7 +511,7 @@ export const ScreenshotModalBase = memo(
                     onClick={handleClose}
                     size="small"
                   >
-                    取消
+                    إلغاء
                   </Button>}
                 </Space>
                 <Space size="small">

@@ -9,14 +9,14 @@ export function RecorderSteps() {
   const detailsOpen = useRecorderStore((s) => s.detailsOpen);
   const busy = useRecorderStore((s) => s.busy);
   return (
-    <aside className={styles.steps} aria-label="已保存步骤">
+    <aside className={styles.steps} aria-label="الخطوات المحفوظة">
       <div className={styles.sectionHeading}>
-        <h3>已保存步骤 <span className={styles.count}>{steps.length}</span></h3>
+        <h3>الخطوات المحفوظة <span className={styles.count}>{steps.length}</span></h3>
       </div>
       <div className={styles.stepList}>
         {!steps.length && (
           <p className={styles.emptySteps}>
-            开始录制后，在右侧画面直接操作。点击会自动留下步骤与模板候选，无需逐步保存。
+            ابدأ التسجيل ثم نفّذ العمليات مباشرة على الشاشة اليمنى. كل نقرة تسجل خطوة ومرشح قالب تلقائيًا دون الحاجة للحفظ يدويًا.
           </p>
         )}
         {steps.map((step, index) => (
@@ -39,7 +39,7 @@ export function RecorderSteps() {
                 {step.config.templateImage && (
                   <img
                     src={step.config.templateImage}
-                    alt="点击附近模板候选"
+                    alt="مرشح القالب بالقرب من النقرة"
                     className={styles.captureThumb}
                   />
                 )}
@@ -50,21 +50,21 @@ export function RecorderSteps() {
                   {step.capture && step.capture.status !== "success" && (
                     <span>
                       {step.capture.status === "pending"
-                        ? "点击发送中"
+                        ? "جارٍ إرسال النقرة"
                         : step.capture.status === "failed"
-                          ? "点击失败"
+                          ? "فشلت النقرة"
                           : step.capture.status === "unknown"
-                            ? "点击结果不明"
-                            : "已操作设备"}{" "}
+                            ? "نتيجة النقرة غير معروفة"
+                            : "تم تنفيذ العملية على الجهاز"}{" "}
                       ·{" "}
                     </span>
                   )}
                   {step.suggestion === "pending"
-                    ? "文字分析中 · "
+                    ? "جارٍ تحليل النص · "
                     : step.suggestion === "unavailable"
-                      ? "OCR 不可用 · "
+                      ? "OCR غير متاح · "
                       : ""}
-                  已记录
+                  مسجّلة
                 </span>
               </span>
             </button>
@@ -73,7 +73,7 @@ export function RecorderSteps() {
                 size="small"
                 type="text"
                 danger
-                aria-label={`删除步骤 ${index + 1}`}
+                aria-label={`حذف الخطوة ${index + 1}`}
                 icon={<DeleteOutlined />}
                 disabled={busy}
                 onClick={() =>

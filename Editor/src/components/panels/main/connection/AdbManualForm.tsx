@@ -37,10 +37,10 @@ export const AdbManualForm = memo(
           type="secondary"
           style={{ fontSize: 12, display: "block", marginBottom: 4 }}
         >
-          设备名称（可选）
+          اسم الجهاز (اختياري)
         </Text>
         <Input
-          placeholder="例如: mumu模拟器"
+          placeholder="مثال: محاكي mumu"
           value={name}
           onChange={(e) => onNameChange(e.target.value)}
           prefix={<MobileOutlined style={{ color: "#999" }} />}
@@ -54,10 +54,10 @@ export const AdbManualForm = memo(
           type="secondary"
           style={{ fontSize: 12, display: "block", marginBottom: 4 }}
         >
-          ADB 路径
+          مسار ADB
         </Text>
         <Input
-          placeholder="例如: C:\platform-tools\adb.exe"
+          placeholder="مثال: C:\platform-tools\adb.exe"
           value={adbPath}
           onChange={(e) => onAdbPathChange(e.target.value)}
           prefix={<FolderOutlined style={{ color: "#999" }} />}
@@ -71,10 +71,10 @@ export const AdbManualForm = memo(
           type="secondary"
           style={{ fontSize: 12, display: "block", marginBottom: 4 }}
         >
-          设备地址
+          عنوان الجهاز
         </Text>
         <Input
-          placeholder="例如: 127.0.0.1:5555"
+          placeholder="مثال: 127.0.0.1:5555"
           value={address}
           onChange={(e) => onAddressChange(e.target.value)}
           prefix={<GlobalOutlined style={{ color: "#999" }} />}
@@ -88,10 +88,10 @@ export const AdbManualForm = memo(
           type="secondary"
           style={{ fontSize: 12, display: "block", marginBottom: 4 }}
         >
-          额外配置（可选）
+          إعدادات إضافية (اختياري)
         </Text>
         <Input.TextArea
-          placeholder='例如: {"extras":{}}'
+          placeholder='مثال: {"extras":{}}'
           value={config}
           onChange={(e) => onConfigChange(e.target.value)}
           autoSize={{ minRows: 1, maxRows: 3 }}

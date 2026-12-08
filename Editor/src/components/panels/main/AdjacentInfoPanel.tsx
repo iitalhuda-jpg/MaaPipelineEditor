@@ -105,7 +105,7 @@ function AdjacentInfoPanel({ currentNodeId, currentNodeLabel }: AdjacentInfoPane
         if (sourceNode) {
           result.push({
             nodeId: edge.source,
-            nodeLabel: sourceNode.data?.label || "未知",
+            nodeLabel: sourceNode.data?.label || "غير معروف",
             nodeType: sourceNode.type as NodeTypeEnum,
             edgeType: edge.sourceHandle,
             order: edge.label as number,
@@ -137,7 +137,7 @@ function AdjacentInfoPanel({ currentNodeId, currentNodeLabel }: AdjacentInfoPane
           result.push({
             edgeId: edge.id,
             nodeId: edge.target,
-            nodeLabel: targetNode.data?.label || "未知",
+            nodeLabel: targetNode.data?.label || "غير معروف",
             nodeType: targetNode.type as NodeTypeEnum,
             edgeType: edge.sourceHandle,
             order: edge.label as number,
@@ -301,7 +301,7 @@ function AdjacentInfoPanel({ currentNodeId, currentNodeLabel }: AdjacentInfoPane
       key: "predecessors",
       label: (
         <div className={style["collapse-header"]}>
-          <span>前驱节点</span>
+          <span>العقد السابقة</span>
           <ArrowLeftOutlined className={style["icon"]} />
           <span className={style["count"]}>({predecessors.length})</span>
         </div>
@@ -315,12 +315,12 @@ function AdjacentInfoPanel({ currentNodeId, currentNodeLabel }: AdjacentInfoPane
       key: "successors",
       label: (
         <div className={style["collapse-header"]}>
-          <span>后继节点</span>
+          <span>العقد اللاحقة</span>
           <ArrowRightOutlined className={style["icon"]} />
           <span className={style["count"]}>({successors.length})</span>
           {!readOnly && (
             <span className={style["drag-hint"]}>
-              {successors.length > 0 ? "可拖拽调序" : "输入节点名添加"}
+              {successors.length > 0 ? "يمكن السحب لإعادة الترتيب" : "أدخل اسم العقدة للإضافة"}
             </span>
           )}
         </div>
@@ -504,7 +504,7 @@ const SortableSuccessorItem: React.FC<SortableSuccessorItemProps> = memo(
             {...attributes}
             {...listeners}
             className={style["drag-handle"]}
-            title="拖拽调整顺序"
+            title="اسحب لتغيير الترتيب"
           >
             <HolderOutlined />
           </span>
@@ -554,7 +554,7 @@ const AddSuccessorInput: React.FC<AddSuccessorInputProps> = memo(
         value: n.label,
         label: n.label,
         nodeName: n.fullName,
-        filePath: n.isCurrentFile ? "当前文件" : n.relativePath,
+        filePath: n.isCurrentFile ? "الملف الحالي" : n.relativePath,
         isCurrentFile: n.isCurrentFile,
       }));
     }, [inputValue]);
@@ -635,7 +635,7 @@ const AddSuccessorInput: React.FC<AddSuccessorInputProps> = memo(
         <PlusOutlined className={style["add-icon"]} />
         <AutoComplete
           size="small"
-          placeholder="输入节点名添加连接..."
+          placeholder="أدخل اسم العقدة لإضافة اتصال..."
           value={inputValue}
           options={options}
           onChange={setInputValue}

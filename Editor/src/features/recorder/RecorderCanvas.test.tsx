@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+﻿import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { newStep } from "./types";
 import { RecorderCanvas } from "./RecorderCanvas";
@@ -27,11 +27,11 @@ it("keeps step review read-only and never sends device input", () => {
   const before = useRecorderStore.getState().current;
   const click = vi.fn();
   render(<RecorderCanvas onClick={click} />);
-  Object.defineProperty(screen.getByAltText("当前步骤底图"), "complete", {
+  Object.defineProperty(screen.getByAltText("صورة الخطوة الحالية الأساسية"), "complete", {
     value: true,
     configurable: true,
   });
-  const canvas = screen.getByLabelText("设备操作与步骤回看");
+  const canvas = screen.getByLabelText("تشغيل الجهاز واستعراض الخطوات");
   Object.defineProperty(canvas, "setPointerCapture", {
     value: vi.fn(),
     configurable: true,
@@ -90,11 +90,11 @@ it("clicks on the displayed frame and keeps that frame stable during a gesture",
   useRecorderStore.getState().setLiveFrame(original);
   const click = vi.fn();
   render(<RecorderCanvas onClick={click} />);
-  Object.defineProperty(screen.getByAltText("当前步骤底图"), "complete", {
+  Object.defineProperty(screen.getByAltText("صورة الخطوة الحالية الأساسية"), "complete", {
     value: true,
     configurable: true,
   });
-  const canvas = screen.getByLabelText("设备操作与步骤回看");
+  const canvas = screen.getByLabelText("تشغيل الجهاز واستعراض الخطوات");
   Object.defineProperty(canvas, "setPointerCapture", {
     value: vi.fn(),
     configurable: true,
@@ -116,7 +116,7 @@ it("clicks on the displayed frame and keeps that frame stable during a gesture",
       .getState()
       .setLiveFrame({ ...original, image: "next", width: 1600 }),
   );
-  expect(screen.getByAltText("当前步骤底图").getAttribute("src")).toBe(
+  expect(screen.getByAltText("صورة الخطوة الحالية الأساسية").getAttribute("src")).toBe(
     original.image,
   );
   fireEvent.pointerUp(canvas, {
@@ -131,5 +131,5 @@ it("clicks on the displayed frame and keeps that frame stable during a gesture",
     20,
     20,
   );
-  expect(screen.getByAltText("当前步骤底图").getAttribute("src")).toBe("next");
+  expect(screen.getByAltText("صورة الخطوة الحالية الأساسية").getAttribute("src")).toBe("next");
 });

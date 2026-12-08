@@ -78,7 +78,7 @@ const UpdateLogHighlights = ({
       className={`${style.highlightsGrid} ${
         !hasNotices || !hasNews ? style.highlightsGridSingle : ""
       }`}
-      aria-label="公告与精选内容"
+      aria-label="الإعلانات والمحتوى المميز"
     >
       {hasNotices && (
         <section
@@ -91,7 +91,7 @@ const UpdateLogHighlights = ({
             <div className={style.highlightTitleRow}>
               <InfoCircleFilled className={style.noticeIcon} />
               <span id="update-log-notice-title" className={style.highlightTitle}>
-                {notice.title || "置顶公告"}
+                {notice.title || "إعلان مثبت"}
               </span>
               <span className={style.highlightCount}>{notice.content.length}</span>
             </div>
@@ -125,7 +125,7 @@ const UpdateLogHighlights = ({
                   id="update-log-news-title"
                   className={style.highlightTitle}
                 >
-                  精选内容
+                  محتوى مميز
                 </span>
                 <span className={style.highlightCount}>{news.length}</span>
               </div>

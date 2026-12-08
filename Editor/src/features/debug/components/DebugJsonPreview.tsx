@@ -43,8 +43,8 @@ export function DebugJsonPreview({ value }: { value: unknown }) {
 
   const copyAll = () => {
     navigator.clipboard.writeText(fullText).then(
-      () => message.success("已复制"),
-      () => message.error("复制失败"),
+      () => message.success("تم النسخ"),
+      () => message.error("فشل النسخ"),
     );
   };
 

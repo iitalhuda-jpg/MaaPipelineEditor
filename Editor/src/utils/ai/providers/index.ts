@@ -32,7 +32,7 @@ import { geminiProvider } from "./gemini";
 const customProvider: AIProvider = {
   ...openaiProvider,
   type: "custom",
-  displayName: "自定义 (OpenAI 兼容)",
+  displayName: "مخصص (متوافق مع OpenAI)",
   defaultBaseUrl: "",
   models: [],
   visionModels: [],
@@ -92,6 +92,6 @@ export function getProviderOptions(): Array<{
     { value: "openai", label: "OpenAI" },
     { value: "anthropic", label: "Claude (Anthropic)" },
     { value: "gemini", label: "Gemini (Google)" },
-    { value: "custom", label: "自定义 (OpenAI 兼容)" },
+    { value: "custom", label: "مخصص (متوافق مع OpenAI)" },
   ];
 }

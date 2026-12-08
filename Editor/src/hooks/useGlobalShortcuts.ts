@@ -91,9 +91,9 @@ function handleUndo(event: KeyboardEvent): boolean {
   event.stopImmediatePropagation();
 
   if (useFlowStore.getState().undo()) {
-    message.success("撤销成功");
+    message.success("تم الإلغاء بنجاح");
   } else {
-    message.warning("真的没有了😭");
+    message.warning("لا شيء متبقي حقًا😭");
   }
 
   return true;
@@ -123,9 +123,9 @@ function handleRedo(event: KeyboardEvent): boolean {
   event.stopImmediatePropagation();
 
   if (useFlowStore.getState().redo()) {
-    message.success("重做成功");
+    message.success("تم إعادة العمل بنجاح");
   } else {
-    message.warning("真的没有了😭");
+    message.warning("لا شيء متبقي حقًا😭");
   }
 
   return true;

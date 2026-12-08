@@ -98,7 +98,7 @@ function App() {
     const file = files[0];
     // 检查文件类型
     if (!file.name.endsWith(".json") && !file.name.endsWith(".jsonc")) {
-      message.error("仅支持 .json 或 .jsonc 文件");
+      message.error("يتم دعم ملفات .json أو .jsonc فقط");
       return;
     }
 
@@ -106,10 +106,10 @@ function App() {
       const text = await file.text();
       const success = await pipelineToFlow({ pString: text });
       if (success) {
-        message.success(`已导入文件: ${file.name}`);
+        message.success(`تم استيراد الملف: ${file.name}`);
       }
     } catch (err) {
-      message.error("文件导入失败，请检查文件格式");
+      message.error("فشل استيراد الملف، يرجى التحقق من تنسيق الملف");
       console.error(err);
     }
   }, []);
@@ -152,7 +152,7 @@ function App() {
     if (embedEnvironment) {
       const disposeEmbedProtocol = registerEmbedProtocol();
       void finishBootScreenWhenReady({
-        detail: "正在呈现嵌入式编辑器",
+        detail: "جارٍ عرض المحرر المضمّن",
       });
       return () => {
         disposed = true;
@@ -175,7 +175,7 @@ function App() {
     // 读取本地存储
     if (!hasShareParam && !hasPending) {
       updateBootScreen({
-        detail: "正在恢复上次编辑内容",
+        detail: "جارٍ استعادة محتوى آخر جلسة تحرير",
         progress: 72,
       });
       startupContentTask = (async () => {
@@ -189,7 +189,7 @@ function App() {
         }
 
         if (!disposed) {
-          if (restored) message.success("已读取本地缓存");
+          if (restored) message.success("تم قراءة الذاكرة المخزنة محلياً");
           disposeFileCache = initializeFileCachePersistence();
         }
         return restored ? "history" : "workspace";
@@ -197,11 +197,11 @@ function App() {
     } else {
       disposeFileCache = initializeFileCachePersistence();
       if (hasShareParam) {
-        updateBootScreen({ detail: "正在载入分享画布", progress: 72 });
+        updateBootScreen({ detail: "جارٍ تحميل لوحة المشاركة", progress: 72 });
         startupContentTask = loadFromShareUrl().then(() => "shared");
       } else {
         updateBootScreen({
-          detail: "正在准备编辑器工作区",
+          detail: "جارٍ preparar مساحة عمل المحرر",
           progress: 82,
         });
         startupContentTask = Promise.resolve("workspace");
@@ -213,17 +213,17 @@ function App() {
         if (disposed) return;
         const detail =
           content === "history"
-            ? "正在呈现上次编辑画布"
+            ? "جارٍ عرض لوحة آخر جلسة تحرير"
             : content === "shared"
-              ? "正在呈现分享画布"
-              : "正在呈现编辑器工作区";
+              ? "جارٍ عرض لوحة المشاركة"
+              : "جارٍ عرض مساحة عمل المحرر";
         void finishBootScreenWhenReady({ detail });
       },
       (error) => {
         console.error("[App] Failed to prepare startup content:", error);
         if (!disposed) {
           void finishBootScreenWhenReady({
-            detail: "正在呈现编辑器工作区",
+            detail: "جارٍ عرض مساحة عمل المحرر",
           });
         }
       },
@@ -232,24 +232,24 @@ function App() {
     // 处理导入请求
     if (hasPending) {
       const dirMap: Record<string, string> = {
-        desktop: "桌面",
-        documents: "文档",
-        downloads: "下载",
-        music: "音乐",
-        pictures: "图片",
-        videos: "视频",
+        desktop: "سطح المكتب",
+        documents: "المستندات",
+        downloads: "التنزيلات",
+        music: "الموسيقى",
+        pictures: "الصور",
+        videos: "الفيديو",
       };
 
       const dirName = dirMap[startIn || "downloads"] || startIn;
       const content = expectedFile
-        ? `是否从 "${dirName}" 目录选择文件 "${expectedFile}" 导入？`
-        : `是否从 "${dirName}" 目录选择文件导入？`;
+        ? `هل ترغب في استيراد الملف "${expectedFile}" من مجلد "${dirName}"؟`
+        : `هل ترغب في استيراد ملف من مجلد "${dirName}"؟`;
 
       modal.confirm({
-        title: "检测到导入请求",
+        title: "تم اكتشاف طلب استيراد",
         content,
-        okText: "选择文件",
-        cancelText: "取消",
+        okText: "اختيار ملف",
+        cancelText: "إلغاء",
         onOk: () => handleImportFromUrl(),
         onCancel: () => clearImportParam(),
       });
@@ -339,8 +339,8 @@ function App() {
           <Content className={style.content}>
             {showPanel("file") && <FilePanel />}
             <div className={style.workspace}>
-              {pi && <LazyFeature loader={loadPiEditor} loadingLabel="正在加载 PI 编辑器" />}
-              {home && <LazyFeature loader={loadProjectHome} loadingLabel="正在加载项目首页" />}
+              {pi && <LazyFeature loader={loadPiEditor} loadingLabel="جارٍ تحميل محرر PI" />}
+              {home && <LazyFeature loader={loadProjectHome} loadingLabel="جارٍ تحميل صفحة المشروع الرئيسية" />}
               <div
                 aria-hidden={home || pi}
                 inert={home || pi}
@@ -360,7 +360,7 @@ function App() {
                   {showPanel("json") && (
                     <LazyFeature
                       loader={loadJsonViewer}
-                      loadingLabel="正在加载 JSON 预览功能包"
+                      loadingLabel="جارٍ تحميل حزمة ميزة معاينة JSON"
                     />
                   )}
                   {showPanel("liveScreen") && <LiveScreenPanel />}

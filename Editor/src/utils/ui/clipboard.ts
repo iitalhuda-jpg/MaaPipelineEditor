@@ -5,7 +5,7 @@ export class ClipboardHelper {
     content: any,
     options?: { successMsg?: string; errorMsg?: string }
   ): Promise<boolean> {
-    const { successMsg = "已成功复制到粘贴板", errorMsg = "复制到粘贴板失败" } =
+    const { successMsg = "تم نسخ المحتوى إلى الحافظة بنجاح", errorMsg = "فشل نسخ المحتوى إلى الحافظة" } =
       options || {};
     try {
       if (typeof content !== "string") content = JSON.stringify(content);
@@ -26,7 +26,7 @@ export class ClipboardHelper {
     content: string,
     options?: { successMsg?: string; errorMsg?: string }
   ): Promise<boolean> {
-    const { successMsg = "已成功复制到粘贴板", errorMsg = "复制到粘贴板失败" } =
+    const { successMsg = "تم نسخ المحتوى إلى الحافظة بنجاح", errorMsg = "فشل نسخ المحتوى إلى الحافظة" } =
       options || {};
     try {
       await navigator.clipboard.writeText(content);
@@ -46,7 +46,7 @@ export class ClipboardHelper {
     successMsg?: string;
     errorMsg?: string;
   }): Promise<string> {
-    const { successMsg, errorMsg = "读取粘贴板失败" } = options || {};
+    const { successMsg, errorMsg = "فشل قراءة الحافظة" } = options || {};
     try {
       const text = await navigator.clipboard.readText();
       if (successMsg) message.success(successMsg);

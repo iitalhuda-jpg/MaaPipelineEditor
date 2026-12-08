@@ -28,7 +28,7 @@ export function usePanelOccupancy(panelId: string): {
   const descriptor = getPanelDescriptor(panelId);
 
   if (!descriptor) {
-    throw new Error(`[usePanelOccupancy] 未注册的面板: ${panelId}`);
+    throw new Error(`[usePanelOccupancy] اللوحة غير مسجلة: ${panelId}`);
   }
 
   const { reaction, passive } = descriptor;

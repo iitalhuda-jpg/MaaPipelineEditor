@@ -51,11 +51,11 @@ export default function PathSelector() {
     <div style={{ width: 240, padding: "8px 0" }}>
       <div style={{ marginBottom: 12 }}>
         <div style={{ marginBottom: 4, fontSize: 12, color: "#666" }}>
-          起始节点
+          عقدة البداية
         </div>
         <Select
           style={{ width: "100%" }}
-          placeholder="选择起始节点"
+          placeholder="اختيار عقدة البداية"
           value={pathStartNodeId}
           onChange={(value) => setPathStartNode(value)}
           options={nodeOptions}
@@ -68,11 +68,11 @@ export default function PathSelector() {
       </div>
       <div style={{ marginBottom: 12 }}>
         <div style={{ marginBottom: 4, fontSize: 12, color: "#666" }}>
-          结束节点
+          عقدة النهاية
         </div>
         <Select
           style={{ width: "100%" }}
-          placeholder="选择结束节点"
+          placeholder="اختيار عقدة النهاية"
           value={pathEndNodeId}
           onChange={(value) => setPathEndNode(value)}
           options={nodeOptions}
@@ -85,12 +85,12 @@ export default function PathSelector() {
       </div>
       {hasPath && (
         <div style={{ fontSize: 12, color: "#52c41a", marginBottom: 8 }}>
-          ✓ 找到路径，共 {pathNodeIds.size} 个节点
+          ✓ تم العثور على المسار، عدد العقد {pathNodeIds.size}
         </div>
       )}
       {noPath && (
         <div style={{ fontSize: 12, color: "#ff4d4f", marginBottom: 8 }}>
-          ✗ 未找到路径
+          ✗ لم يتم العثور على المسار
         </div>
       )}
       <div style={{ display: "flex", gap: 8 }}>
@@ -105,7 +105,7 @@ export default function PathSelector() {
           }}
           onClick={() => clearPath()}
         >
-          清除
+          مسح
         </button>
         <button
           style={{
@@ -119,7 +119,7 @@ export default function PathSelector() {
           }}
           onClick={() => setPathMode(!pathMode)}
         >
-          {pathMode ? "关闭路径模式" : "开启路径模式"}
+          {pathMode ? "إيقاف وضع المسار" : "تفعيل وضع المسار"}
         </button>
       </div>
     </div>

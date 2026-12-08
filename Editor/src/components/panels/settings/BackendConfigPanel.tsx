@@ -126,10 +126,10 @@ export default function BackendConfigPanel() {
 
   const busy = loading || saving || reloading;
   return (
-    <section className={styles.panel} aria-label="后端配置">
-      <h3 className={styles.title}>后端配置</h3>
+    <section className={styles.panel} aria-label="إعدادات الخادم الخلفي">
+      <h3 className={styles.title}>إعدادات الخادم الخلفي</h3>
       {!connected ? (
-        <Alert type="info" showIcon title="连接本地服务后，可查看和修改后端配置。" />
+        <Alert type="info" showIcon title="بعد الاتصال بالخدمة المحلية يمكنك عرض إعدادات الخادم الخلفي وتعديلها." />
       ) : (
         <>
           <p className={styles.description}>
@@ -142,9 +142,9 @@ export default function BackendConfigPanel() {
             </Form>
           </Spin>
           <div className={styles.actions}>
-            <Button icon={<ReloadOutlined />} onClick={handleReload} loading={reloading} disabled={busy}>重载配置</Button>
-            <Button onClick={loadConfig} loading={loading} disabled={busy}>刷新配置</Button>
-            <Button type="primary" onClick={handleSave} loading={saving} disabled={!loaded || busy}>保存配置</Button>
+            <Button icon={<ReloadOutlined />} onClick={handleReload} loading={reloading} disabled={busy}>إعادة تحميل الإعدادات</Button>
+            <Button onClick={loadConfig} loading={loading} disabled={busy}>تحديث الإعدادات</Button>
+            <Button type="primary" onClick={handleSave} loading={saving} disabled={!loaded || busy}>حفظ الإعدادات</Button>
           </div>
         </>
       )}

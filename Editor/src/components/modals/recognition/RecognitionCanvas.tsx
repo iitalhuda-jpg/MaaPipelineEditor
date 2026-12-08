@@ -76,7 +76,7 @@ export function RecognitionCanvas({
   const stop = () => { start.current = null; viewport.endPan(); };
   return <canvas
     ref={canvasRef}
-    aria-label="OCR 底图与识别框；可拖动框选 ROI，也可在下方输入坐标"
+    aria-label="صورة OCR الخلفية وإطارات التعرف؛ يمكن سحب المنطقة لتحديد ROI، أو إدخال الإحداثيات بالأسفل"
     onMouseDown={(event) => {
       if (event.button === 1 || viewport.isSpacePressed) {
         event.preventDefault();

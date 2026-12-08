@@ -211,7 +211,7 @@ export const DeltaModal = memo(
     // 确定回填
     const handleConfirm = useCallback(() => {
       if (!startPoint || !endPoint) {
-        message.warning("请先在截图上拖动选择起点和终点");
+        message.warning("يرجى تحديد نقطتي البداية والنهاية بالسحب على لقطة الشاشة أولًا");
         return;
       }
 
@@ -293,14 +293,14 @@ export const DeltaModal = memo(
     );
 
     const deltaValue = getDelta();
-    const modeLabel = mode === "dx" ? "水平差 (dx)" : "垂直差 (dy)";
+    const modeLabel = mode === "dx" ? "فرق أفقي (dx)" : "فرق عمودي (dy)";
     const modeColor = mode === "dx" ? "#1890ff" : "#722ed1";
 
     return (
       <ScreenshotModalBase
         open={open}
         onClose={onClose}
-        title="位移差值配置"
+        title="إعداد قيمة الإزاحة"
         width={900}
         confirmDisabled={!startPoint || !endPoint}
         onConfirm={handleConfirm}
@@ -316,22 +316,22 @@ export const DeltaModal = memo(
             onChange={(e) => setMode(e.target.value)}
             buttonStyle="solid"
           >
-            <Radio.Button value="dx">水平差 (dx)</Radio.Button>
-            <Radio.Button value="dy">垂直差 (dy)</Radio.Button>
+            <Radio.Button value="dx">فرق أفقي (dx)</Radio.Button>
+            <Radio.Button value="dy">فرق عمودي (dy)</Radio.Button>
           </Radio.Group>
         </div>
 
         {/* 提示信息 */}
         <div style={{ marginBottom: 12, color: "#666", fontSize: 13 }}>
-          在截图上拖动鼠标，从起点拖到终点，将计算
-          {mode === "dx" ? "水平" : "垂直"}方向的位移差值。
+          اسحب الفأرة على لقطة الشاشة من نقطة البداية إلى نقطة النهاية لحساب فرق الإزاحة
+          في الاتجاه {mode === "dx" ? "الأفقي" : "العمودي"}.
         </div>
 
         {/* 起点与终点坐标 */}
         <div style={{ marginBottom: 12 }}>
           <Space size="large" wrap>
             <Space>
-              <span style={{ fontWeight: 500, color: "#52c41a" }}>起点:</span>
+              <span style={{ fontWeight: 500, color: "#52c41a" }}>البداية:</span>
               <span>X:</span>
               <InputNumber
                 value={startPoint?.x ?? 0}
@@ -350,7 +350,7 @@ export const DeltaModal = memo(
               />
             </Space>
             <Space>
-              <span style={{ fontWeight: 500, color: "#ff4a4a" }}>终点:</span>
+              <span style={{ fontWeight: 500, color: "#ff4a4a" }}>النهاية:</span>
               <span>X:</span>
               <InputNumber
                 value={endPoint?.x ?? 0}
@@ -390,7 +390,7 @@ export const DeltaModal = memo(
             {deltaValue}
           </div>
           <span style={{ marginLeft: 12, color: "#999", fontSize: 13 }}>
-            = {mode === "dx" ? "终点X - 起点X" : "终点Y - 起点Y"}
+            = {mode === "dx" ? "نهاية X - بداية X" : "نهاية Y - بداية Y"}
             {startPoint && endPoint && (
               <span>
                 {" "}

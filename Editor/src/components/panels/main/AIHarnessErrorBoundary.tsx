@@ -34,8 +34,8 @@ export class AIHarnessErrorBoundary extends Component<
         <Alert
           type="error"
           showIcon
-          title="对话内容渲染失败"
-          description="画布未受影响。可以重新加载对话区域，或关闭面板后继续编辑。"
+          title="فشل عرض محتوى المحادثة"
+          description="لم يتأثر اللوح. يمكنك إعادة تحميل منطقة المحادثة، أو إغلاق اللوحة ومتابعة التحرير."
           action={
             <Button
               size="small"

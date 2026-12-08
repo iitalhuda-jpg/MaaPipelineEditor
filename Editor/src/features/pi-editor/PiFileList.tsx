@@ -8,7 +8,7 @@ export function PiFileList({ search, onOpen }: { search: string; onOpen: () => v
     .filter(d => d.relativePath.toLowerCase().includes(search.trim().toLowerCase()))
     .sort((a, b) => Number(b.kind === 'entry') - Number(a.kind === 'entry')) ?? [];
   if (!documents.length) return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={project ? '未找到匹配的文件' : '尚未加载 Interface 项目'} />;
-  return <section aria-label="PI 项目文件">
+  return <section aria-label="ملفات مشروع PI">
     {documents.map(doc => <LocalFileRow key={doc.path}
       name={doc.relativePath.split(/[\\/]/).pop() ?? doc.relativePath}
       relativePath={doc.relativePath} path={doc.path}

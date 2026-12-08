@@ -115,7 +115,7 @@ export const ROIOffsetModal = memo(
           ctx.font = "bold 14px sans-serif";
           ctx.fillStyle = "#1890ff";
           ctx.fillText(
-            "原 ROI",
+            "ROI الأصلي",
             sourceRect.x + 4,
             sourceRect.y > 20 ? sourceRect.y - 6 : sourceRect.y + 18
           );
@@ -143,7 +143,7 @@ export const ROIOffsetModal = memo(
           ctx.font = "bold 14px sans-serif";
           ctx.fillStyle = "#fa8c16";
           ctx.fillText(
-            "期望 ROI",
+            "ROI المتوقع",
             targetRect.x + 4,
             targetRect.y > 20 ? targetRect.y - 6 : targetRect.y + 18
           );
@@ -371,11 +371,11 @@ export const ROIOffsetModal = memo(
     // 确定回填
     const handleConfirm = useCallback(() => {
       if (!sourceRect) {
-        message.warning("请先框选或输入原 ROI");
+        message.warning("يرجى تحديد أو إدخال ROI الأصلي أولًا");
         return;
       }
       if (!targetRect) {
-        message.warning("请先框选或输入期望 ROI");
+        message.warning("يرجى تحديد أو إدخال ROI المتوقع أولًا");
         return;
       }
 
@@ -399,7 +399,7 @@ export const ROIOffsetModal = memo(
     const renderToolbar = useCallback(
       (_props: ViewportProps) => (
         <Space size="small">
-          <span style={{ fontSize: 12, color: "#666" }}>当前绘制:</span>
+          <span style={{ fontSize: 12, color: "#666" }}>الرسم الحالي:</span>
           <Button.Group>
             <Button
               size="small"
@@ -427,14 +427,14 @@ export const ROIOffsetModal = memo(
             </Button>
           </Button.Group>
           {sourceRect && targetRect && (
-            <Tooltip title="交换原 ROI 与期望 ROI">
+            <Tooltip title="تبديل ROI الأصلي مع ROI المتوقع">
               <Button size="small" icon={<SwapOutlined />} onClick={handleSwap}>
                 交换
               </Button>
             </Tooltip>
           )}
           {targetRect && !sourceRect && (
-            <Tooltip title="将期望 ROI 复制为原 ROI">
+            <Tooltip title="نسخ ROI المتوقع إلى ROI الأصلي">
               <Button
                 size="small"
                 icon={<CopyOutlined />}
@@ -445,7 +445,7 @@ export const ROIOffsetModal = memo(
             </Tooltip>
           )}
           {initialROI && (
-            <Tooltip title="使用节点的 roi 属性重置原 ROI">
+            <Tooltip title="إعادة ضبط ROI الأصلي من خاصية roi للعقدة">
               <Button
                 size="small"
                 icon={<AimOutlined />}
@@ -534,9 +534,9 @@ export const ROIOffsetModal = memo(
       <ScreenshotModalBase
         open={open}
         onClose={onClose}
-        title="ROI 偏移计算工具"
+        title="أداة حساب إزاحة ROI"
         width={1200}
-        confirmText="应用偏移"
+        confirmText="تطبيق الإزاحة"
         confirmDisabled={!hasValidOffset}
         onConfirm={handleConfirm}
         renderToolbar={renderToolbar}
@@ -584,7 +584,7 @@ export const ROIOffsetModal = memo(
                 </span>
               </div>
               {sourceRect && (
-                <Tooltip title="清除原 ROI">
+                <Tooltip title="مسح ROI الأصلي">
                   <Button
                     type="text"
                     size="small"
@@ -721,7 +721,7 @@ export const ROIOffsetModal = memo(
                 </span>
               </div>
               {targetRect && (
-                <Tooltip title="清除期望 ROI">
+                <Tooltip title="مسح ROI المتوقع">
                   <Button
                     type="text"
                     size="small"

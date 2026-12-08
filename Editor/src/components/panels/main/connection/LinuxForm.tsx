@@ -66,21 +66,21 @@ export const LinuxForm = memo(
     return (
       <div style={{ padding: "16px 24px" }}>
         <Space orientation="vertical" style={{ width: "100%", marginBottom: 16 }}>
-          <Text>截图方式</Text>
-          <Select aria-label="Linux 截图方式" style={{ width: "100%" }} value={options.screencap_method} onChange={(value) => onOptionsChange({ ...options, screencap_method: value })} options={[{value:"Wlr",label:"Wlr"},{value:"PipeWire",label:"PipeWire daemon 节点"}]} />
-          <Text>输入方式</Text>
-          <Select aria-label="Linux 输入方式" style={{ width: "100%" }} value={options.input_method} onChange={(value) => onOptionsChange({ ...options, input_method: value })} options={["None","Wlr","UInput","Libei"].map((value) => ({value,label:value}))} />
-          {options.screencap_method === "PipeWire" && <><Text>PipeWire 节点 ID</Text><InputNumber aria-label="PipeWire 节点 ID" min={1} max={4294967295} precision={0} value={options.pw_node_id} onChange={(value) => onOptionsChange({...options,pw_node_id:value ?? undefined})} /><Text type="secondary">填写 gamescope 等会话 daemon 的节点 ID。桌面 portal 捕获需要在 LocalBridge 内建立授权会话，当前不提供。</Text></>}
-          {options.input_method === "Libei" && <><Text>EIS socket 路径</Text><Input value={options.eis_socket_path} placeholder="/run/user/1000/gamescope-0-ei" onChange={(event) => onOptionsChange({...options,eis_socket_path:event.target.value})} /></>}
-          {options.input_method === "UInput" && <><Text>UInput 设备路径</Text><Input value={options.uinput_path} placeholder="/dev/uinput" onChange={(event) => onOptionsChange({...options,uinput_path:event.target.value})} /><Text>UInput 屏幕宽 / 高</Text><Space><InputNumber aria-label="UInput 屏幕宽" min={1} precision={0} value={options.uinput_screen_width} onChange={(value) => onOptionsChange({...options,uinput_screen_width:value ?? undefined})} /><InputNumber aria-label="UInput 屏幕高" min={1} precision={0} value={options.uinput_screen_height} onChange={(value) => onOptionsChange({...options,uinput_screen_height:value ?? undefined})} /></Space></>}
+          <Text>طريقة الالتقاط</Text>
+          <Select aria-label="طريقة التقاط Linux" style={{ width: "100%" }} value={options.screencap_method} onChange={(value) => onOptionsChange({ ...options, screencap_method: value })} options={[{value:"Wlr",label:"Wlr"},{value:"PipeWire",label:"عقدة PipeWire daemon"}]} />
+          <Text>طريقة الإدخال</Text>
+          <Select aria-label="طريقة إدخال Linux" style={{ width: "100%" }} value={options.input_method} onChange={(value) => onOptionsChange({ ...options, input_method: value })} options={["None","Wlr","UInput","Libei"].map((value) => ({value,label:value}))} />
+          {options.screencap_method === "PipeWire" && <><Text>معرّف عقدة PipeWire</Text><InputNumber aria-label="معرّف عقدة PipeWire" min={1} max={4294967295} precision={0} value={options.pw_node_id} onChange={(value) => onOptionsChange({...options,pw_node_id:value ?? undefined})} /><Text type="secondary">أدخل معرّف العقدة الخاص بـ gamescope أو خدمة الجلسة (daemon) المشابهة. التقاط بوابة سطح المكتب يتطلب جلسة تفويض داخل LocalBridge، وهي غير متوفرة حاليًا.</Text></>}
+          {options.input_method === "Libei" && <><Text>مسار EIS socket</Text><Input value={options.eis_socket_path} placeholder="/run/user/1000/gamescope-0-ei" onChange={(event) => onOptionsChange({...options,eis_socket_path:event.target.value})} /></>}
+          {options.input_method === "UInput" && <><Text>مسار جهاز UInput</Text><Input value={options.uinput_path} placeholder="/dev/uinput" onChange={(event) => onOptionsChange({...options,uinput_path:event.target.value})} /><Text>عرض / ارتفاع شاشة UInput</Text><Space><InputNumber aria-label="عرض شاشة UInput" min={1} precision={0} value={options.uinput_screen_width} onChange={(value) => onOptionsChange({...options,uinput_screen_width:value ?? undefined})} /><InputNumber aria-label="ارتفاع شاشة UInput" min={1} precision={0} value={options.uinput_screen_height} onChange={(value) => onOptionsChange({...options,uinput_screen_height:value ?? undefined})} /></Space></>}
         </Space>
         {/* 预设列表 */}
         <div style={{ marginBottom: 16 }}>
           <Text type="secondary" style={{ display: "block", marginBottom: 8 }}>
-            可用 Socket 路径
+            مسارات Socket المتاحة
           </Text>
           <Input
-            placeholder="搜索名称或 Socket 路径..."
+            placeholder="ابحث بالاسم أو مسار Socket..."
             prefix={<SearchOutlined />}
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
@@ -93,8 +93,8 @@ export const LinuxForm = memo(
             locale={{
               emptyText:
                 sockets.length === 0
-                  ? "暂无可用路径，请手动输入或点击刷新"
-                  : "未找到匹配的 Socket 路径",
+                  ? "لا توجد مسارات متاحة، أدخلها يدويًا أو انقر على التحديث"
+                  : "لم يتم العثور على مسار Socket مطابق",
             }}
             split={false}
             renderItem={(socket) => {
@@ -167,7 +167,7 @@ export const LinuxForm = memo(
         >
           <div style={{ flex: 1, height: 1, backgroundColor: "#f0f0f0" }} />
           <Text type="secondary" style={{ padding: "0 12px" }}>
-            或手动输入
+            أو الإدخال يدويًا
           </Text>
           <div style={{ flex: 1, height: 1, backgroundColor: "#f0f0f0" }} />
         </div>
@@ -175,7 +175,7 @@ export const LinuxForm = memo(
         {/* 手动输入 */}
         <div style={{ marginBottom: 16 }}>
           <Input
-            placeholder="例如: /run/user/1000/wayland-0"
+            placeholder="مثال: /run/user/1000/wayland-0"
             value={manualPath}
             onChange={(e) => handleManualChange(e.target.value)}
             prefix={<DesktopOutlined style={{ color: "#999" }} />}
@@ -191,7 +191,7 @@ export const LinuxForm = memo(
                 fontSize: 12,
               }}
             >
-              将使用手动输入的路径，列表选择将被忽略
+              سيتم استخدام المسار المُدخل يدويًا، وسيتم تجاهل الاختيار من القائمة
             </Text>
           )}
         </div>
@@ -202,21 +202,21 @@ export const LinuxForm = memo(
             checked={useWin32VkCode}
             onChange={(e) => onUseWin32VkCodeChange(e.target.checked)}
           >
-            键盘输入使用 Win32 Virtual Keycode
+            إدخال لوحة المفاتيح يستخدم Win32 Virtual Keycode
           </Checkbox>
         </div>
 
         {/* 提示信息 */}
         <Alert
-          title="提示"
+          title="تنبيه"
           description={
             <div>
               <div>
-                选择上方列表中的 socket 路径，或手动输入自定义路径。通常为{" "}
+                اختر مسار socket من القائمة بالأعلى، أو أدخل مسارًا مخصصًا. عادةً يكون{" "}
                 <Text code>/run/user/$UID/wayland-0</Text>
               </div>
               <div style={{ marginTop: 4 }}>
-                建议使用嵌套合成器会话，避免控制当前桌面。
+                يُفضَّل استخدام جلسة compositor متداخلة لتجنب التحكم في سطح المكتب الحالي.
               </div>
             </div>
           }

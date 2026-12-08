@@ -143,8 +143,8 @@ const FieldSortModal: React.FC = () => {
   // 重置为默认值
   const handleReset = useCallback(() => {
     modal.confirm({
-      title: "确认重置",
-      content: "确定要恢复默认排序吗？",
+      title: "تأكيد إعادة الضبط",
+      content: "هل تريد استعادة الترتيب الافتراضي؟",
       onOk: () => {
         const defaultConfig = getDefaultSortConfig();
         setMainTaskFields(defaultConfig.mainTaskFields);
@@ -152,7 +152,7 @@ const FieldSortModal: React.FC = () => {
         setActionParamFields(defaultConfig.actionParamFields);
         setSwipeFields(defaultConfig.swipeFields);
         setFreezeParamFields(defaultConfig.freezeParamFields);
-        message.success("已恢复默认排序");
+        message.success("تمت استعادة الترتيب الافتراضي");
       },
     });
   }, []);
@@ -175,7 +175,7 @@ const FieldSortModal: React.FC = () => {
     // 如果与默认值相同，则设为 undefined
     setConfig("fieldSortConfig", isDefault ? undefined : newConfig);
     setStatus("showFieldSortModal", false);
-    message.success("排序配置已保存");
+    message.success("تم حفظ إعدادات الترتيب");
   }, [
     mainTaskFields,
     recognitionParamFields,
@@ -220,7 +220,7 @@ const FieldSortModal: React.FC = () => {
       key: "main",
       label: (
         <div className={style.panelHeader}>
-          <span>主任务字段排序</span>
+          <span>ترتيب حقول المهمة الرئيسية</span>
           <Button
             type="text"
             size="small"
@@ -240,7 +240,7 @@ const FieldSortModal: React.FC = () => {
       key: "reco",
       label: (
         <div className={style.panelHeader}>
-          <span>Recognition 参数排序</span>
+          <span>ترتيب معاملات Recognition</span>
           <Button
             type="text"
             size="small"
@@ -263,7 +263,7 @@ const FieldSortModal: React.FC = () => {
       key: "action",
       label: (
         <div className={style.panelHeader}>
-          <span>Action 参数排序</span>
+          <span>ترتيب معاملات Action</span>
           <Button
             type="text"
             size="small"
@@ -286,7 +286,7 @@ const FieldSortModal: React.FC = () => {
       key: "swipe",
       label: (
         <div className={style.panelHeader}>
-          <span>Swipes 参数排序</span>
+          <span>ترتيب معاملات Swipes</span>
           <Button
             type="text"
             size="small"
@@ -304,7 +304,7 @@ const FieldSortModal: React.FC = () => {
       key: "freeze",
       label: (
         <div className={style.panelHeader}>
-          <span>Freeze 参数排序</span>
+          <span>ترتيب معاملات Freeze</span>
           <Button
             type="text"
             size="small"
@@ -327,26 +327,26 @@ const FieldSortModal: React.FC = () => {
 
   return (
     <Modal
-      title="字段排序配置"
+      title="إعدادات ترتيب الحقول"
       open={showFieldSortModal}
       onOk={handleOk}
       onCancel={handleCancel}
       width={500}
-      okText="保存"
-      cancelText="取消"
+      okText="حفظ"
+      cancelText="إلغاء"
       footer={[
         <Button key="reset" onClick={handleReset}>
-          重置为默认
+          إعادة الضبط إلى الافتراضي
         </Button>,
         <Button key="cancel" onClick={handleCancel}>
-          取消
+          إلغاء
         </Button>,
         <Button key="ok" type="primary" onClick={handleOk}>
-          保存
+          حفظ
         </Button>,
       ]}
     >
-      <p className={style.hint}>拖拽字段调整顺序，导出时将按此顺序排列字段。</p>
+      <p className={style.hint}>اسحب الحقول لتغيير ترتيبها، وسيُصدَّر الحقل وفق هذا الترتيب.</p>
       <Collapse
         items={collapseItems}
         activeKey={activePanel}

@@ -67,7 +67,7 @@ const GroupContent = memo(
       saveHistory(0, {
         category: "group",
         action: "update",
-        description: "编辑分组标题",
+        description: "تحرير عنوان المجموعة",
         targetIds: [nodeId],
       });
     }, [saveHistory, nodeId]);
@@ -93,7 +93,7 @@ const GroupContent = memo(
             onBlur={handleTitleBlur}
             onMouseDown={(e) => e.stopPropagation()}
             style={{ color: theme.text }}
-            placeholder="分组名称"
+            placeholder="اسم المجموعة"
           />
         </div>
 

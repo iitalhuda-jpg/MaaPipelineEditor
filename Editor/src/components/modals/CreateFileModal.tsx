@@ -245,13 +245,13 @@ export const CreateFileModal: React.FC<CreateFileModalProps> = ({
       const { fileName, directory } = values;
 
       if (!localServer.isConnected()) {
-        message.error("未连接到本地服务，无法创建文件");
+        message.error("غير متصل بالخدمة المحلية، لا يمكن إنشاء الملف");
         return;
       }
 
       // 检查重名
       if (isDuplicate) {
-        message.warning("该目录下已存在同名文件，请使用不同的文件名");
+        message.warning("يوجد ملف بنفس الاسم في هذا المجلد، يرجى اختيار اسم آخر");
         return;
       }
 
@@ -271,12 +271,12 @@ export const CreateFileModal: React.FC<CreateFileModalProps> = ({
       );
 
       if (success) {
-        message.success("文件创建请求已发送");
+        message.success("تم إرسال طلب إنشاء الملف");
         onCancel();
         form.resetFields();
         setPreviewFileName("");
       } else {
-        message.error("文件创建请求发送失败");
+        message.error("فشل إرسال طلب إنشاء الملف");
       }
     } catch (error) {
       console.error("[CreateFileModal] Failed to create file:", error);
@@ -298,15 +298,15 @@ export const CreateFileModal: React.FC<CreateFileModalProps> = ({
       title={
         <span>
           <FileOutlined />
-          <span style={{ marginLeft: 8 }}>新建本地文件</span>
+          <span style={{ marginLeft: 8 }}>إنشاء ملف محلي جديد</span>
         </span>
       }
       open={visible}
       onOk={handleOk}
       onCancel={handleCancel}
       confirmLoading={loading}
-      okText="创建"
-      cancelText="取消"
+      okText="إنشاء"
+      cancelText="إلغاء"
       okButtonProps={{ disabled: !isValidFileName || isDuplicate }}
       width={500}
     >
@@ -321,12 +321,12 @@ export const CreateFileModal: React.FC<CreateFileModalProps> = ({
       >
         <Form.Item
           name="fileName"
-          label="文件名"
+          label="اسم الملف"
           validateStatus={isDuplicate ? "error" : undefined}
           help={
             isDuplicate ? (
               <span style={{ color: "#ff4d4f" }}>
-                该目录下已存在同名文件，请使用不同的文件名
+                يوجد ملف بنفس الاسم في هذا المجلد، يرجى اختيار اسم آخر
               </span>
             ) : undefined
           }
@@ -334,11 +334,11 @@ export const CreateFileModal: React.FC<CreateFileModalProps> = ({
             {
               validator: (_, value) => {
                 if (!value) {
-                  return Promise.reject("请输入文件名");
+                  return Promise.reject("يرجى إدخال اسم الملف");
                 }
                 if (!validateFileName(value)) {
                   return Promise.reject(
-                    '文件名不能包含特殊字符 \\ / : * ? " < > |'
+                    'لا يمكن أن يحتوي اسم الملف على رموز خاصة \\ / : * ? " < > |'
                   );
                 }
                 return Promise.resolve();
@@ -347,7 +347,7 @@ export const CreateFileModal: React.FC<CreateFileModalProps> = ({
           ]}
         >
           <Input
-            placeholder="例如: pipeline 或 pipeline.json 或 pipeline.jsonc"
+            placeholder="مثال: pipeline أو pipeline.json أو pipeline.jsonc"
             prefix={<FileOutlined />}
             onChange={handleFileNameChange}
             status={isDuplicate ? "error" : undefined}
@@ -355,7 +355,7 @@ export const CreateFileModal: React.FC<CreateFileModalProps> = ({
         </Form.Item>
 
         {previewFileName && (
-          <Form.Item label="预览文件名">
+          <Form.Item label="معاينة اسم الملف">
             <div
               style={{
                 padding: "8px 12px",
@@ -372,13 +372,13 @@ export const CreateFileModal: React.FC<CreateFileModalProps> = ({
 
         <Form.Item
           name="directory"
-          label="保存目录"
-          rules={[{ required: true, message: "请选择或输入保存目录" }]}
+          label="مجلد الحفظ"
+          rules={[{ required: true, message: "يرجى اختيار أو إدخال مجلد الحفظ" }]}
         >
           <Select
             showSearch
             allowClear
-            placeholder="选择目录"
+            placeholder="اختر المجلد"
             optionFilterProp="label"
             onChange={handleDirectoryChange}
             options={directoryOptions.map((dir) => {
@@ -434,7 +434,7 @@ export const CreateFileModal: React.FC<CreateFileModalProps> = ({
                       textAlign: "center",
                     }}
                   >
-                    暂无可用目录，请先连接本地服务
+                    لا توجد مجلدات متاحة، يرجى الاتصال بالخدمة المحلية أولًا
                   </div>
                 )}
               </>
@@ -444,26 +444,26 @@ export const CreateFileModal: React.FC<CreateFileModalProps> = ({
 
         <Form.Item
           name="saveToLocal"
-          label="保存选项"
+          label="خيارات الحفظ"
           rules={[{ required: true }]}
         >
           <Select
             options={[
-              { value: true, label: "保存当前编辑器内容到新文件" },
+              { value: true, label: "حفظ محتوى المحرر الحالي في ملف جديد" },
             ]}
           />
         </Form.Item>
 
         <Form.Item>
           <div style={{ fontSize: 12, color: "#8c8c8c" }}>
-            <div>提示：</div>
-            <div>• 文件名支持 .json 和 .jsonc 后缀</div>
-            <div>• 不带后缀时自动补全为 .json</div>
-            <div>• 保存目录快捷选择为相对路径，但自行输入时需要为绝对路径</div>
-            <div>• 文件将创建在指定目录下，创建成功后会自动刷新文件列表</div>
+            <div>تلميح:</div>
+            <div>• يدعم اسم الملف اللاحقتين .json و .jsonc</div>
+            <div>• عند حذف اللاحقة تُضاف .json تلقائيًا</div>
+            <div>• يكون اختيار مجلد الحفظ من القائمة بمسار نسبي، أما الإدخال اليدوي فيتطلب مسارًا مطلقًا</div>
+            <div>• سيُنشأ الملف داخل المجلد المحدد، وتُحدَّث قائمة الملفات تلقائيًا بعد الإنشاء</div>
             <div>
-              • 「保存当前编辑器内容到新文件」会将画布中的节点编译为 Pipeline
-              并写入新文件，您可以先点击Tab栏右侧的添加按钮再点击新建本地文件
+              • «حفظ محتوى المحرر الحالي في ملف جديد» يقوم بتحويل عقد اللوحة إلى Pipeline
+              وكتابتها في ملف جديد، ويمكنك أولًا الضغط على زر الإضافة في يمين شريط التبويبات ثم اختيار إنشاء ملف محلي جديد
             </div>
           </div>
         </Form.Item>

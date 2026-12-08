@@ -181,7 +181,7 @@ export const EmbedMessageLogList = forwardRef<
               {formatMessageTimestamp(log.timestamp)}
             </span>
             <span className={styles.embedDirection}>
-              {log.direction === "incoming" ? "接收" : "发送"}
+              {log.direction === "incoming" ? "استقبال" : "إرسال"}
             </span>
             <span className={styles.embedType}>{log.type}</span>
           </div>
@@ -199,12 +199,12 @@ export const EmbedMessageLogList = forwardRef<
   );
 
   if (logs.length === 0) {
-    return <EmptyLogList text="暂无嵌入通信记录" height={height} />;
+    return <EmptyLogList text="لا توجد سجلات اتصال مضمنة" height={height} />;
   }
   return (
     <VirtualList
       ref={ref}
-      ariaLabel={`嵌入通信记录，共 ${logs.length} 条`}
+      ariaLabel={`سجلات اتصال مضمنة، إجمالي ${logs.length} سجل`}
       className={styles.logList}
       estimatedItemHeight={70}
       height={height}
@@ -242,12 +242,12 @@ export const OperationLogList = forwardRef<
   );
 
   if (logs.length === 0) {
-    return <EmptyLogList text="暂无操作记录" height={height} />;
+    return <EmptyLogList text="لا توجد سجلات عمليات" height={height} />;
   }
   return (
     <VirtualList
       ref={ref}
-      ariaLabel={`操作记录，共 ${logs.length} 条`}
+      ariaLabel={`سجلات العمليات، إجمالي ${logs.length} سجل`}
       className={styles.logList}
       estimatedItemHeight={48}
       height={height}
@@ -283,12 +283,12 @@ export const BackendLogList = forwardRef<
   );
 
   if (logs.length === 0) {
-    return <EmptyLogList text="暂无日志" height={height} />;
+    return <EmptyLogList text="لا توجد سجلات" height={height} />;
   }
   return (
     <VirtualList
       ref={ref}
-      ariaLabel={`后端日志，共 ${logs.length} 条`}
+      ariaLabel={`سجلات الخلفية، إجمالي ${logs.length} سجل`}
       className={styles.logList}
       estimatedItemHeight={48}
       height={height}

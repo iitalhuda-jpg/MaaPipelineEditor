@@ -285,7 +285,7 @@ const ConfigItemRenderer = memo(
           }}
         >
           {isModified && (
-            <Tooltip title="恢复默认">
+            <Tooltip title="استعادة الافتراضي">
               <UndoOutlined
                 onClick={handleReset}
                 style={{

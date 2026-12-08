@@ -61,7 +61,7 @@ function LayoutPanel() {
             : undefined;
         shiftNodes(direction, delta, targetIds);
       },
-      onDisabledClick: () => message.info("请选择两个以上同层节点，或取消选择调整顶层间距"),
+      onDisabledClick: () => message.info("يرجى تحديد عقدتين أو أكثر على نفس المستوى، أو إلغاء التحديد لضبط المسافة العليا"),
     }),
     [debouncedSelectedNodes, nodeCount, shiftNodes],
   );
@@ -69,7 +69,7 @@ function LayoutPanel() {
   const layoutTools = useMemo<LayoutToolType[]>(() => {
     return [
       {
-        label: "居中对齐",
+        label: "محاذاة في المنتصف",
         iconName: "icon-jurassic_horizalign-center",
         iconSize: 30,
         disabled: debouncedSelectedNodes.length < 2,
@@ -79,20 +79,20 @@ function LayoutPanel() {
             debouncedSelectedNodes as any,
           ),
         onDisabledClick: () =>
-          message.error("请选择两个以上的节点进行对齐操作"),
+          message.error("يرجى تحديد عقدتين أو أكثر لإجراء المحاذاة"),
       },
       {
-        label: "顶部对齐",
+        label: "محاذاة للأعلى",
         iconName: "icon-jurassic_verticalalign-top",
         iconSize: 30,
         disabled: debouncedSelectedNodes.length < 2,
         onClick: () =>
           LayoutHelper.align(AlignmentEnum.Top, debouncedSelectedNodes as any),
         onDisabledClick: () =>
-          message.error("请选择两个以上的节点进行对齐操作"),
+          message.error("يرجى تحديد عقدتين أو أكثر لإجراء المحاذاة"),
       },
       {
-        label: "底部对齐",
+        label: "محاذاة للأسفل",
         iconName: "icon-jurassic_verticalalign-bottom",
         iconSize: 30,
         disabled: debouncedSelectedNodes.length < 2,
@@ -102,14 +102,14 @@ function LayoutPanel() {
             debouncedSelectedNodes as any,
           ),
         onDisabledClick: () =>
-          message.error("请选择两个以上的节点进行对齐操作"),
+          message.error("يرجى تحديد عقدتين أو أكثر لإجراء المحاذاة"),
       },
-      createShiftTool("缩减水平间距", "icon-shuipingsuoxiao", "horizontal", -5),
-      createShiftTool("增加水平间距", "icon-shuipingfangda", "horizontal", 5),
-      createShiftTool("缩减垂直间距", "icon-chuizhisuoxiao", "vertical", -5),
-      createShiftTool("增加垂直间距", "icon-chuizhifangda", "vertical", 5),
+      createShiftTool("تقليل المسافة الأفقية", "icon-shuipingsuoxiao", "horizontal", -5),
+      createShiftTool("زيادة المسافة الأفقية", "icon-shuipingfangda", "horizontal", 5),
+      createShiftTool("تقليل المسافة العمودية", "icon-chuizhisuoxiao", "vertical", -5),
+      createShiftTool("زيادة المسافة العمودية", "icon-chuizhifangda", "vertical", 5),
       {
-        label: "还原连接线路径",
+        label: "استعادة مسار الوصلات",
         iconName: "icon-connecting_line",
         iconSize: 24,
         onClick: () => {
@@ -120,19 +120,19 @@ function LayoutPanel() {
           saveHistory(0, {
             category: "edge",
             action: "update",
-            description: "还原连接线路径",
+            description: "استعادة مسار الوصلات",
             targetIds: rerouted.map((edge) => edge.id),
           });
           resetEdgeControls();
-          message.success("连接线路径已还原");
+          message.success("تمت استعادة مسار الوصلات");
         },
       },
       {
         label: singleGroup
-          ? "组内自动布局"
+          ? "تخطيط تلقائي داخل المجموعة"
           : debouncedSelectedNodes.length >= 2
-            ? "局部自动布局"
-            : "自动布局",
+            ? "تخطيط تلقائي محلي"
+            : "تخطيط تلقائي",
         iconName: "icon-liuchengtu",
         iconSize: 30,
         disabled:
@@ -143,7 +143,7 @@ function LayoutPanel() {
           if (!allowAutoLayout) {
             sendToParent("mpe:error", {
               code: "capability_denied",
-              message: "当前环境禁止自动布局",
+              message: "البيئة الحالية تمنع التخطيط التلقائي",
             });
             return;
           }
@@ -157,15 +157,15 @@ function LayoutPanel() {
           if (!allowAutoLayout) {
             sendToParent("mpe:error", {
               code: "capability_denied",
-              message: "当前环境禁止自动布局",
+              message: "البيئة الحالية تمنع التخطيط التلقائي",
             });
           } else {
-            message.error("请选择一个分组或两个以上同层节点进行排版");
+            message.error("يرجى تحديد مجموعة واحدة أو عقدتين أو أكثر على نفس المستوى للتنسيق");
           }
         },
       },
       {
-        label: "将布局保存为图片",
+        label: "حفظ التخطيط كصورة",
         iconName: "icon-guangquan",
         iconSize: 24,
         disabled: nodeCount === 0,
@@ -176,7 +176,7 @@ function LayoutPanel() {
             currentFileName,
           );
         },
-        onDisabledClick: () => message.error("没有可保存的节点"),
+        onDisabledClick: () => message.error("لا توجد عقد للحفظ"),
       },
     ];
   }, [

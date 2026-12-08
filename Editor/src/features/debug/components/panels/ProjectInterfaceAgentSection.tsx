@@ -25,8 +25,8 @@ export function ProjectInterfaceAgentSection({
       dataSource={agents}
       locale={{
         emptyText: pi.context
-          ? "Project Interface 未声明 Agent"
-          : "正在解析 Project Interface Agent",
+          ? "لم تُعلن واجهة المشروع عن Agent"
+          : "جارٍ تحليل Agent لواجهة المشروع",
       }}
       renderItem={(agent) => {
         const status = pi.agentStatuses[agent.id];
@@ -53,18 +53,18 @@ export function ProjectInterfaceAgentSection({
                 <Space size={8} wrap>
                   <Text strong>{agent.id}</Text>
                   <Tag color={agent.enabled ? (failure ? "error" : "green") : undefined}>
-                    {agent.enabled ? status?.state ?? "未启动" : "已关闭"}
+                    {agent.enabled ? status?.state ?? "لم يبدأ" : "معطّل"}
                   </Tag>
                   {status?.pid && <Tag variant="filled">PID {status.pid}</Tag>}
-                  {status?.exitCode !== undefined && <Tag variant="filled">退出码 {status.exitCode}</Tag>}
-                  {testResult?.success && !failure && <Tag color="success">测试通过</Tag>}
+                  {status?.exitCode !== undefined && <Tag variant="filled">رمز الخروج {status.exitCode}</Tag>}
+                  {testResult?.success && !failure && <Tag color="success">نجح الاختبار</Tag>}
                 </Space>
                 <Space size={8}>
                   <Switch
                     size="small"
                     checked={agent.enabled}
-                    checkedChildren="启用"
-                    unCheckedChildren="关闭"
+                    checkedChildren="مفعّل"
+                    unCheckedChildren="معطّل"
                     onChange={(enabled) => {
                       if (!enabled && testing) controller.stopProjectInterfaceAgent(agent.index);
                       pi.setAgentEnabled(agent.id, enabled);
@@ -77,25 +77,25 @@ export function ProjectInterfaceAgentSection({
                     disabled={!agent.enabled || stopping}
                     onClick={() => testing ? controller.stopProjectInterfaceAgent(agent.index) : controller.testProjectInterfaceAgent(agent.index)}
                   >
-                    {stopping ? "正在停止…" : testing ? "停止测试" : "测试并唤起"}
+                    {stopping ? "جارٍ الإيقاف…" : testing ? "إيقاف الاختبار" : "اختبار وتشغيل"}
                   </Button>
                 </Space>
               </div>
               <Text code className={styles.piAgentCommand}>{command}</Text>
               <div className={styles.piAgentMeta}>
-                <Text type="secondary" className={styles.piAgentCommand}>工作目录：{pi.context?.interfaceRoot ?? "-"}</Text>
+                <Text type="secondary" className={styles.piAgentCommand}>مجلد العمل: {pi.context?.interfaceRoot ?? "-"}</Text>
               </div>
-              {testing && <Alert type="info" showIcon title={stopping ? "正在停止 Agent" : "正在等待 Agent 就绪"}
-                description="首次启动可能下载依赖或检查资源，准备阶段最多等待 3 分钟。可查看下方输出，或点击停止测试。" />}
+              {testing && <Alert type="info" showIcon title={stopping ? "جارٍ إيقاف Agent" : "بانتظار جاهزية Agent"}
+                description="قد يستغرق التشغيل الأول تنزيل الاعتماديات أو فحص الموارد، وتنتظر مرحلة التجهيز 3 دقائق كحد أقصى. يمكنك مراجعة المخرجات بالأسفل أو النقر على إيقاف الاختبار." />}
               {!testing && failure && failure.failureStage !== "canceled" && <AgentFailureAlert message={failure.message} failureStage={failure.failureStage} command={command} workingDirectory={pi.context?.interfaceRoot} />}
               <div className={styles.piAgentOverride}>
                 <label>
-                  <Text type="secondary">启动程序覆盖</Text>
-                  <Input size="small" placeholder="留空使用 interface.json 中的 child_exec" value={override?.childExec ?? ""} onChange={(event) => pi.setAgentOverride(agent.id, { childExec: event.target.value, childArgs: override?.childArgs })} allowClear />
+                  <Text type="secondary">تجاوز برنامج التشغيل</Text>
+                  <Input size="small" placeholder="إذا تُرك فارغًا يُستخدم child_exec في interface.json" value={override?.childExec ?? ""} onChange={(event) => pi.setAgentOverride(agent.id, { childExec: event.target.value, childArgs: override?.childArgs })} allowClear />
                 </label>
                 <label>
-                  <Text type="secondary">启动参数覆盖</Text>
-                  <Input size="small" placeholder="覆盖完整参数列表；留空表示不传参数" value={overrideArgs} onChange={(event) => pi.setAgentOverride(agent.id, { childExec: override?.childExec || agent.childExec, childArgs: splitAgentArgs(event.target.value) })} allowClear />
+                  <Text type="secondary">تجاوز معاملات التشغيل</Text>
+                  <Input size="small" placeholder="يتجاوز قائمة المعاملات كاملةً؛ وإذا تُرك فارغًا فلن تُمرَّر معاملات" value={overrideArgs} onChange={(event) => pi.setAgentOverride(agent.id, { childExec: override?.childExec || agent.childExec, childArgs: splitAgentArgs(event.target.value) })} allowClear />
                 </label>
               </div>
               {status?.output && status.output.length > 0 && (
@@ -133,16 +133,16 @@ function AgentFailureAlert({
           <div className={styles.piAgentFailureMessage}>{message}</div>
           <div className={styles.piAgentFailureFacts}>
             <div className={styles.piAgentFailureFact}>
-              <Text type="secondary" className={styles.piAgentFailureLabel}>启动指令</Text>
+              <Text type="secondary" className={styles.piAgentFailureLabel}>أمر التشغيل</Text>
               <Text code className={styles.piAgentFailureValue}>{command}</Text>
             </div>
             <div className={styles.piAgentFailureFact}>
-              <Text type="secondary" className={styles.piAgentFailureLabel}>工作目录</Text>
+              <Text type="secondary" className={styles.piAgentFailureLabel}>مجلد العمل</Text>
               <Text className={styles.piAgentFailureValue}>{workingDirectory ?? "-"}</Text>
             </div>
           </div>
           <div className={styles.piAgentFailureChecks}>
-            <Text type="secondary" className={styles.piAgentFailureLabel}>排查建议</Text>
+            <Text type="secondary" className={styles.piAgentFailureLabel}>اقتراحات التشخيص</Text>
             <ul>
               {guidance.checks.map((check) => <li key={check}>{check}</li>)}
             </ul>

@@ -20,15 +20,15 @@ export interface NodeValidationResult {
  */
 export function validateAndRepairNode(node: NodeType): NodeValidationResult {
   if (!node) {
-    return { valid: false, error: "节点数据为空" };
+    return { valid: false, error: "بيانات العقدة فارغة" };
   }
 
   if (!node.type) {
-    return { valid: false, error: "节点类型缺失" };
+    return { valid: false, error: "نوع العقدة مفقود" };
   }
 
   if (!node.data) {
-    return { valid: false, error: "节点数据结构损坏" };
+    return { valid: false, error: "هيكل بيانات العقدة تالف" };
   }
 
   // 验证 Pipeline 节点
@@ -85,7 +85,7 @@ export function validateAndRepairNode(node: NodeType): NodeValidationResult {
     if (needsRepair) {
       return {
         valid: true,
-        error: "节点数据结构不完整，已自动修复",
+        error: "بيانات العقدة غير مكتملة، تم الإصلاح تلقائيًا",
         repaired: { ...pipelineNode, data: repairedData } as NodeType,
       };
     }
@@ -111,7 +111,7 @@ export function validateNodeJson(
   } catch (error: any) {
     return {
       valid: false,
-      error: `JSON 语法错误: ${error.message}`,
+      error: `خطأ بناء JSON: ${error.message}`,
     };
   }
 
@@ -119,7 +119,7 @@ export function validateNodeJson(
   if (typeof data !== "object" || data === null || Array.isArray(data)) {
     return {
       valid: false,
-      error: "节点数据必须是对象类型",
+      error: "يجب أن تكون بيانات العقدة من نوع كائن",
     };
   }
 
@@ -138,7 +138,7 @@ export function validateNodeJson(
     default:
       return {
         valid: false,
-        error: `未知的节点类型: ${nodeType}`,
+        error: `نوع العقدة غير معروف: ${nodeType}`,
       };
   }
 }
@@ -151,13 +151,13 @@ function validatePipelineNodeData(data: any): ValidationResult {
   if (!("label" in data)) {
     return {
       valid: false,
-      error: "缺少必填字段: label",
+      error: "الحقل مطلوب مفقود: label",
     };
   }
   if (typeof data.label !== "string") {
     return {
       valid: false,
-      error: "字段 label 必须是字符串类型",
+      error: "حقل label يجب أن يكون من نوع سلسلة نصية",
     };
   }
 
@@ -165,25 +165,25 @@ function validatePipelineNodeData(data: any): ValidationResult {
   if (!("recognition" in data)) {
     return {
       valid: false,
-      error: "缺少必填字段: recognition",
+      error: "الحقل مطلوب مفقود: recognition",
     };
   }
   if (typeof data.recognition !== "object" || data.recognition === null) {
     return {
       valid: false,
-      error: "字段 recognition 必须是对象类型",
+      error: "حقل recognition يجب أن يكون من نوع كائن",
     };
   }
   if (!("type" in data.recognition)) {
     return {
       valid: false,
-      error: "recognition 缺少必填字段: type",
+      error: "حقل recognition يفتقر إلى الحقل المطلوب: type",
     };
   }
   if (!("param" in data.recognition)) {
     return {
       valid: false,
-      error: "recognition 缺少必填字段: param",
+      error: "حقل recognition يفتقر إلى الحقل المطلوب: param",
     };
   }
 
@@ -191,25 +191,25 @@ function validatePipelineNodeData(data: any): ValidationResult {
   if (!("action" in data)) {
     return {
       valid: false,
-      error: "缺少必填字段: action",
+      error: "الحقل مطلوب مفقود: action",
     };
   }
   if (typeof data.action !== "object" || data.action === null) {
     return {
       valid: false,
-      error: "字段 action 必须是对象类型",
+      error: "حقل action يجب أن يكون من نوع كائن",
     };
   }
   if (!("type" in data.action)) {
     return {
       valid: false,
-      error: "action 缺少必填字段: type",
+      error: "حقل action يفتقر إلى الحقل المطلوب: type",
     };
   }
   if (!("param" in data.action)) {
     return {
       valid: false,
-      error: "action 缺少必填字段: param",
+      error: "حقل action يفتقر إلى الحقل المطلوب: param",
     };
   }
 
@@ -223,13 +223,13 @@ function validateExternalNodeData(data: any): ValidationResult {
   if (!("label" in data)) {
     return {
       valid: false,
-      error: "缺少必填字段: label",
+      error: "الحقل مطلوب مفقود: label",
     };
   }
   if (typeof data.label !== "string") {
     return {
       valid: false,
-      error: "字段 label 必须是字符串类型",
+      error: "حقل label يجب أن يكون من نوع سلسلة نصية",
     };
   }
 
@@ -243,13 +243,13 @@ function validateAnchorNodeData(data: any): ValidationResult {
   if (!("label" in data)) {
     return {
       valid: false,
-      error: "缺少必填字段: label",
+      error: "الحقل مطلوب مفقود: label",
     };
   }
   if (typeof data.label !== "string") {
     return {
       valid: false,
-      error: "字段 label 必须是字符串类型",
+      error: "حقل label يجب أن يكون من نوع سلسلة نصية",
     };
   }
 
@@ -263,33 +263,33 @@ function validateStickerNodeData(data: any): ValidationResult {
   if (!("label" in data)) {
     return {
       valid: false,
-      error: "缺少必填字段: label",
+      error: "الحقل مطلوب مفقود: label",
     };
   }
   if (typeof data.label !== "string") {
     return {
       valid: false,
-      error: "字段 label 必须是字符串类型",
+      error: "حقل label يجب أن يكون من نوع سلسلة نصية",
     };
   }
 
   if (!("content" in data)) {
     return {
       valid: false,
-      error: "缺少必填字段: content",
+      error: "الحقل مطلوب مفقود: content",
     };
   }
   if (typeof data.content !== "string") {
     return {
       valid: false,
-      error: "字段 content 必须是字符串类型",
+      error: "حقل content يجب أن يكون من نوع سلسلة نصية",
     };
   }
 
   if (!("color" in data)) {
     return {
       valid: false,
-      error: "缺少必填字段: color",
+      error: "الحقل مطلوب مفقود: color",
     };
   }
   if (typeof data.color !== "string") {
@@ -317,20 +317,20 @@ function validateGroupNodeData(data: any): ValidationResult {
   if (!("label" in data)) {
     return {
       valid: false,
-      error: "缺少必填字段: label",
+      error: "الحقل مطلوب مفقود: label",
     };
   }
   if (typeof data.label !== "string") {
     return {
       valid: false,
-      error: "字段 label 必须是字符串类型",
+      error: "حقل label يجب أن يكون من نوع سلسلة نصية",
     };
   }
 
   if (!("color" in data)) {
     return {
       valid: false,
-      error: "缺少必填字段: color",
+      error: "الحقل مطلوب مفقود: color",
     };
   }
   if (typeof data.color !== "string") {

@@ -117,7 +117,7 @@ export function DebugImageViewer({
     <>
       {renderTrigger ? renderTrigger(() => setModalOpen(true)) : <button
         type="button"
-        aria-label="打开图片预览"
+        aria-label="فتح معاينة الصورة"
         style={thumbnailButtonStyle}
         onClick={() => setModalOpen(true)}
       >
@@ -141,7 +141,7 @@ export function DebugImageViewer({
           />
         </span>
         <span style={thumbnailMetaStyle}>
-          <Tag icon={<FullscreenOutlined />}>点击预览</Tag>
+          <Tag icon={<FullscreenOutlined />}>انقر للمعاينة</Tag>
           {naturalSize && (
             <Tag icon={<BorderOutlined />}>
               {naturalSize.width} x {naturalSize.height}
@@ -158,7 +158,7 @@ export function DebugImageViewer({
           body: imageModalBodyStyle,
         }}
         style={imageModalStyle}
-        title="图片详情"
+        title="تفاصيل الصورة"
         width="min(1320px, calc(100vw - 48px))"
         onCancel={() => setModalOpen(false)}
       >
@@ -334,41 +334,41 @@ function ImageCanvas({
   return (
     <Space orientation="vertical" size={8} style={{ width: "100%" }}>
       <Space wrap size={6}>
-        <Tooltip title="放大">
+        <Tooltip title="تكبير">
           <Button
-            aria-label="放大图片"
+            aria-label="تكبير الصورة"
             icon={<ZoomInOutlined />}
             size="small"
             onClick={() => updateZoom(zoom * ZOOM_STEP)}
           />
         </Tooltip>
-        <Tooltip title="缩小">
+        <Tooltip title="تصغير">
           <Button
-            aria-label="缩小图片"
+            aria-label="تصغير الصورة"
             icon={<ZoomOutOutlined />}
             size="small"
             onClick={() => updateZoom(zoom / ZOOM_STEP)}
           />
         </Tooltip>
-        <Tooltip title="适配">
+        <Tooltip title="ملاءمة">
           <Button
-            aria-label="适配窗口"
+            aria-label="ملاءمة النافذة"
             icon={<ColumnWidthOutlined />}
             size="small"
             onClick={reset}
           />
         </Tooltip>
-        <Tooltip title="原始尺寸">
+        <Tooltip title="الحجم الأصلي">
           <Button
-            aria-label="原始尺寸"
+            aria-label="الحجم الأصلي"
             icon={<AimOutlined />}
             size="small"
             onClick={showActualSize}
           />
         </Tooltip>
-        <Tooltip title="重置">
+        <Tooltip title="إعادة ضبط">
           <Button
-            aria-label="重置图片视图"
+            aria-label="إعادة ضبط عرض الصورة"
             icon={<ReloadOutlined />}
             size="small"
             onClick={reset}
@@ -655,7 +655,7 @@ function OverlayDetailPanel({
   if (!overlay) {
     return (
       <Text type="secondary" style={{ fontSize: 12 }}>
-        悬停或点击左侧列表项查看详情
+        مرّر المؤشر أو انقر على عنصر في القائمة اليسرى لعرض التفاصيل
       </Text>
     );
   }
@@ -665,10 +665,10 @@ function OverlayDetailPanel({
       <Tag>{overlay.kind}</Tag>
       {overlay.status && <Tag>{overlay.status}</Tag>}
       {overlay.text && (
-        <Tag color="green">{`识别: ${overlay.text}`}</Tag>
+        <Tag color="green">{`التعرف: ${overlay.text}`}</Tag>
       )}
       {overlay.score !== undefined && (
-        <Tag color="geekblue">{`置信度: ${overlay.score.toFixed(3)}`}</Tag>
+        <Tag color="geekblue">{`الثقة: ${overlay.score.toFixed(3)}`}</Tag>
       )}
       <Tag>{formatOverlayGeometryInline(overlay)}</Tag>
     </Space>

@@ -129,18 +129,18 @@ function FilePanel() {
         {pi || home ? <Input
           className={style.filename}
           title={pi ? piPath : undefined}
-          aria-label="当前页面名称"
-          value={pi ? `PI · ${piTabs.find(t => t.path === piPath)?.relativePath ?? ""}` : "项目首页"}
+          aria-label="اسم الصفحة الحالية"
+          value={pi ? `PI · ${piTabs.find(t => t.path === piPath)?.relativePath ?? ""}` : "الصفحة الرئيسية للمشروع"}
           readOnly
         /> : <Input
           className={style.filename}
-          placeholder="文件名"
+          placeholder="اسم الملف"
           value={fileName}
           status={fileNameState}
           onChange={onLabelChange}
         />}
         {!isEmbed && (
-          <Tooltip title="本地文件" placement="bottom">
+          <Tooltip title="الملفات المحلية" placement="bottom">
             <Button
               type="primary"
               icon={<FileAddOutlined />}
@@ -156,11 +156,11 @@ function FilePanel() {
         className={style.tabs}
         tabBarExtraContent={!isEmbed ? {
           left: (
-            <Tooltip title="项目首页" placement="bottom">
+            <Tooltip title="الصفحة الرئيسية للمشروع" placement="bottom">
               <button
                 type="button"
                 className={style.interfaceTab}
-                aria-label="Interface 项目首页"
+                aria-label="الصفحة الرئيسية لـ Interface"
                 aria-pressed={home}
                 style={{
                   "--interface-tab-color": token.colorText,

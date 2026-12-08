@@ -13,7 +13,7 @@ beforeEach(() => {
 });
 
 describe("panelOccupancyStore", () => {
-  it("激活面板时只关闭同一占位区域的活动面板", () => {
+  it("تفعيل اللوحة يغلق فقط اللوحة النشطة في نفس منطقة الإشغال", () => {
     const store = usePanelOccupancyStore.getState();
 
     store.activate("connection");
@@ -33,7 +33,7 @@ describe("panelOccupancyStore", () => {
     });
   });
 
-  it("被替换的侧栏不能释放当前侧栏", () => {
+  it("لا يمكن للشريط الجانبي المُستبدل إطلاق اللوحة الحالية", () => {
     const store = usePanelOccupancyStore.getState();
 
     store.activate("aiHistory");
@@ -45,7 +45,7 @@ describe("panelOccupancyStore", () => {
     );
   });
 
-  it("右侧边栏与右侧内嵌面板可以同时占位", () => {
+  it("الشريط الجانبي الأيمن واللوحة الداخلية اليمنى يمكن أن تشغلا مكانًا في نفس الوقت", () => {
     const store = usePanelOccupancyStore.getState();
 
     store.activate("debug");

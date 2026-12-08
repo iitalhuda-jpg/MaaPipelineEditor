@@ -78,7 +78,7 @@ const StickerContent = memo(
       saveHistory(0, {
         category: "node",
         action: "update",
-        description: "编辑便签内容",
+        description: "تحرير محتوى الملاحظة",
         targetIds: [nodeId],
       });
     }, [saveHistory, nodeId]);
@@ -127,7 +127,7 @@ const StickerContent = memo(
             onChange={handleTitleChange}
             onMouseDown={(e) => e.stopPropagation()}
             style={{ color: "#fff" }}
-            placeholder="便签标题"
+            placeholder="عنوان الملاحظة"
           />
         </div>
 
@@ -141,7 +141,7 @@ const StickerContent = memo(
               onChange={handleContentChange}
               onBlur={handleBlur}
               onMouseDown={(e) => e.stopPropagation()}
-              placeholder="双击编辑内容..."
+              placeholder="انقر مرتين لتحرير المحتوى..."
               style={{ color: theme.text }}
             />
           ) : (

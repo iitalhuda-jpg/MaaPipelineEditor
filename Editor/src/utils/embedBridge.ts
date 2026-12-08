@@ -76,7 +76,7 @@ export function getEmbedHostName(
   locale: EmbedLocale = getEmbedLocale(),
 ): string {
   const name = host?.name?.trim();
-  return name || (locale === "zh-cn" ? "宿主" : "Host");
+  return name || (locale === "zh-cn" ? "المضيف" : "Host");
 }
 
 /** 握手配置 */

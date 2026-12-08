@@ -43,12 +43,12 @@ export function saveNodeAsTemplate(
   let templateName = defaultTemplateName;
 
   modal.confirm({
-    title: "保存为模板",
+    title: "حفظ كقالب",
     content: (
       <div style={{ marginBottom: 16 }}>
-        <div style={{ marginBottom: 8 }}>是否将当前节点保存为自定义模板？</div>
+        <div style={{ marginBottom: 8 }}>هل تريد حفظ العقدة الحالية كقالب مخصص؟</div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <label style={{ flexShrink: 0, fontSize: 14 }}>模板名</label>
+          <label style={{ flexShrink: 0, fontSize: 14 }}>اسم القالب</label>
           <input
             ref={(el) => {
               if (el) {
@@ -58,7 +58,7 @@ export function saveNodeAsTemplate(
               }
             }}
             type="text"
-            placeholder="请输入模板名称"
+            placeholder="أدخل اسم القالب"
             maxLength={30}
             style={{
               flex: 1,
@@ -83,26 +83,26 @@ export function saveNodeAsTemplate(
           />
         </div>
         <div style={{ fontSize: 12, color: "#999", marginTop: 8 }}>
-          节点类型：Pipeline
+          نوع العقدة: Pipeline
         </div>
         <div style={{ fontSize: 12, color: "#999" }}>
-          提示：保存后可从右键模板列表中选择已保存的模板
+          تلميح: بعد الحفظ يمكنك اختيار القالب المحفوظ من قائمة القوالب بالنقر بزر الفأرة الأيمن
         </div>
       </div>
     ),
-    okText: "保存",
-    cancelText: "取消",
+    okText: "حفظ",
+    cancelText: "إلغاء",
     onOk: () => {
       const trimmedName = templateName.trim();
 
       // 名称验证
       if (!trimmedName) {
-        message.error("模板名称不能为空");
+        message.error("لا يمكن أن يكون اسم القالب فارغًا");
         return Promise.reject();
       }
 
       if (trimmedName.length > 30) {
-        message.error("模板名称长度不能超过30个字符");
+        message.error("لا يمكن أن يتجاوز اسم القالب 30 حرفًا");
         return Promise.reject();
       }
 
@@ -110,13 +110,13 @@ export function saveNodeAsTemplate(
       if (templateStore.hasTemplate(trimmedName)) {
         return new Promise((resolve, reject) => {
           modal.confirm({
-            title: "模板名称已存在",
-            content: `模板 "${trimmedName}" 已存在，是否覆盖？`,
-            okText: "覆盖",
-            cancelText: "重新输入",
+            title: "اسم القالب موجود بالفعل",
+            content: `القالب "${trimmedName}" موجود بالفعل، هل تريد استبداله؟`,
+            okText: "استبدال",
+            cancelText: "إعادة الإدخال",
             onOk: () => {
               templateStore.updateTemplate(trimmedName, nodeData);
-              message.success("模板已更新");
+              message.success("تم تحديث القالب");
               resolve(true);
             },
             onCancel: () => {
@@ -127,7 +127,7 @@ export function saveNodeAsTemplate(
       } else {
         const success = templateStore.addTemplate(trimmedName, nodeData);
         if (success) {
-          message.success("模板保存成功");
+          message.success("تم حفظ القالب بنجاح");
         }
         return Promise.resolve();
       }
@@ -175,7 +175,7 @@ export function copyNodeRecoJSON(nodeId: string): void {
     | undefined;
 
   if (!node || node.type !== "pipeline") {
-    message.error("仅支持 Pipeline 节点复制 Reco JSON");
+    message.error("نسخ Reco JSON مدعوم فقط لعقد Pipeline");
     return;
   }
 
@@ -190,10 +190,10 @@ export function copyNodeRecoJSON(nodeId: string): void {
     const indent = useConfigStore.getState().configs.jsonIndent;
     const jsonString = JSON.stringify(recoJSON, null, indent);
     ClipboardHelper.write(jsonString, {
-      successMsg: "Reco JSON 已复制到剪贴板",
+      successMsg: "تم نسخ Reco JSON إلى الحافظة",
     });
   } catch (error) {
     console.error("复制 Reco JSON 失败:", error);
-    message.error("复制失败，请检查节点配置是否正确");
+    message.error("فشل النسخ، يرجى التحقق من صحة إعدادات العقدة");
   }
 }

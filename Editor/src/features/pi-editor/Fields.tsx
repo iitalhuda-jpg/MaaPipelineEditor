@@ -26,7 +26,7 @@ export function JsonField({ tab, pointer, label }: { tab: PiTab; pointer: string
           catch (error) { reportPiError(error); return Promise.reject(error); }
         },
       });
-    }}>编辑字段源码</Button></div></div>
+    }}>تحرير مصدر الحقل</Button></div></div>
   </Form.Item>;
 }
 export function TextField({ tab, pointer, label, multiline = false, disabled = false, regex = false }: { tab: PiTab; pointer: string; label: string; multiline?: boolean; disabled?: boolean; regex?: boolean }) {
@@ -39,7 +39,7 @@ export function TextField({ tab, pointer, label, multiline = false, disabled = f
   const change = (value: string) => store.getState().patch(tab.path, pointer, value || undefined);
   return <Form.Item className={styles.field} label={help.label}>
     {regex ? <RegexTextArea label={label} value={text} disabled={disabled} onCommit={change} /> : multiline ? <Input.TextArea aria-label={label} aria-describedby={help.descriptionId} autoSize={{ minRows: 2, maxRows: 5 }} value={text} disabled={disabled} onChange={e => change(e.target.value)} /> : <Input aria-label={label} aria-describedby={help.descriptionId} value={text} disabled={disabled} onChange={e => change(e.target.value)} />}
-    {!!translations.length && <div className={styles.translations}><div className={styles.translationHeading}><span><TranslationOutlined /> 翻译预览</span><span>{references.length} 处引用</span></div>{translations.map(d => {
+    {!!translations.length && <div className={styles.translations}><div className={styles.translationHeading}><span><TranslationOutlined /> معاينة الترجمة</span><span>{references.length} مرجع</span></div>{translations.map(d => {
       const source = store.getState().tabs.find(t => t.path === d.file) ?? project?.documents.find(t => t.path === d.file);
       return <div className={styles.translationRow} key={d.file}><Typography.Text className={styles.translationValue}>{source ? String(valueAt(source.content, d.pointer) ?? '') : ''}</Typography.Text><Button className={styles.translationLink} title={source?.relativePath ?? d.file} size="small" type="link" onClick={() => { void store.getState().open(d.file, d.pointer).catch(reportPiError); }}>{source?.relativePath.split('/').at(-1) ?? '编辑翻译'} ↗</Button></div>;
     })}<div className={styles.translationFooter}>
@@ -50,12 +50,12 @@ export function TextField({ tab, pointer, label, multiline = false, disabled = f
         for (const d of translations) { await store.getState().open(d.file); const t = store.getState().tabs.find(t => t.path === d.file)!; if (valueAt(t.content, '/' + escapePointer(name)) !== undefined) throw new Error('翻译键已存在'); contents[d.file] = insertRaw(t.content, '/' + escapePointer(name), rawAt(t.content, d.pointer)); }
         contents[tab.path] = editJson(contents[tab.path] ?? store.getState().tabs.find(t => t.path === tab.path)!.content, pointer, '$' + name);
         store.getState().batch(contents); await store.getState().open(tab.path, tab.selected);
-      })}>复制文案后单独修改</Button></div></div>}
+      })}>نسخ النص ثم التعديل المنفصل</Button></div></div>}
   </Form.Item>;
 }
 export function BoolField({ tab, pointer, label }: { tab: PiTab; pointer: string; label: string }) {
   const help = usePiFieldHelp(tab, pointer, label);
-  return <Form.Item className={styles.field} label={help.label}><Space><Switch aria-label={label} aria-describedby={help.descriptionId} checked={valueAt(tab.content, pointer) === true} onChange={v => store.getState().patch(tab.path, pointer, v)} /><Button type="text" size="small" onClick={() => store.getState().patch(tab.path, pointer, undefined)}>使用协议默认值</Button></Space></Form.Item>;
+  return <Form.Item className={styles.field} label={help.label}><Space><Switch aria-label={label} aria-describedby={help.descriptionId} checked={valueAt(tab.content, pointer) === true} onChange={v => store.getState().patch(tab.path, pointer, v)} /><Button type="text" size="small" onClick={() => store.getState().patch(tab.path, pointer, undefined)}>استخدام القيمة الافتراضية للبروتوكول</Button></Space></Form.Item>;
 }
 export function NumberField({ tab, pointer, label }: { tab: PiTab; pointer: string; label: string }) {
   const help = usePiFieldHelp(tab, pointer, label);
@@ -86,7 +86,7 @@ export function ReferenceField({ tab, pointer, kind, label }: { tab: PiTab; poin
           const current = store.getState().tabs.find(t => t.path === tab.path)!.content;
           const contents = { [def.file]: after, [tab.path]: editJson(tab.path === def.file ? after : current, pointer, values.map((v, index) => index === i ? newName : v)) };
           if (before === after) return; store.getState().batch(contents); await store.getState().open(tab.path, tab.selected);
-        })}>复制后单独修改</Button>}
+        })}>نسخ ثم التعديل المنفصل</Button>}
       </div>;
     })}</div>
     {kind === 'option' && <Button className={styles.addReference} type="dashed" icon={<PlusOutlined />} size="small" onClick={() => askPiText('新建并关联选项', '新选项', name => {
@@ -95,7 +95,7 @@ export function ReferenceField({ tab, pointer, kind, label }: { tab: PiTab; poin
       const data = readJson(content).value;
       if (data.option && typeof data.option === 'object' && name in data.option) throw new Error('名称已存在');
       let next = editJson(content, '/option/' + escapePointer(name), { type: 'select', cases: [{ name: '默认' }] }); next = editJson(next, pointer, [...values, name]); store.getState().batch({ [tab.path]: next });
-    })}>新建选项</Button>}
+    })}>إنشاء خيار</Button>}
   </Form.Item>;
 }
 export function ErrorText({ text }: { text?: string }) { return text ? <Alert type="error" showIcon title={text} /> : null; }

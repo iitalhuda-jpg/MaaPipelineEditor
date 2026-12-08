@@ -10,16 +10,16 @@ export function ProjectTaskNavigation({ group, onGroupChange }: { group: string;
   const presets = compatibleResources(asObjectArray(snapshot?.document.preset), preferences.controllerName);
   return <nav className={styles.navigation} aria-label="任务分组与预设">
     <section>
-      <h2>任务分组</h2>
-      {[{ name: "", label: "全部任务" }, ...(snapshot?.document.group ?? [])].map(item => <button
+      <h2>مجموعات المهام</h2>
+      {[{ name: "",         label: "جميع المهام" }, ...(snapshot?.document.group ?? [])].map(item => <button
         key={item.name} type="button" aria-current={group === item.name ? "true" : undefined}
         className={group === item.name ? styles.activeGroup : undefined} onClick={() => onGroupChange(item.name)}>
         <span>{item.label ?? item.name}</span><small>{item.name ? tasks.filter(task => task.group?.includes(item.name)).length : tasks.length}</small>
       </button>)}
     </section>
     {presets.length > 0 && <section>
-      <h2>任务预设</h2>
-      <p>应用预设会更新勾选、顺序与选项</p>
+      <h2>المهام prédéfinie</h2>
+      <p>تطبيق المهمة prédéfinie سيقوم بتحديث التحديد والترتيب والخيارات</p>
       {presets.map((preset, index) => <button key={`${String(preset.name)}:${index}`} type="button" title={typeof preset.description === "string" ? preset.description : undefined}
         onClick={() => {
           if (!snapshot) return;

@@ -87,19 +87,19 @@ export function RecorderCanvas({
     ? resolveNegativeROI(config.roi, frame.width, frame.height).actual
     : null;
   return (
-    <section className={styles.picture} aria-label="设备画面">
+    <section className={styles.picture} aria-label="الشاشة الخاصة بالجهاز">
       <div className={styles.pictureTools}>
-        <h3>{operating ? "设备画面" : "步骤截图"}</h3>
-        <span className={styles.hint}>{operating ? "点击操作设备" : "只读回看 · 不操作设备"}</span>
+        <h3>{operating ? "الشاشة الخاصة بالجهاز" : "لقطة شاشة الخطوة"}</h3>
+        <span className={styles.hint}>{operating ? "انقر لتشغيل الجهاز" : "عرض قراءة فقط · لا تشغل الجهاز"}</span>
         <span className={styles.grow} />
         <div className={styles.zoomControls}>
-          <Button type="text" onClick={viewport.handleZoomOut} aria-label="缩小画面">
+          <Button type="text" onClick={viewport.handleZoomOut} aria-label="تصغير الشاشة">
             −
           </Button>
-          <Button type="text" onClick={viewport.handleZoomReset} aria-label="适应画面">
+          <Button type="text" onClick={viewport.handleZoomReset} aria-label="تكييف الشاشة">
             {Math.round(viewport.scale * 100)}%
           </Button>
-          <Button type="text" onClick={viewport.handleZoomIn} aria-label="放大画面">
+          <Button type="text" onClick={viewport.handleZoomIn} aria-label="تكبير الشاشة">
             +
           </Button>
         </div>
@@ -107,11 +107,11 @@ export function RecorderCanvas({
       <div ref={viewport.containerRef} className={styles.viewport}>
         {!frame ? (
           <div className={styles.empty}>
-            连接设备后自动显示画面
+            سيتم عرض الشاشة تلقائيًا بعد connecting الجهاز
             <br />
             {operating
-              ? "画面加载后即可直接点击设备"
-              : "该步骤没有可用截图"}
+              ? "بعد تحميل الشاشة، يمكنك النقر مباشرة على الجهاز"
+              : "لا توجد لقطة شاشة متاحة لهذه الخطوة"}
           </div>
         ) : (
           <div
@@ -125,7 +125,7 @@ export function RecorderCanvas({
           >
             <img
               src={frame.image}
-              alt="当前步骤底图"
+              alt="صورة الخطوة الحالية الأساسية"
               draggable={false}
               width={frame.width}
               height={frame.height}
@@ -143,7 +143,7 @@ export function RecorderCanvas({
               width={frame.width}
               height={frame.height}
               className={styles.overlay}
-              aria-label="设备操作与步骤回看"
+              aria-label="تشغيل الجهاز واستعراض الخطوات"
               style={{
                 cursor:
                   viewport.getBaseCursorStyle() ??
@@ -222,7 +222,7 @@ export function RecorderCanvas({
               {!operating &&
                 config.templateRect &&
                 config.recognition === "TemplateMatch" &&
-                rect(config.templateRect, token.colorWarning, "模板")}
+                rect(config.templateRect, token.colorWarning, "القالب")}
               {!operating && config.target && config.targetMode === "fixed" && (
                 <g stroke={token.colorError} strokeWidth={2 / viewport.scale}>
                   <circle
@@ -246,11 +246,11 @@ export function RecorderCanvas({
         )}
       </div>
       <div className={styles.pictureHint}>
-        {frame ? `${frame.width} × ${frame.height} · ` : ""}滚轮缩放 ·
-        空格或中键拖动画面 ·{" "}
+        {frame ? `${frame.width} × ${frame.height} · ` : ""}تكبير/تصغير بعجلة الماوس ·
+        سحب الشاشة باستخدام مسافة أو زر الماوس الأوسط ·{" "}
         {operating
-          ? "画面自动刷新；点击立即发送到设备"
-          : "操作前截图 · 参数在草稿中调整"}
+          ? "تحديث الشاشة تلقائيًا؛ انقر لإرسال فوري إلى الجهاز"
+          : "لقطة شاشة قبل التشغيل · المعاملات في المسودة"}
       </div>
     </section>
   );

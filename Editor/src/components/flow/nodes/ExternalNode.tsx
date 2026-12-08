@@ -26,7 +26,7 @@ const ENodeContent = memo(
           {replicaCount > 0 && (
             <span
               className={style["replica-badge"]}
-              title={`此外部引用共有 ${replicaCount + 1} 个视觉副本`}
+              title={`يوجد لهذا المرجع الخارجي ${replicaCount + 1} نسخة مرئية`}
             >
               +{replicaCount}
             </span>

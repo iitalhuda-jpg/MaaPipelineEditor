@@ -197,7 +197,7 @@ export const useAIHarnessStore = create<AIHarnessStore>()(
     addRun(run) {
       set((state) => {
         const session = state.sessions.find((item) => item.id === run.sessionId);
-        if (!session) throw new Error(`Session 不存在: ${run.sessionId}`);
+        if (!session) throw new Error(`Session غير موجود: ${run.sessionId}`);
         const runIds = [...session.runIds, run.id];
         const evictedRunIds = runIds.slice(0, -MAX_RUNS_PER_SESSION);
         const keptRunIds = runIds.slice(-MAX_RUNS_PER_SESSION);

@@ -24,14 +24,14 @@ export function ProjectTaskList({ group = "" }: { group?: string }) {
   const available = visible.filter(task => !taskUnavailableReason(task, preferences.controllerName, preferences.resourceName));
   const selectAll = available.length > 0 && available.every(task => checked.includes(task.name));
   return <section className={styles.tasks} aria-label="项目任务">
-    <header className={styles.listHeading}><div><h2>任务</h2><span>已选 {checked.length} / {tasks.length}</span></div>
-      <Input aria-label="搜索任务" prefix={<SearchOutlined aria-hidden="true" />} placeholder="搜索任务名称或入口" value={search} onChange={event => setSearch(event.target.value)} allowClear />
+    <header className={styles.listHeading}><div><h2>المهام</h2><span>تم تحديد {checked.length} / {tasks.length}</span></div>
+      <Input aria-label="البحث عن المهام" prefix={<SearchOutlined aria-hidden="true" />} placeholder="البحث عن اسم المهمة أو نقطة الدخول" value={search} onChange={event => setSearch(event.target.value)} allowClear />
     </header>
     <div className={styles.tableScroll} onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDropTarget(undefined); }}>
       <table className={styles.table} aria-label="任务列表">
         <thead><tr><th className={styles.checkColumn}><Checkbox aria-label="选择当前列表" checked={selectAll} indeterminate={!selectAll && available.some(task => checked.includes(task.name))} disabled={!available.length}
           onChange={event => pi.getState().setTaskQueue(order, event.target.checked ? [...new Set([...checked, ...available.map(task => task.name)])] : checked.filter(name => !available.some(task => task.name === name)))} /></th>
-          <th>任务</th><th className={styles.statusColumn}>状态</th><th className={styles.orderColumn}><span className={styles.srOnly}>排序</span></th></tr></thead>
+          <th>المهمة</th><th className={styles.statusColumn}>الحالة</th><th className={styles.orderColumn}><span className={styles.srOnly}>ترتيب</span></th></tr></thead>
         <tbody>{visible.map(task => {
           const reason = taskUnavailableReason(task, preferences.controllerName, preferences.resourceName);
           const selected = preferences.taskName === task.name;
@@ -74,7 +74,7 @@ export function ProjectTaskList({ group = "" }: { group?: string }) {
               <strong title={task.label ?? task.name}>{task.label ?? task.name}</strong><span className={styles.srOnly}>{task.entry}</span>
             </button>{reason && <span className={styles.unavailable}>{reason}</span>}</td>
 
-            <td><button type="button" className={`${styles.status} ${styles.statusButton}`} data-status={status} aria-label={`查看任务配置 ${task.label ?? task.name}`} aria-pressed={selected} onClick={() => pi.getState().selectTask(task.name)}>{runStatusLabels[status] ?? (status === "unchecked" ? "未选择" : status)}</button></td>
+            <td><button type="button" className={`${styles.status} ${styles.statusButton}`} data-status={status} aria-label={`查看任务配置 ${task.label ?? task.name}`} aria-pressed={selected} onClick={() => pi.getState().selectTask(task.name)}>        {runStatusLabels[status] ?? (status === "unchecked" ? "غير محدد" : status)}</button></td>
             <td><div className={styles.reorder}>
               <div className={styles.dragPreview} aria-hidden="true"><strong>{task.label ?? task.name}</strong><span className={styles.previewStatus}>{runStatusLabels[status] ?? (status === "unchecked" ? "未选择" : status)}</span><span className={styles.previewHandle}><HolderOutlined /></span></div>
               <span role="button" tabIndex={0} aria-label={`拖动排序 ${task.label ?? task.name}`} onKeyDown={event => { if (event.key === "ArrowUp" || event.key === "ArrowDown") { event.preventDefault(); pi.getState().setTaskQueue(moveTask(order, task.name, event.key === "ArrowUp" ? -1 : 1), checked); } }} draggable title="拖动排序（键盘可用上下方向键）" className={styles.dragHandle}><HolderOutlined /></span>
@@ -83,7 +83,7 @@ export function ProjectTaskList({ group = "" }: { group?: string }) {
           </tr>;
         })}</tbody>
       </table>
-      {visible.length === 0 && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="没有匹配的任务" />}
+        {visible.length === 0 && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="لا توجد مهام مطابقة" />}
     </div>
   </section>;
 }

@@ -7,9 +7,9 @@ import type { ProjectInterfaceStatus } from "@/features/project-interface/types"
 import type { BackendRuntimeConfig } from "@/services/protocols/ConfigProtocol";
 
 const rootSourceLabels: Record<BackendRuntimeConfig["root_source"], string> = {
-  cli: "命令行参数",
-  config: "配置文件",
-  cwd: "启动工作目录",
+  cli: "معاملات سطر الأوامر",
+  config: "ملف الإعدادات",
+  cwd: "مجلد التشغيل",
 };
 
 function ConfigField({ label, extra, children, compact, toggle, ...props }: FormItemProps & {
@@ -37,42 +37,42 @@ export function BackendConfigFields({ runtimeConfig, interfaceStatus }: {
 }) {
   return <>
   {/* 服务器配置 */}
-  <h4 className={styles.groupTitle}>服务器配置</h4>
+  <h4 className={styles.groupTitle}>إعدادات الخادم</h4>
 
   <ConfigField
     name="server_port" compact
     label={
       <span>
         监听端口
-        <Tooltip title="WebSocket 监听端口，修改后需重启服务">
+        <Tooltip title="منفذ استماع WebSocket، يلزم إعادة تشغيل الخدمة بعد التعديل">
           <InfoCircleOutlined
             style={{ marginLeft: 4, color: "var(--ant-color-text-secondary)" }}
           />
         </Tooltip>
       </span>
     }
-    rules={[{ required: true, message: "请输入端口号" }]}
+    rules={[{ required: true, message: "يرجى إدخال رقم المنفذ" }]}
   >
     <InputNumber min={1} max={65535} style={{ width: "100%" }} />
   </ConfigField>
 
   <ConfigField
     name="server_host"
-    label="主机"
-    rules={[{ required: true, message: "请输入主机地址" }]}
+    label="المضيف"
+    rules={[{ required: true, message: "يرجى إدخال عنوان المضيف" }]}
   >
     <Input placeholder="localhost" />
   </ConfigField>
 
   {/* 文件配置 */}
-  <h4 className={styles.groupTitle}>文件配置</h4>
+  <h4 className={styles.groupTitle}>إعدادات الملفات</h4>
 
   <ConfigField
     name="file_root"
     label={
       <span>
         根目录
-        <Tooltip title="文件扫描根目录。留空时使用 LocalBridge 的启动工作目录，修改后需重启服务。">
+        <Tooltip title="المجلد الجذر لفحص الملفات. إذا تُرك فارغًا يُستخدم مجلد تشغيل LocalBridge، ويلزم إعادة تشغيل الخدمة بعد التعديل.">
           <InfoCircleOutlined
             style={{ marginLeft: 4, color: "var(--ant-color-text-secondary)" }}
           />
@@ -86,11 +86,11 @@ export function BackendConfigFields({ runtimeConfig, interfaceStatus }: {
           {rootSourceLabels[runtimeConfig.root_source]}）
         </span>
       ) : (
-        "留空时使用 LocalBridge 的启动工作目录。"
+        "إذا تُرك فارغًا يُستخدم مجلد تشغيل LocalBridge."
       )
     }
   >
-    <Input placeholder="留空时使用启动工作目录" />
+    <Input placeholder="إذا تُرك فارغًا يُستخدم مجلد التشغيل" />
   </ConfigField>
 
   <ConfigField
@@ -98,7 +98,7 @@ export function BackendConfigFields({ runtimeConfig, interfaceStatus }: {
     label={
       <span>
         排除目录
-        <Tooltip title="多个目录用逗号分隔">
+        <Tooltip title="افصل بين عدة مجلدات بفاصلة">
           <InfoCircleOutlined
             style={{ marginLeft: 4, color: "var(--ant-color-text-secondary)" }}
           />
@@ -114,7 +114,7 @@ export function BackendConfigFields({ runtimeConfig, interfaceStatus }: {
     label={
       <span>
         文件类型
-        <Tooltip title="多个扩展名用逗号分隔">
+        <Tooltip title="افصل بين عدة لاحقات بفاصلة">
           <InfoCircleOutlined
             style={{ marginLeft: 4, color: "var(--ant-color-text-secondary)" }}
           />
@@ -130,7 +130,7 @@ export function BackendConfigFields({ runtimeConfig, interfaceStatus }: {
     label={
       <span>
         最大扫描深度
-        <Tooltip title="目录扫描的最大深度，0 表示无限制">
+        <Tooltip title="أقصى عمق لفحص المجلدات، و0 يعني بلا حد">
           <InfoCircleOutlined
             style={{ marginLeft: 4, color: "var(--ant-color-text-secondary)" }}
           />
@@ -146,7 +146,7 @@ export function BackendConfigFields({ runtimeConfig, interfaceStatus }: {
     label={
       <span>
         最大文件数量
-        <Tooltip title="扫描的最大文件数量，0 表示无限制">
+        <Tooltip title="أقصى عدد للملفات التي يتم فحصها، و0 يعني بلا حد">
           <InfoCircleOutlined
             style={{ marginLeft: 4, color: "var(--ant-color-text-secondary)" }}
           />
@@ -162,9 +162,9 @@ export function BackendConfigFields({ runtimeConfig, interfaceStatus }: {
   </ConfigField>
 
   {/* 日志配置 */}
-  <h4 className={styles.groupTitle}>日志配置</h4>
+  <h4 className={styles.groupTitle}>إعدادات السجلات</h4>
 
-  <ConfigField name="log_level" compact label="日志级别">
+  <ConfigField name="log_level" compact label="مستوى السجل">
     <Select
       options={[
         { label: "DEBUG", value: "DEBUG" },
@@ -175,31 +175,31 @@ export function BackendConfigFields({ runtimeConfig, interfaceStatus }: {
     />
   </ConfigField>
 
-  <ConfigField name="log_dir" label="日志目录">
-    <Input placeholder="日志输出目录" />
+  <ConfigField name="log_dir" label="مجلد السجلات">
+    <Input placeholder="مجلد إخراج السجلات" />
   </ConfigField>
 
   <ConfigField
     name="log_push_to_client" toggle
-    label="推送日志"
+    label="بث السجلات"
     valuePropName="checked"
   >
-    <Switch checkedChildren="开启" unCheckedChildren="关闭" />
+    <Switch checkedChildren="مفعّل" unCheckedChildren="معطّل" />
   </ConfigField>
 
   <h4 className={styles.groupTitle}>Project Interface</h4>
   <ConfigField
     name="interface_path"
-    label="入口路径"
-    extra="按当前运行项目的根目录独立保存，切换项目后自动切换。留空自动检索；可填写绝对路径或相对于当前项目根目录的路径。"
+    label="مسار الدخول"
+    extra="يُحفظ بشكل مستقل لكل مجلد جذر للمشروع قيد التشغيل، ويتبدل تلقائيًا عند تغيير المشروع. إذا تُرك فارغًا يتم البحث تلقائيًا؛ ويمكن إدخال مسار مطلق أو مسار نسبي إلى المجلد الجذر للمشروع الحالي."
   >
     <InterfaceEntryInput status={interfaceStatus} rootPath={runtimeConfig?.file_root} />
   </ConfigField>
   {interfaceStatus && (
-    <ConfigField label="当前状态">
+    <ConfigField label="الحالة الحالية">
       <Space orientation="vertical" size={4}>
         <span>
-          {interfaceStatus.state} · {interfaceStatus.mode === "auto" ? "自动检索" : "显式入口"}
+          {interfaceStatus.state} · {interfaceStatus.mode === "auto" ? "بحث تلقائي" : "مدخل صريح"}
         </span>
         {interfaceStatus.effectivePath && <span>{interfaceStatus.effectivePath}</span>}
         {interfaceStatus.diagnostics?.[0] && (

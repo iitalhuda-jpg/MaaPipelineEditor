@@ -5,11 +5,11 @@ import type { ControllerTab } from "./connectionForm";
 import styles from "./ControllerTypeSelect.module.less";
 
 const controllerLabels: Record<ControllerTab, { label: string; icon: ReactNode }> = {
-  adb: { label: "ADB 设备", icon: <MobileOutlined /> },
-  ios: { label: "iOS 真机", icon: <AppleOutlined /> },
-  win32: { label: "Win32 窗口", icon: <DesktopOutlined /> },
+  adb: { label: "جهاز ADB", icon: <MobileOutlined /> },
+  ios: { label: "جهاز iOS حقيقي", icon: <AppleOutlined /> },
+  win32: { label: "نافذة Win32", icon: <DesktopOutlined /> },
   gamepad: { label: "Gamepad", icon: <RocketOutlined /> },
-  macos: { label: "macOS 原生", icon: <AppleOutlined /> },
+  macos: { label: "macOS الأصلي", icon: <AppleOutlined /> },
   playcover: { label: "PlayCover", icon: <AppleOutlined /> },
   linux: { label: "Linux", icon: <DesktopOutlined /> },
 };
@@ -34,7 +34,7 @@ export function ControllerTypeSelect({ value, options, onChange }: Props) {
     "--controller-focus": token.colorPrimaryBorder,
   } as CSSProperties;
 
-  return <div className={styles.group} style={colors} role="radiogroup" aria-label="设备类型">
+  return <div className={styles.group} style={colors} role="radiogroup" aria-label="نوع الجهاز">
     {options.map(type => <label key={type} className={styles.option}>
       <input type="radio" name={name} value={type} checked={value === type} onChange={() => onChange(type)} />
       <span className={styles.tile}>

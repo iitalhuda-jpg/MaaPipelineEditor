@@ -67,7 +67,7 @@ class EditorErrorBoundary extends Component<
       return (
         <div style={{ padding: 20 }}>
           <Alert
-            title="节点编辑器渲染失败"
+            title="فشل عرض محرر العقدة"
             description={
               <div>
                 <p>节点名称: {this.props.nodeName}</p>
@@ -176,7 +176,7 @@ function FieldPanel() {
       saveHistory(0, {
         category: "node",
         action: "update",
-        description: "JSON 编辑节点数据",
+        description: "تحرير بيانات العقدة بصيغة JSON",
         targetIds: [currentNode.id],
       });
     },
@@ -221,11 +221,11 @@ function FieldPanel() {
       return (
         <div style={{ padding: 20 }}>
           <Alert
-            title="节点数据损坏"
+            title="بيانات العقدة تالفة"
             description={
               <div>
-                <p>节点名称: {currentNode.data?.label || "未知"}</p>
-                <p>节点类型: {currentNode.type || "未知"}</p>
+                <p>اسم العقدة: {currentNode.data?.label || "غير معروف"}</p>
+                <p>نوع العقدة: {currentNode.type || "غير معروف"}</p>
                 <p>错误: {nodeValidation.error}</p>
                 <p style={{ marginTop: 10, color: "#666" }}>
                   建议删除此节点并重新创建
@@ -247,7 +247,7 @@ function FieldPanel() {
         case NodeTypeEnum.Pipeline:
           return (
             <EditorErrorBoundary
-              nodeName={nodeToRender.data?.label || "未知"}
+              nodeName={nodeToRender.data?.label || "غير معروف"}
               nodeType="Pipeline"
               onRepair={handleNodeRepair}
             >
@@ -259,7 +259,7 @@ function FieldPanel() {
         case NodeTypeEnum.External:
           return (
             <EditorErrorBoundary
-              nodeName={nodeToRender.data?.label || "未知"}
+              nodeName={nodeToRender.data?.label || "غير معروف"}
               nodeType="External"
               onRepair={handleNodeRepair}
             >
@@ -269,7 +269,7 @@ function FieldPanel() {
         case NodeTypeEnum.Anchor:
           return (
             <EditorErrorBoundary
-              nodeName={nodeToRender.data?.label || "未知"}
+              nodeName={nodeToRender.data?.label || "غير معروف"}
               nodeType="Anchor"
               onRepair={handleNodeRepair}
             >
@@ -286,7 +286,7 @@ function FieldPanel() {
           return (
             <div style={{ padding: 20 }}>
               <Alert
-                title="未知节点类型"
+                title="نوع عقدة غير معروف"
                 description={`节点类型 "${nodeToRender.type}" 不受支持`}
                 type="warning"
                 showIcon
@@ -390,8 +390,8 @@ function FieldPanel() {
           />
         </div>
         <div className="header-center">
-          <div className="title">节点字段</div>
-          <WikiAnchor path="10.工作流面板/30.字段面板.html" title="字段面板" description="编辑节点属性与字段配置" />
+          <div className="title">حقول العقدة</div>
+          <WikiAnchor path="10.工作流面板/30.字段面板.html" title="لوحة الحقول" description="تحرير خصائص العقدة وإعدادات الحقول" />
         </div>
         <div className="header-right">
           <FieldPanelToolbarRight
@@ -428,7 +428,7 @@ function FieldPanel() {
           items={[
             {
               key: "fields",
-              label: "字段配置",
+              label: "إعدادات الحقول",
               children: (
                 <div
                   ref={activeTab === "fields" ? scrollContentRef : undefined}
@@ -441,7 +441,7 @@ function FieldPanel() {
             },
             {
               key: "adjacent",
-              label: "邻接信息",
+              label: "معلومات الجوار",
               children: (
                 <div
                   ref={activeTab === "adjacent" ? scrollContentRef : undefined}

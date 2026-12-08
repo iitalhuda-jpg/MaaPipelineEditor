@@ -113,7 +113,7 @@ function InlineFieldPanel() {
       saveHistory(0, {
         category: "node",
         action: "update",
-        description: "JSON 编辑节点数据",
+        description: "تحرير بيانات العقدة بصيغة JSON",
         targetIds: [currentNode.id],
       });
     },
@@ -208,7 +208,7 @@ function InlineFieldPanel() {
             />
           </div>
           <div className="header-center">
-            <div className="title">节点字段</div>
+            <div className="title">حقول العقدة</div>
           </div>
           <div className="header-right">
             <FieldPanelToolbarRight

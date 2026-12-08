@@ -7,7 +7,7 @@ import { recoFieldSchema } from "./schema";
 export const recoFields: Record<string, FieldsType> = {
   DirectHit: {
     params: [recoFieldSchema.roi, recoFieldSchema.roiOffset],
-    desc: "直接命中，即不进行识别，直接执行动作。",
+    desc: "ضرب مباشر، أي عدم إجراء التعرف، تنفيذ الإجراء مباشرة.",
   },
   OCR: {
     params: [
@@ -22,7 +22,7 @@ export const recoFields: Record<string, FieldsType> = {
       recoFieldSchema.ocrModel,
       recoFieldSchema.colorFilter,
     ],
-    desc: "文字识别。",
+    desc: "التعرف على النصوص.",
   },
   TemplateMatch: {
     params: [
@@ -35,7 +35,7 @@ export const recoFields: Record<string, FieldsType> = {
       recoFieldSchema.templateMatchModes,
       recoFieldSchema.greenMask,
     ],
-    desc: '模板匹配，即"找图"。',
+    desc: 'التطابق مع القالب، أي "البحث عن الصورة".',
   },
   ColorMatch: {
     params: [
@@ -49,7 +49,7 @@ export const recoFields: Record<string, FieldsType> = {
       recoFieldSchema.areaOrderBy,
       recoFieldSchema.index,
     ],
-    desc: '颜色匹配，即"找色"。',
+    desc: 'مطابقة اللون، أي "البحث عن اللون".',
   },
   Custom: {
     params: [
@@ -59,7 +59,7 @@ export const recoFields: Record<string, FieldsType> = {
       recoFieldSchema.customRoi,
       recoFieldSchema.roiOffset,
     ],
-    desc: '执行注册的自定义识别器。支持通过 $all / $filtered 返回多个结果，由 index 选择；结果顺序由回调决定，不支持 order_by。',
+    desc: 'تنفيذ جهاز التعرف المخصص المسجل. يدعم إرجاع نتائج متعددة عبر $all / $filtered، يتم اختيارها بواسطة index؛ ترتيب النتائج يحدده الرد، لا يدعم order_by.',
   },
   FeatureMatch: {
     params: [
@@ -73,7 +73,7 @@ export const recoFields: Record<string, FieldsType> = {
       recoFieldSchema.detector,
       recoFieldSchema.ratio,
     ],
-    desc: '特征匹配，泛化能力更强的"找图"，具有抗透视、抗尺寸变化等特点。',
+    desc: 'مطابقة الميزات، "البحث عن الصورة" بقدارية تعميم أقوى،تتميز بمقاونة الرؤية، مقاومة تغيير الحجم إلخ.',
   },
   And: {
     params: [
@@ -81,11 +81,11 @@ export const recoFields: Record<string, FieldsType> = {
       recoFieldSchema.boxIndex,
       recoFieldSchema.subName,
     ],
-    desc: "组合识别（逻辑与）。所有子识别都命中才算成功。",
+    desc: "التعرف المجمع (منطق AND). يجب أن يصيب كل التعرف الفرعي ليُعتبر ناجحًا.",
   },
   Or: {
     params: [recoFieldSchema.anyOf],
-    desc: "组合识别（逻辑或）。命中第一个即成功，后续不再识别。",
+    desc: "التعرف المجمع (منطق OR). بمجرد إصابة الأول يُعتبر ناجحًا، لا يتم التعرف لاحقًا.",
   },
   NeuralNetworkClassify: {
     params: [
@@ -97,7 +97,7 @@ export const recoFields: Record<string, FieldsType> = {
       recoFieldSchema.expectedOrderBy,
       recoFieldSchema.index,
     ],
-    desc: '深度学习分类，判断图像中的 固定位置 是否为预期的"类别"。',
+    desc: 'تصنيف التعلم العميق،判断 ما إذا كان "الصنف" المتوقع في "موقع ثابت" في الصورة.',
   },
   NeuralNetworkDetect: {
     params: [
@@ -110,6 +110,6 @@ export const recoFields: Record<string, FieldsType> = {
       recoFieldSchema.areaExpectedOrderBy,
       recoFieldSchema.index,
     ],
-    desc: '深度学习目标检测，高级版"找图"。与分类器主要区别在于"找"，即支持任意位置。但通常来说模型复杂度会更高，需要更多的训练集、训练时间，使用时的资源占用（推理开销）也会成倍上涨。',
+    desc: 'كشف الأهداف بالتعلم العميق، "البحث عن الصورة" المتقدم. الفرق الرئيسي عن المصنف هو "البحث"، أي يدعم أي موقع. ولكن عادةً سيكون تعقيد النموذج أعلى، ويحتاج إلى مجموعة تدريب أكثر، وقت تدريب أطول، واستهلاك موارد أعلى (تكلفة استدلال) عند الاستخدام.',
   },
 };

@@ -37,15 +37,15 @@ export const Win32WindowList = memo(
       <>
         {!isMacOS && (
           <Alert
-            title="权限提示"
-            description="大多数 Win32 控制需要以管理员模式启动 LocalBridge 才能正常工作。如果遇到连接失败或控制无响应的情况，请尝试以管理员身份重新启动 LocalBridge。"
+            title="تنبيه الأذونات"
+            description="يحتاج معظم التحكم عبر Win32 إلى تشغيل LocalBridge كمسؤول لكي يعمل بشكل صحيح. إذا فشل الاتصال أو لم يستجب التحكم، فأعد تشغيل LocalBridge بصلاحيات المسؤول."
             type="info"
             showIcon
             style={{ marginBottom: 16 }}
           />
         )}
         <Input
-          placeholder={isMacOS ? "搜索窗口名称、类名或窗口 ID..." : "搜索窗口名称、类名或句柄..."}
+          placeholder={isMacOS ? "ابحث باسم النافذة أو الفئة أو معرّف النافذة..." : "ابحث باسم النافذة أو الفئة أو المقبض..."}
           prefix={<SearchOutlined />}
           value={searchText}
           onChange={(event) => setSearchText(event.target.value)}
@@ -58,8 +58,8 @@ export const Win32WindowList = memo(
           locale={{
             emptyText:
               windows.length === 0
-                ? "暂无窗口，请点击刷新"
-                : "未找到匹配的窗口",
+                ? "لا توجد نوافذ، يرجى النقر على التحديث"
+                : "لم يتم العثور على نافذة مطابقة",
           }}
           split={false}
           renderItem={(window) => {
@@ -105,7 +105,7 @@ export const Win32WindowList = memo(
                       {window.window_name || window.class_name}
                     </Text>
                     <Text type="secondary" style={{ fontSize: 12 }}>
-                      {isMacOS ? "窗口 ID" : "句柄"}: {window.hwnd}
+                      {isMacOS ? "معرّف النافذة" : "المقبض"}: {window.hwnd}
                     </Text>
                   </div>
                   {isSelected && (

@@ -130,7 +130,7 @@ export const CanvasNodeContextMenu = memo<CanvasNodeContextMenuProps>(
         saveHistory(0, {
           category: "node",
           action: "update",
-          description: "JSON 编辑节点数据",
+          description: "تحرير بيانات العقدة بصيغة JSON",
           targetIds: [jsonEditorNodeId],
         });
       },

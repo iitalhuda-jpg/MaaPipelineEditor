@@ -86,20 +86,20 @@ export const OCRVerifyModal = memo(({ open, onClose, initialParams, initialExpec
     if (!screenshot || busy || !expectedValid) return;
     invalidate();
     try {
-      if (!roiResolved) throw new Error("ROI 引用了其他节点，请框选验证区域或输入坐标。");
-      if (initialParams.color_filter) throw new Error("color_filter 依赖其他节点，请使用节点的识别测试功能。");
-      if (initialParams.model) throw new Error("自定义 OCR 模型需要项目资源，请使用节点的识别测试功能。");
+      if (!roiResolved) throw new Error("ROI يشير إلى عقد أخرى، يرجى تحديد منطقة التحقق أو إدخال الإحداثيات.");
+      if (initialParams.color_filter) throw new Error("color_filter يعتمد على عقد أخرى، يرجى استخدام ميزة اختبار التعرف الخاصة بالعقدة.");
+      if (initialParams.model) throw new Error("نموذج OCR المخصص يحتاج موارد المشروع، يرجى استخدام ميزة اختبار التعرف الخاصة بالعقدة.");
       const replacements: unknown = replace;
       const pair = (value: unknown): boolean => Array.isArray(value) && value.length === 2 && value.every(item => typeof item === "string");
       if (!pair(replacements) && !(Array.isArray(replacements) && replacements.every(pair))) {
-        throw new Error('替换规则应为 ["正则", "替换文本"] 或规则数组。');
+        throw new Error('يجب أن تكون قاعدة الاستبدال ["regex", "نص الاستبدال"] أو مصفوفة من القواعد.');
       }
       const requestId = crypto.randomUUID();
       pending.current = requestId;
       setBusy(true);
       timer.current = setTimeout(() => {
         invalidate();
-        setResult({ success: false, error: "文字识别验证超时，请检查 LocalBridge 连接和日志后重试。" });
+        setResult({ success: false, error: "انتهت مهلة التحقق من التعرف على النص، يرجى التحقق من اتصال LocalBridge والسجلات ثم المحاولة مجددًا." });
       }, 30000);
       const sent = mfwProtocol.requestOCR({
         base_image: screenshot, roi, request_id: requestId,
@@ -109,35 +109,35 @@ export const OCRVerifyModal = memo(({ open, onClose, initialParams, initialExpec
           ...(initialParams.roi_offset ? { roi_offset: initialParams.roi_offset } : {}),
         },
       });
-      if (!sent) throw new Error("无法发送验证请求，请先连接 LocalBridge。");
+      if (!sent) throw new Error("تعذر إرسال طلب التحقق، يرجى الاتصال بـ LocalBridge أولًا.");
     } catch (error) {
       invalidate();
-      setResult({ success: false, error: error instanceof Error ? error.message : "验证失败" });
+      setResult({ success: false, error: error instanceof Error ? error.message : "فشل التحقق" });
     }
   };
 
   const fieldStyle = { display: "flex", flexDirection: "column" as const, gap: 6 };
-  return <ScreenshotModalBase open={open} onClose={onClose} title="文字识别验证"
+  return <ScreenshotModalBase open={open} onClose={onClose} title="التحقق من التعرف على النص"
     boundedLayout
     previewFooter={<OCRVerificationResults result={result} busy={busy} screenshot={screenshot} />}
     extraButtons={<Button type="primary" icon={<ThunderboltOutlined />} loading={busy}
       disabled={!expectedValid || !screenshot || !roiResolved || !!initialParams.model || !!initialParams.color_filter}
-      onClick={verify}>开始验证</Button>}
-    confirmText="关闭" onConfirm={onClose} renderCanvas={renderCanvas}
+      onClick={verify}>بدء التحقق</Button>}
+    confirmText="إغلاق" onConfirm={onClose} renderCanvas={renderCanvas}
     onScreenshotChange={changeScreenshot} onReset={invalidate}>
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      <p className={styles.hint}>使用自带 OCR 模型，调参仅用于本次验证。</p>
-      {!roiResolved && <Alert type="warning" showIcon title="当前 ROI 引用了其他节点，请先框选验证区域或输入坐标。" />}
-      {!!(initialParams.model || initialParams.color_filter) && <Alert type="warning" showIcon title="当前节点使用自定义模型或 color_filter，请使用节点的识别测试功能加载项目资源。" />}
+      <p className={styles.hint}>يستخدم نموذج OCR المدمج، وضبط المعاملات يقتصر على هذا التحقق فقط.</p>
+      {!roiResolved && <Alert type="warning" showIcon title="ROI الحالي يشير إلى عقد أخرى، يرجى تحديد منطقة التحقق أو إدخال الإحداثيات أولًا." />}
+      {!!(initialParams.model || initialParams.color_filter) && <Alert type="warning" showIcon title="العقدة الحالية تستخدم نموذجًا مخصصًا أو color_filter، يرجى استخدام ميزة اختبار التعرف لتحميل موارد المشروع." />}
       <label style={fieldStyle}>
-        <span>期望文字 expected</span>
+        <span>النص المتوقع expected</span>
         <RegexTags value={expected} options={expectedOptions} onValidityChange={setExpectedValid}
           onChange={(value) => { invalidate(); setExpected(value); }} />
       </label>
       <div>
         <div className={styles.roiHeader}>
           <span>ROI</span>
-          <Button size="small" onClick={() => changeROI([0, 0, 0, 0])}>全图</Button>
+          <Button size="small" onClick={() => changeROI([0, 0, 0, 0])}>الصورة كاملة</Button>
         </div>
         <div className={styles.roiFields}>
           {roi.map((value, i) => <label key={i} className={styles.roiField}>
@@ -152,20 +152,20 @@ export const OCRVerifyModal = memo(({ open, onClose, initialParams, initialExpec
       {!!initialParams.roi_offset && <div>叠加节点 ROI 偏移：{JSON.stringify(initialParams.roi_offset)}</div>}
       <div className={styles.parameterGrid}>
         <label className={styles.parameterField}>置信度阈值
-          <InputNumber aria-label="置信度阈值" min={0} max={1} step={0.01} style={{ width: "100%" }}
+          <InputNumber aria-label="عتبة الثقة" min={0} max={1} step={0.01} style={{ width: "100%" }}
             value={threshold} onChange={(value) => { invalidate(); setThreshold(value ?? 0.3); }} />
         </label>
         <label className={styles.parameterField}>仅识别 only_rec
-          <div className={styles.switchControl}><Switch aria-label="仅识别 only_rec" checked={onlyRec}
+          <div className={styles.switchControl}><Switch aria-label="التعرف فقط only_rec" checked={onlyRec}
             onChange={(value) => { invalidate(); setOnlyRec(value); }} /></div>
         </label>
         <label className={styles.parameterField}>排序
-          <Select aria-label="结果排序" value={orderBy} style={{ width: "100%" }}
+          <Select aria-label="ترتيب النتائج" value={orderBy} style={{ width: "100%" }}
             options={ORDER_OPTIONS.map(value => ({ value, label: value }))}
             onChange={(value) => { invalidate(); setOrderBy(value); }} />
         </label>
         <label className={styles.parameterField}>结果索引
-          <InputNumber aria-label="结果索引" precision={0} value={index} style={{ width: "100%" }}
+          <InputNumber aria-label="فهرس النتيجة" precision={0} value={index} style={{ width: "100%" }}
             onChange={(value) => { invalidate(); setIndex(value ?? 0); }} />
         </label>
       </div>
@@ -175,8 +175,8 @@ export const OCRVerifyModal = memo(({ open, onClose, initialParams, initialExpec
           (_key, values) => { invalidate(); setReplace([...values, ["", ""]]); },
           (_key, values, index) => { invalidate(); setReplace(values.filter((_, i) => i !== index)); },
           FieldTypeEnum.StringPairList)}
-        <Button size="small" onClick={() => { invalidate(); setReplace([]); }}>清空替换规则</Button>
-        {replace.length === 0 && <Button size="small" onClick={() => setReplace([["", ""]])}>添加替换规则</Button>}
+        <Button size="small" onClick={() => { invalidate(); setReplace([]); }}>مسح قواعد الاستبدال</Button>
+        {replace.length === 0 && <Button size="small" onClick={() => setReplace([["", ""]])}>إضافة قاعدة استبدال</Button>}
       </div>
     </div>
   </ScreenshotModalBase>;

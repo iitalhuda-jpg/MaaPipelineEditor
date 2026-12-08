@@ -100,25 +100,25 @@ export function NodeExecutionRecordDetails({
   );
   return (
     <Space orientation="vertical" size={12} style={{ width: "100%" }}>
-      <DebugSection title="执行概览" collapsible defaultCollapsed>
+      <DebugSection title="نظرة عامة على التنفيذ" collapsible defaultCollapsed>
         <Space orientation="vertical" size={8} style={{ width: "100%" }}>
           <StatusTag status={record.status} />
           <div style={overviewMetaStyle}>
             <OverviewMetaItem
-              label="运行"
+              label="التشغيل"
               value={formatDebugRunDisplayName(
                 record.runId,
                 findDebugRunFirstTimestamp(record.runId, events),
               )}
             />
-            <OverviewMetaItem label="命中" value={`第 ${record.occurrence} 次`} />
+            <OverviewMetaItem label="التطابق" value={`المرة ${record.occurrence}`} />
             <OverviewMetaItem
               label="seq"
               value={`${record.firstSeq}-${record.lastSeq}`}
             />
             {record.durationMs !== undefined && (
               <OverviewMetaItem
-                label="耗时"
+                label="المدة"
                 value={`${formatDebugNodeExecutionDuration(record.durationMs)}${
                   record.durationSource === "performance"
                     ? " · performance"
@@ -132,15 +132,15 @@ export function NodeExecutionRecordDetails({
               wide
             />
             {record.syntheticKind && (
-              <OverviewMetaItem label="类型" value="系统记录" />
+              <OverviewMetaItem label="النوع" value="سجل نظامي" />
             )}
             {record.sourcePath && (
-              <OverviewMetaItem label="路径" value={record.sourcePath} wide />
+              <OverviewMetaItem label="المسار" value={record.sourcePath} wide />
             )}
             {record.hasFailure && record.status !== "failed" && (
-              <OverviewMetaItem label="结果" value="含失败" />
+              <OverviewMetaItem label="النتيجة" value="يحوي فشلًا" />
             )}
-            {record.hasArtifact && <OverviewMetaItem label="产物" value="含产物" />}
+            {record.hasArtifact && <OverviewMetaItem label="المخرجات" value="يحوي مخرجات" />}
           </div>
         </Space>
       </DebugSection>
@@ -149,8 +149,8 @@ export function NodeExecutionRecordDetails({
         <Alert
           type="warning"
           showIcon
-          title="该记录未映射到 MPE 图节点"
-          description="面板保留 runtimeName 事件；画布定位需要 fileId/nodeId 映射。"
+          title="هذا السجل غير مرتبط بعقدة في مخطط MPE"
+          description="تحتفظ اللوحة بأحداث runtimeName؛ ويتطلب تحديد الموقع على اللوحة ربط fileId/nodeId."
         />
       )}
 
@@ -169,7 +169,7 @@ export function NodeExecutionRecordDetails({
           <CompactNextSummary record={record} />
           <SimpleEventGroup
             events={record.events.filter((event) => event.kind === "diagnostic")}
-            title="诊断事件"
+            title="أحداث التشخيص"
           />
         </>
       ) : (
@@ -179,14 +179,14 @@ export function NodeExecutionRecordDetails({
             events={record.recognitionEvents}
             kind="recognition"
             record={record}
-            title="识别事件"
+            title="أحداث التعرف"
           />
           <EventGroup
             artifacts={artifacts}
             events={record.actionEvents}
             kind="action"
             record={record}
-            title="动作事件"
+            title="أحداث الإجراء"
           />
           <NextListGroup
             events={record.nextListEvents}
@@ -200,7 +200,7 @@ export function NodeExecutionRecordDetails({
           />
           <SimpleEventGroup
             events={record.events.filter((event) => event.kind === "diagnostic")}
-            title="诊断事件"
+            title="أحداث التشخيص"
           />
 
           <ArtifactActions
@@ -215,7 +215,7 @@ export function NodeExecutionRecordDetails({
 
           <SimpleEventGroup
             events={record.events.filter((event) => event.maafwMessage)}
-            title="MaaFW 原始消息"
+            title="رسالة MaaFW الأصلية"
           />
         </>
       )}
@@ -232,16 +232,16 @@ function CompactNextSummary({
   if (record.nextListCount === 0 && candidates.length === 0) return null;
 
   return (
-    <DebugSection title="Next 摘要">
+    <DebugSection title="ملخص Next">
       {candidates.length === 0 ? (
-        <Text type="secondary">该记录没有可展示的 next 候选。</Text>
+        <Text type="secondary">لا توجد مرشحات next قابلة للعرض لهذا السجل.</Text>
       ) : (
         <Space orientation="vertical" size={6} style={{ width: "100%" }}>
           <Space wrap size={4}>
-            <Tag>候选 {record.nextCandidateSummary.candidateCount}</Tag>
-            <Tag color="green">命中 {record.nextCandidateSummary.hitCount}</Tag>
-            <Tag color="red">失败 {record.nextCandidateSummary.missCount}</Tag>
-            <Tag>已映射边 {record.nextCandidateSummary.edgeCount}</Tag>
+            <Tag>المرشحون {record.nextCandidateSummary.candidateCount}</Tag>
+            <Tag color="green">تطابق {record.nextCandidateSummary.hitCount}</Tag>
+            <Tag color="red">فشل {record.nextCandidateSummary.missCount}</Tag>
+            <Tag>الوصلات المرتبطة {record.nextCandidateSummary.edgeCount}</Tag>
             {record.nextCandidateSummary.jumpBackCount > 0 && (
               <Tag>jump_back {record.nextCandidateSummary.jumpBackCount}</Tag>
             )}
@@ -255,8 +255,8 @@ function CompactNextSummary({
                 {candidate.label ?? candidate.runtimeName}
                 {candidate.hit === true ? " · hit" : ""}
                 {candidate.hit === false ? " · miss" : ""}
-                {candidate.edgeId ? " · 已映射边" : ""}
-                {candidate.unmappedEdge ? " · 未映射边" : ""}
+                {candidate.edgeId ? " · وصلة مرتبطة" : ""}
+                {candidate.unmappedEdge ? " · وصلة غير مرتبطة" : ""}
                 {candidate.jumpBack ? " · jump_back" : ""}
                 {candidate.anchor ? " · anchor" : ""}
                 {candidate.recognitionSeqs.length > 0
@@ -315,14 +315,14 @@ function EventGroup({
                 <Tag>#{event.seq}</Tag>
                 <Tag>{event.phase ?? "-"}</Tag>
                 {event.maafwMessage && <Tag>{event.maafwMessage}</Tag>}
-                {event.detailRef && <Tag color="purple">详情</Tag>}
-                {event.screenshotRef && <Tag color="cyan">图像</Tag>}
+                {event.detailRef && <Tag color="purple">تفاصيل</Tag>}
+                {event.screenshotRef && <Tag color="cyan">صورة</Tag>}
                 {kind === "recognition" &&
                   record.attributionMode === "node" &&
                   event.data?.parentNode &&
                   event.data.parentNode !== record.runtimeName && (
                     <Tag color="geekblue">
-                      来源 {record.sourceNextOwnerLabel ?? event.data.parentNode} NextList
+                      المصدر {record.sourceNextOwnerLabel ?? event.data.parentNode} NextList
                     </Tag>
                   )}
               </Space>
@@ -399,7 +399,7 @@ function NextListGroup({
   if (events.length === 0) return null;
 
   return (
-    <DebugSection title="Next-list 事件">
+    <DebugSection title="أحداث Next-list">
       <List
         size="small"
         dataSource={events}
@@ -429,18 +429,18 @@ function NextListGroup({
                       {item.anchor ? " · anchor" : ""}
                       {candidate?.hit === true ? " · hit" : ""}
                       {candidate?.hit === false ? " · miss" : ""}
-                      {edge ? " · 已映射边" : ""}
-                      {!edge && !record.syntheticKind ? " · 未映射边" : ""}
+                      {edge ? " · وصلة مرتبطة" : ""}
+                      {!edge && !record.syntheticKind ? " · وصلة غير مرتبطة" : ""}
                     </Tag>
                   );
                 })}
               </Space>
               {record.nextCandidateSummary.candidates.length > 0 && (
                 <Space wrap size={4}>
-                  <Tag>候选 {record.nextCandidateSummary.candidateCount}</Tag>
-                  <Tag color="green">命中 {record.nextCandidateSummary.hitCount}</Tag>
-                  <Tag color="red">失败 {record.nextCandidateSummary.missCount}</Tag>
-                  <Tag>已映射边 {record.nextCandidateSummary.edgeCount}</Tag>
+                  <Tag>المرشحون {record.nextCandidateSummary.candidateCount}</Tag>
+                  <Tag color="green">تطابق {record.nextCandidateSummary.hitCount}</Tag>
+                  <Tag color="red">فشل {record.nextCandidateSummary.missCount}</Tag>
+                  <Tag>الوصلات المرتبطة {record.nextCandidateSummary.edgeCount}</Tag>
                 </Space>
               )}
             </Space>
@@ -470,19 +470,19 @@ function ArtifactActions({
   return (
     <DebugSection title="Artifact">
       {!hasRefs ? (
-        <Text type="secondary">该执行记录没有 artifact 引用。</Text>
+        <Text type="secondary">لا توجد مراجع مخرجات لسجل التنفيذ هذا.</Text>
       ) : (
         <DebugArtifactSelector
           groups={[
             {
-              title: "详情 JSON",
+              title: "تفاصيل JSON",
               refs: detailRefs.map((ref) => ({
                 ref,
-                label: "详情 JSON",
+                label: "تفاصيل JSON",
               })),
             },
             {
-              title: "图像",
+              title: "صورة",
               refs: imageRefs.map((item) => ({
                 ref: item.ref,
                 label: item.label,
@@ -514,7 +514,7 @@ function mergeRecordImageRefs(
     result.push({
       ref,
       kind: "screenshot",
-      label: "图像",
+      label: "صورة",
     });
   }
   return result;
@@ -568,7 +568,7 @@ function collectDerivedImageRefs(
       refs.push({
         ref: rawImageRef,
         kind: "raw",
-        label: "原图",
+        label: "الصورة الأصلية",
       });
     }
     const drawImageRefs = readStringArray(event.data?.drawImageRefs);
@@ -578,7 +578,7 @@ function collectDerivedImageRefs(
       refs.push({
         ref,
         kind: "draw",
-        label: drawImageRefs.length > 1 ? `绘制图 ${index + 1}` : "绘制图",
+        label: drawImageRefs.length > 1 ? `صورة الرسم ${index + 1}` : "صورة الرسم",
       });
     }
 

@@ -39,7 +39,7 @@ const ApplyToAllRenderer = memo(() => {
     saveHistory(0, {
       category: "node",
       action: "update",
-      description: "批量设置端点位置",
+      description: "تعيين مواضع نقاط الربط بالجملة",
       targetIds: newNodes.map((node) => node.id),
     });
     message.success(
@@ -85,7 +85,7 @@ const TestConnectionRenderer = memo(() => {
       const chat = new AIClient({
         systemPrompt: SYSTEM_PROMPTS.TEST_CONNECTION,
       });
-      const result = await chat.send("直接回复：AI 服务连接成功");
+      const result = await chat.send("ردّ مباشرةً: تم الاتصال بخدمة الذكاء الاصطناعي بنجاح");
       if (result.success) {
         appMessage.success(`测试成功: ${result.content}`);
       } else {
@@ -93,7 +93,7 @@ const TestConnectionRenderer = memo(() => {
       }
     } catch (error) {
       appMessage.error(
-        `测试失败: ${error instanceof Error ? error.message : "未知错误"}`,
+        `فشل الاختبار: ${error instanceof Error ? error.message : "خطأ غير معروف"}`,
       );
     } finally {
       setLoading(false);
@@ -141,7 +141,7 @@ const ExportConfigRenderer = memo(() => {
     const msg =
       templateCount > 0
         ? `配置导出成功（包含 ${templateCount} 个自定义模板）`
-        : "配置导出成功";
+        : "تم تصدير الإعدادات بنجاح";
     message.success(msg);
   };
 
@@ -172,7 +172,7 @@ const ImportConfigRenderer = memo(() => {
         const data = JSON.parse(text);
 
         if (!data.configs || typeof data.configs !== "object") {
-          message.error("无效的配置文件格式");
+          message.error("صيغة ملف الإعدادات غير صالحة");
           return;
         }
 
@@ -196,12 +196,12 @@ const ImportConfigRenderer = memo(() => {
         if (templateCount > 0 && templateImportSuccess) {
           message.success(`配置导入成功（包含 ${templateCount} 个自定义模板）`);
         } else if (templateCount > 0 && !templateImportSuccess) {
-          message.warning("配置导入成功，但自定义模板导入失败");
+          message.warning("تم استيراد الإعدادات بنجاح، لكن فشل استيراد القوالب المخصصة");
         } else {
-          message.success("配置导入成功");
+          message.success("تم استيراد الإعدادات بنجاح");
         }
       } catch {
-        message.error("配置文件解析失败");
+        message.error("تعذر تحليل ملف الإعدادات");
       }
     };
     input.click();
@@ -220,14 +220,14 @@ const ResetDefaultsRenderer = memo(() => {
 
   const handleReset = () => {
     modal.confirm({
-      title: "重置所有配置",
-      content: "确定要将所有配置项恢复为默认值吗？此操作不可撤销。",
-      okText: "确定重置",
+      title: "إعادة تعيين جميع الإعدادات",
+      content: "هل تريد استعادة جميع عناصر الإعدادات إلى قيمها الافتراضية؟ لا يمكن التراجع عن هذا الإجراء.",
+      okText: "تأكيد إعادة التعيين",
       okType: "danger",
-      cancelText: "取消",
+      cancelText: "إلغاء",
       onOk: () => {
         resetAllConfigs();
-        message.success("已恢复默认配置");
+        message.success("تمت استعادة الإعدادات الافتراضية");
       },
     });
   };

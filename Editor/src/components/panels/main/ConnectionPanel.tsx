@@ -167,7 +167,7 @@ const ConnectionPanelContent = memo(
         if (controllerId) await mfwProtocol.disconnectControllerAndWait(controllerId);
         mfwProtocol.connectController(request);
       } catch (error) {
-        setApplyError(error instanceof Error ? error.message : "连接失败");
+        setApplyError(error instanceof Error ? error.message : "فشل الاتصال");
       } finally {
         applyingRef.current = false;
         setIsApplying(false);
@@ -183,7 +183,7 @@ const ConnectionPanelContent = memo(
         await mfwProtocol.disconnectControllerAndWait(controllerId);
         mfwProtocol.forgetLastController();
       } catch (error) {
-        setApplyError(error instanceof Error ? error.message : "断开失败");
+        setApplyError(error instanceof Error ? error.message : "فشل قطع الاتصال");
       } finally {
         applyingRef.current = false;
         setIsApplying(false);
@@ -193,10 +193,10 @@ const ConnectionPanelContent = memo(
     // 渲染连接状态徽章
     const getStatusBadge = () => {
       const statusConfig = {
-        disconnected: { status: "default" as const, text: "未连接" },
-        connecting: { status: "processing" as const, text: "连接中" },
-        connected: { status: "success" as const, text: "已连接" },
-        failed: { status: "error" as const, text: "连接失败" },
+        disconnected: { status: "default" as const, text: "غير متصل" },
+        connecting: { status: "processing" as const, text: "جارٍ الاتصال" },
+        connected: { status: "success" as const, text: "متصل" },
+        failed: { status: "error" as const, text: "فشل الاتصال" },
       };
       return statusConfig[connectionStatus];
     };
@@ -214,10 +214,10 @@ const ConnectionPanelContent = memo(
               fontSize: 16,
             }}
           >
-            <span>连接配置</span>
+            <span>إعدادات الاتصال</span>
             <Badge status={statusBadge.status} text={statusBadge.text} />
             <span style={{ marginLeft: -10, marginTop: 3 }}>
-              <WikiAnchor path="20.本地服务/15.设备连接.html" title="设备连接" description="配置与管理设备连接" />
+              <WikiAnchor path="20.本地服务/15.设备连接.html" title="اتصال الجهاز" description="إعداد الأجهزة المتصلة وإدارتها" />
             </span>
           </div>
         }
@@ -259,7 +259,7 @@ const ConnectionPanelContent = memo(
                     已连接:{" "}
                     {(deviceInfo as any)?.name ||
                       (deviceInfo as any)?.window_name ||
-                      "未知设备"}
+                      "جهاز غير معروف"}
                   </Text>
                 </div>
               </Card>
@@ -269,8 +269,8 @@ const ConnectionPanelContent = memo(
               <Alert
                 type={hasChanges ? "warning" : "info"}
                 showIcon
-                title={hasChanges ? "配置尚未应用" : "当前配置已生效"}
-                description={executionBusy ? "任务运行或准备期间无法更换连接，请先停止任务或等待完成。" : hasChanges ? "当前设备仍使用原配置。完成修改后点击“应用并重连”。" : "修改连接参数后，需要应用并重连才会生效。"}
+                title={hasChanges ? "الإعدادات لم تُطبَّق بعد" : "الإعدادات الحالية مفعّلة"}
+                description={executionBusy ? "لا يمكن تغيير الاتصال أثناء تشغيل المهمة أو تجهيزها، يرجى إيقاف المهمة أو انتظار انتهائها أولًا." : hasChanges ? "الجهاز ما زال يستخدم الإعدادات السابقة. بعد إكمال التعديل اضغط «تطبيق وإعادة الاتصال»." : "بعد تعديل معاملات الاتصال يلزم تطبيقها وإعادة الاتصال لتصبح فعّالة."}
                 style={{ marginBottom: 12 }}
               />
             )}

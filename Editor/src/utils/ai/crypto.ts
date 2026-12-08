@@ -64,7 +64,7 @@ export async function encryptApiKey(plainKey: string): Promise<string> {
   } catch (err) {
     console.error("[AI Crypto] 加密失败:", err);
     // 加密失败时拒绝回退到明文，避免错误地扩大 API Key 暴露面。
-    throw new Error("API Key 加密失败", { cause: err });
+    throw new Error("فشل تشفير مفتاح API", { cause: err });
   }
 }
 
@@ -96,7 +96,7 @@ export async function decryptApiKey(encryptedKey: string): Promise<string> {
 
     return new TextDecoder().decode(decrypted);
   } catch (err) {
-    console.error("[AI Crypto] 解密失败:", err);
+    console.error("[AI Crypto] فشل فك التشفير:", err);
     // 解密失败返回空，避免泄露密文
     return "";
   }

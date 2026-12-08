@@ -40,7 +40,7 @@ function FileConfigPanel() {
   return (
     <div className={panelClass}>
       <div className={classNames("header", style.header)}>
-        <div className="title">文件配置</div>
+        <div className="title">إعدادات الملف</div>
         <div className={style.right}>
           <IconFont
             className="icon-interactive"
@@ -56,10 +56,10 @@ function FileConfigPanel() {
           <div className={style.key}>
             <Popover
               placement="bottomLeft"
-              title={"节点前缀"}
-              content="在所有节点前添加一个前缀,并使用 _ 与节点名连接,防止跨文件节点名重复"
+              title={"بادئة العقدة"}
+              content="إضافة بادئة إلى جميع أسماء العقد، تُربط بالاسم باستخدام _ لمنع تكرار أسماء العقد بين الملفات"
             >
-              <span>节点前缀</span>
+              <span>بادئة العقدة</span>
             </Popover>
           </div>
           <Input
@@ -77,10 +77,10 @@ function FileConfigPanel() {
           <div className={style.key}>
             <Popover
               placement="bottomLeft"
-              title={"文件路径"}
-              content="本地JSON文件的完整路径,用于与本地服务通信时标识文件。留空则无法使用本地通信功能。例如: D:/path/to/your/pipeline.json"
+              title={"مسار الملف"}
+              content="المسار الكامل لملف JSON المحلي، ويُستخدم لتحديد الملف عند التواصل مع الخدمة المحلية. إذا تُرك فارغًا فلن تعمل ميزة التواصل المحلي. مثال: D:/path/to/your/pipeline.json"
             >
-              <span>文件路径</span>
+              <span>مسار الملف</span>
             </Popover>
           </div>
           <Input

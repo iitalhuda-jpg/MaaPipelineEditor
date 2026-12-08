@@ -88,13 +88,14 @@ describe("AIHistoryPanel", () => {
   it("新建并切换 Session", async () => {
     renderPanel();
 
-    fireEvent.click(await screen.findByLabelText("切换 Session"));
-    fireEvent.click(await screen.findByText("新建 Session"));
+    fireEvent.click(await screen.findByLabelText("تبديل الجلسة"));
+    const creation = (await screen.findAllByText("جلسة جديدة")).at(-1)!;
+    fireEvent.click(creation.closest("button") ?? creation);
     expect(useAIHarnessStore.getState().sessions).toHaveLength(2);
 
     const firstSession = useAIHarnessStore.getState().sessions[1];
-    fireEvent.click(screen.getByLabelText("切换 Session"));
-    const sessionItems = (await screen.findByLabelText("AI Session 列表"))
+    fireEvent.click(screen.getByLabelText("تبديل الجلسة"));
+    const sessionItems = (await screen.findByLabelText("قائمة جلسات AI"))
       .querySelectorAll("li");
     fireEvent.click(sessionItems[1]);
     expect(useAIHarnessStore.getState().activeSessionId).toBe(firstSession.id);
@@ -104,7 +105,7 @@ describe("AIHistoryPanel", () => {
     const start = vi.spyOn(harnessRunner, "start").mockResolvedValue("run-test");
     renderPanel();
 
-    const sender = await screen.findByPlaceholderText("输入目标或问题");
+    const sender = await screen.findByPlaceholderText("أدخل هدفًا أو سؤالًا");
     fireEvent.change(sender, {
       target: { value: "读取当前画布" },
     });
@@ -126,9 +127,9 @@ describe("AIHistoryPanel", () => {
     });
     renderPanel();
 
-    const sender = await screen.findByPlaceholderText("输入目标或问题");
+    const sender = await screen.findByPlaceholderText("أدخل هدفًا أو سؤالًا");
     fireEvent.change(sender, { target: { value: "/cmp" } });
-    expect(screen.getByRole("listbox", { name: "Harness 命令" })).toBeInTheDocument();
+    expect(screen.getByRole("listbox", { name: "أوامر Harness" })).toBeInTheDocument();
     fireEvent.keyDown(sender, { key: "Enter", code: "Enter" });
     expect(sender).toHaveValue("/compact ");
     fireEvent.change(sender, { target: { value: "/compact" } });
@@ -149,10 +150,10 @@ describe("AIHistoryPanel", () => {
     });
     renderPanel();
 
-    fireEvent.click(await screen.findByRole("button", { name: "AI 重排" }));
+    fireEvent.click(await screen.findByRole("button", { name: "إعادة ترتيب بالذكاء الاصطناعي" }));
 
     await waitFor(() =>
-      expect(start).toHaveBeenCalledWith("AI 语义重排当前画布", {
+      expect(start).toHaveBeenCalledWith(      "إعادة ترتيب اللوحة الحالية بالذكاء الاصطناعي", {
         sessionId: useAIHarnessStore.getState().activeSessionId,
         profileId: SEMANTIC_LAYOUT_PROFILE_ID,
       }),
@@ -164,9 +165,9 @@ describe("AIHistoryPanel", () => {
   it("点击欢迎态建议回填输入框", async () => {
     renderPanel();
 
-    fireEvent.click(await screen.findByText("检查当前 Pipeline"));
-    expect(screen.getByPlaceholderText("输入目标或问题")).toHaveValue(
-      "检查当前 Pipeline",
+    fireEvent.click(await screen.findByText("فحص Pipeline الحالي"));
+    expect(screen.getByPlaceholderText("أدخل هدفًا أو سؤالًا")).toHaveValue(
+      "فحص Pipeline الحالي",
     );
   });
 

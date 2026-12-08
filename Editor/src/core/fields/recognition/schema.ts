@@ -10,13 +10,13 @@ export const recoFieldSchema: Record<string, FieldType> = {
     key: "roi",
     type: [FieldTypeEnum.XYWH, FieldTypeEnum.String],
     default: [0, 0, 0, 0],
-    desc: "roi: array<int, 4> | string 感兴趣区域（ROI），定义图像识别边界，仅在该区域内进行相关图像处理。可选，默认 [0, 0, 0, 0] ，即全屏。 array<int, 4>: 识别区域坐标 [x, y, w, h]。支持负数 💡 v5.6：x/y 负数表示从右/下边缘计算；w/h 为 0 表示延伸至边缘，为负数时取绝对值并将 (x, y) 视为右下角。 string: 填写节点名，在之前执行过的某节点识别到的目标范围内识别。也支持 [Anchor]锚点名 格式引用锚点对应的节点 💡 v5.9。若引用的前置节点或锚点识别结果为空，则视为识别失败。",
+    desc: "roi: array<int, 4> | string منطقة الاهتمام (ROI)، تحدد حدود التعرف على الصور، يتم إجراء معالجة الصور ذات الصلة فقط في هذه المنطقة. اختياري، الافتراضي [0, 0, 0, 0] ، أي الشاشة الكاملة. array<int, 4>: إحداثيات منطقة التعرف [x, y, w, h]. يدعم الأعداد السالبة 💡 v5.6: x/y السالب يعني الحساب من الحافة اليمنى/السفلية؛ w/h إذا كانت 0 تعني الامتداد إلى الحافة، إذا كانت سالبة تأخذ القيمة المطلقة وتُعامل (x, y) كزاوية سفلية يمينية. string: املأ اسم العقدة، التعرف في نطاق الهدف المكتشف في عقدة سابقة تم تنفيذها. كما يدعم [Anchor] صيغة اسم نقطة الربط للإشارة إلى العقدة المقابلة لنقطة الربط 💡 v5.9. إذا كان نتيجة التعرف للعقدة السابقة أو نقطة الربط المشار إليها فارغة،则 يتم اعتباره فشل في التعرف.",
   },
   roiOffset: {
     key: "roi_offset",
     type: FieldTypeEnum.XYWH,
     default: [0, 0, 0, 0],
-    desc: "在 roi 的基础上额外移动再作为范围，四个值分别相加。可选，默认 [0, 0, 0, 0] 。",
+    desc: "في أساس roi، انتقال إضافي ثم作为 نطاق، चार القيم تُضاف بشكل منفصل. اختياري، الافتراضي [0, 0, 0, 0] .",
   },
   index: {
     key: "index",
@@ -31,14 +31,14 @@ export const recoFieldSchema: Record<string, FieldType> = {
     type: [FieldTypeEnum.ImagePathList, FieldTypeEnum.ImagePath],
     required: true,
     default: [""],
-    desc: `模板图片路径，需要 image 文件夹的相对路径。必选。所使用的图片需要是无损原图缩放到 720p 后的裁剪。支持填写文件夹路径，将递归加载其中所有图片文件。多个资源包中同相对路径的图片以后加载的为准；文件夹按相对路径合并，同名文件由后加载的覆盖。`,
+    desc: `مسار صورة القالب، يحتاج إلى مسار نسبي لمجلد image. إلزامي. يجب أن تكون الصورة المستخدمة هي الصورة الأصلية غير المضغوطة المتغيرة المقاس إلى 720p بعد الاقتصاص. يدعم ملء مسار المجلد، سيتم تحميل جميع ملفات الصور فيه بشكل تكراري. في حزم الموارد المتعددة، الصورة ذات المسار النسبي نفسه التي تم تحميلها لاحقًا هي المعتمدة؛ المجلدات تندمج حسب المسار النسبي، الملفات ذات الاسم نفسه تُستبدل بالملف المحمل لاحقًا.`,
   },
   templateMatchThreshold: {
     key: "threshold",
     type: [FieldTypeEnum.DoubleList, FieldTypeEnum.Double],
     default: [0.7],
     step: 0.01,
-    desc: `模板匹配阈值。可选，默认 0.7 。若为数组，长度需和 template 数组长度相同。`,
+    desc: `عتبة تطابق القالب. اختياري، الافتراضي 0.7. إذا كانت مصفوفة، يجب أن يكون طولها مساويًا لطول مصفوفة القالب.`,
   },
   templateMatchModes: {
     key: "method",
@@ -199,21 +199,21 @@ export const recoFieldSchema: Record<string, FieldType> = {
     type: FieldTypeEnum.String,
     required: true,
     default: "",
-    desc: `模型文件路径。使用 model/classify 文件夹的相对路径。必选。 目前仅支持 ONNX 模型，参考 NNClassify 食谱。`,
+    desc: `مسار ملف النموذج. استخدم المسار النسبي لمجلد model/classify. إلزامي. يدعم فقط نماذج ONNX حاليًا، راجع وصفة NNClassify.`,
   },
   neuralNetworkExpected: {
     key: "expected",
     type: [FieldTypeEnum.IntOrStringList, FieldTypeEnum.IntOrString],
     required: true,
     default: [0],
-    desc: `期望的分类下标或 labels 中的标签名。必选，支持整数、字符串及混合数组，例如 [0, "猫"]。数字标签名需使用引号，例如 "123"。`,
+    desc: `الفهرس المتوقع للتصنيف أو اسم العلامة في التسميات. إلزامي، يدعم الأعداد الصحيحة والسلاسل والمصفوفات المختلطة، على سبيل المثال [0, "cat"]. أسماء التصنيفات الرقمية تحتاج لاستخدام علامات اقتباس، على سبيل المثال "123".`,
   },
   neuralNetworkDetectModel: {
     key: "model",
     type: FieldTypeEnum.String,
     required: true,
     default: "",
-    desc: `模型文件路径。使用 model/detect 文件夹的相对路径。必选。 目前支持 YoloV8 ONNX 模型，其他同样输入输出的 Yolo 模型理论上也可以支持，但未经测试。`,
+    desc: `مسار ملف النموذج. استخدم المسار النسبي لمجلد model/detect. إلزامي. يدعم حاليًا نماذج YoloV8 ONNX، نماذج Yolo الأخرى ذات الإدخال والإخراج المتشابهة يمكن دعمها نظريًا، ولكن لم يتم اختبارها.`,
   },
 
   // 组合识别
@@ -222,26 +222,26 @@ export const recoFieldSchema: Record<string, FieldType> = {
     type: FieldTypeEnum.StringOrObjectList,
     required: true,
     default: ["", ""],
-    desc: "子识别列表。所有子识别都命中才算成功。必选。 列表元素可以是： 字符串：节点名称引用，运行时使用该节点的识别算法和参数 对象：内联识别定义，写法与普通节点的 recognition 一致（兼容 v1/v2，允许混用）。",
+    desc: "قائمة التعرف الفرعي. يجب أن يصيب كل التعرف الفرعي ليُعتبر ناجحًا. إلزامي. يمكن أن تكون عناصر القائمة: سلسلة: إشارة إلى اسم العقدة، يستخدم خوارزمية ومعلمات التعرف لتلك العقدة في وقت التشغيل. كائن: تعريف التعرف مضمن،方式 الكتابة مماثلة للتعرف في العقدة العادية (متوافق مع v1/v2، يسمح بالخلط).",
   },
   boxIndex: {
     key: "box_index",
     type: FieldTypeEnum.Int,
     default: 1,
-    desc: "指定输出哪个子识别的识别框（box）作为当前节点的识别框。可选，默认 0。 需要满足 0 <= box_index < all_of.size。",
+    desc: "تحديد صندوق الإخراج (box) لأي تعلم فرعي سيتم استخدامه كصندوق إخراج للعقدة الحالية. اختياري، الافتراضي 0. يجب أن يفي 0 <= box_index < all_of.size.",
   },
   subName: {
     key: "sub_name",
     type: FieldTypeEnum.String,
     default: "",
-    desc: "后续子识别可通过 roi: sub_name 引用之前子识别的 filtered 作为 ROI；同名以最后一个为准。 仅当前节点内有效。",
+    desc: "يمكن للتعرف الفرعي اللاحق الإشارة إلى النتيجة المصفاة للتعرف الفرعي السابق عبر roi: sub_name؛ إذا كان الاسم متطابقًا، يتم استخدام الأخير. ساري فقط داخل العقدة الحالية.",
   },
   anyOf: {
     key: "any_of",
     type: FieldTypeEnum.StringOrObjectList,
     required: true,
     default: ["", ""],
-    desc: "子识别列表。命中第一个即成功，后续不再识别。必选。 列表元素可以是： 字符串：节点名称引用，运行时使用该节点的识别算法和参数 对象：内联识别定义，写法与普通节点的 recognition 一致（兼容 v1/v2，允许混用）",
+    desc: "قائمة التعرف الفرعي. بمجرد إصابة الأول يُعتبر ناجحًا، لا يتم التعرف لاحقًا. إلزامي. يمكن أن تكون عناصر القائمة: سلسلة: إشارة إلى اسم العقدة، يستخدم خوارزمية ومعلمات التعرف لتلك العقدة في وقت التشغيل. كائن: تعريف التعرف مضمن،方式 الكتابة مماثلة للتعرف في العقدة العادية (متوافق مع v1/v2، يسمح بالخلط).",
   },
 
   // 自定义识别字段
@@ -250,19 +250,19 @@ export const recoFieldSchema: Record<string, FieldType> = {
     type: FieldTypeEnum.String,
     required: true,
     default: "",
-    desc: `识别名，同注册接口传入的识别名。同时会通过 MaaCustomRecognitionCallback.custom_recognition_name 传出。必选。`,
+    desc: `اسم التعرف، نفس اسم التعرف المُمرر إلى واجهة التسجيل. سيتم أيضًا إرساله عبر MaaCustomRecognitionCallback.custom_recognition_name. إلزامي.`,
   },
   customRecognitionParam: {
     key: "custom_recognition_param",
     type: FieldTypeEnum.Any,
     default: {},
-    desc: `识别参数，任意类型，会通过 MaaCustomRecognitionCallback.custom_recognition_param 传出。可选，默认 null。回调可在 out_detail 写入 {"$all": [{"box": [x, y, w, h], "detail": 任意值}], "$filtered": [...]} 返回多个结果；只提供一个结果数组时，另一个使用相同内容。通过 index 选择结果，越界视为无结果。`,
+    desc: `معلمات التعرف، أي نوع، سيتم إرساله عبر MaaCustomRecognitionCallback.custom_recognition_param. اختياري، الافتراضي null. يمكن للرد كتابة {"$all": [{"box": [x, y, w, h], "detail": أي قيمة}], "$filtered": [...]} في out_detail لإرجاع نتائج متعددة؛ إذا تم توفير مصفوفة نتائج واحدة فقط، يستخدم الآخر نفس المحتوى.通过 index لاختيار النتيجة، إذا تجاوز الحد يُعتبر بلا نتيجة.`,
   },
   customRoi: {
     key: "roi",
     type: [FieldTypeEnum.XYWH, FieldTypeEnum.String],
     default: [0, 0, 0, 0],
-    desc: "识别区域坐标。可选，默认 [0, 0, 0, 0] ，即全屏。array<int, 4>: 识别区域坐标，[x, y, w, h]，若希望全屏可设为 [0, 0, 0, 0] 。string: 填写节点名，在之前执行过的某节点识别到的目标范围内识别。会通过 MaaCustomRecognitionCallback.roi 传出。",
+    desc: "إحداثيات منطقة التعرف. اختياري، الافتراضي [0, 0, 0, 0]، أي الشاشة الكاملة. array<int, 4>: إحداثيات منطقة التعرف، [x, y, w, h]، إذا أردت الشاشة الكاملة اضبطه على [0, 0, 0, 0]. string: املأ اسم العقدة، التعرف في نطاق الهدف المكتشف في عقدة سابقة تم تنفيذها. سيتم إرساله عبر MaaCustomRecognitionCallback.roi.",
   },
 };
 

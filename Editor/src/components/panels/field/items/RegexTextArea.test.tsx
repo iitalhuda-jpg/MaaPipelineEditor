@@ -46,7 +46,7 @@ it("无效转义不提交，修正后可提交，外部回填按当前模式显�
   fireEvent.change(input, { target: { value: String.raw`\d+` } });
   fireEvent.blur(input);
   expect(commit).not.toHaveBeenCalled();
-  expect(screen.getByRole("alert")).toHaveTextContent("本次输入未应用");
+  expect(screen.getByRole("alert")).toHaveTextContent("تشفير JSON غير صالح");
   fireEvent.change(input, { target: { value: String.raw`\\d+` } });
   fireEvent.blur(input);
   expect(commit).toHaveBeenLastCalledWith(String.raw`\d+`);

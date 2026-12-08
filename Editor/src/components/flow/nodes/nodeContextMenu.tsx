@@ -106,7 +106,7 @@ function handleCopyNodeName(node: NodeContextMenuNode) {
 /**保存为模板处理器 */
 function handleSaveAsTemplate(node: NodeContextMenuNode) {
   if (node.type !== NodeTypeEnum.Pipeline) {
-    message.error("仅支持 Pipeline 节点保存为模板");
+    message.error("حفظ القالب مدعوم فقط لعقد Pipeline");
     return;
   }
 
@@ -149,11 +149,11 @@ function handleSetNodeDirection(
   saveHistory(0, {
     category: "node",
     action: "update",
-    description: "设置端点位置",
+    description: "تعيين موضع نقطة الربط",
     targetIds: [node.id],
   });
   message.success(
-    `端点位置已设置为「${
+    `تم تعيين موضع نقطة الربط إلى «${
       HANDLE_DIRECTION_OPTIONS.find((o) => o.value === direction)?.label
     }」`,
   );
@@ -177,7 +177,7 @@ function handleSetGroupColor(node: NodeContextMenuNode, color: string) {
   useFlowStore.getState().saveHistory(0, {
     category: "group",
     action: "update",
-    description: "更改分组颜色",
+    description: "تغيير لون المجموعة",
     targetIds: [node.id],
   });
 }
@@ -193,7 +193,7 @@ function handleSetStickerColor(
   useFlowStore.getState().saveHistory(0, {
     category: "node",
     action: "update",
-    description: "更改便签颜色",
+    description: "تغيير لون الملاحظة",
     targetIds: [node.id],
   });
 }
@@ -205,9 +205,9 @@ function handleCopyStickerContent(node: NodeContextMenuNode) {
   const content = (node.data as StickerNodeDataType).content;
   if (content) {
     navigator.clipboard.writeText(content);
-    message.success("便签内容已复制到剪贴板");
+    message.success("تم نسخ محتوى الملاحظة إلى الحافظة");
   } else {
-    message.info("便签内容为空");
+    message.info("محتوى الملاحظة فارغ");
   }
 }
 
@@ -223,13 +223,13 @@ function handleEditNodeJson(node: NodeContextMenuNode) {
 function handleDebugRunMode(node: NodeContextMenuNode, mode: DebugRunMode) {
   if (node.type !== NodeTypeEnum.Pipeline) return;
   if (isEmbedEnvironment()) {
-    showEmbedServiceNotice("流程调试");
+    showEmbedServiceNotice("تصحيح المسار");
     return;
   }
 
   const target = getDebugNodeTarget(node.id);
   if (!target) {
-    message.warning("请选择可调试的 Pipeline 节点");
+    message.warning("يرجى اختيار عقدة Pipeline قابلة للتصحيح");
     return;
   }
   applyDebugNodeTarget(target, {
@@ -238,14 +238,14 @@ function handleDebugRunMode(node: NodeContextMenuNode, mode: DebugRunMode) {
   });
   useDebugModalMemoryStore.getState().setLastRunMode(mode);
   if (!requestDebugRun({ target, mode })) {
-    message.error("FlowScope 调试服务尚未就绪，请稍后重试");
+    message.error("خدمة تصحيح FlowScope غير جاهزة بعد، يرجى المحاولة لاحقًا");
   }
 }
 
 function handleSetDebugEntry(node: NodeContextMenuNode) {
   if (node.type !== NodeTypeEnum.Pipeline) return;
   if (isEmbedEnvironment()) {
-    showEmbedServiceNotice("流程调试");
+    showEmbedServiceNotice("تصحيح المسار");
     return;
   }
 
@@ -254,7 +254,7 @@ function handleSetDebugEntry(node: NodeContextMenuNode) {
     openPanel: "overview",
     rememberPanel: true,
     setEntry: true,
-    successMessage: "已设为调试入口节点",
+    successMessage: "تم تعيينها كعقدة دخول للتصحيح",
   });
 }
 
@@ -279,16 +279,16 @@ export function getNodeContextMenuConfig(
   // Group 节点使用专用菜单
   if (node.type === NodeTypeEnum.Group) {
     const groupColors = [
-      { key: "blue", label: "蓝色" },
-      { key: "green", label: "绿色" },
-      { key: "purple", label: "紫色" },
-      { key: "orange", label: "橙色" },
-      { key: "gray", label: "灰色" },
+      { key: "blue", label: "أزرق" },
+      { key: "green", label: "أخضر" },
+      { key: "purple", label: "بنفسجي" },
+      { key: "orange", label: "برتقالي" },
+      { key: "gray", label: "رمادي" },
     ];
     return [
       {
         key: "group-color",
-        label: "分组颜色",
+        label: "لون المجموعة",
         icon: "icon-tiaoseban",
         iconSize: 16,
         children: groupColors.map((c) => ({
@@ -300,7 +300,7 @@ export function getNodeContextMenuConfig(
       },
       {
         key: "group-fit-content",
-        label: "自适应内容大小",
+        label: "ملاءمة الحجم للمحتوى",
         icon: "icon-shuipingsuoxiao",
         iconSize: 16,
         onClick: (node) => LayoutHelper.fitGroup(node.id),
@@ -311,14 +311,14 @@ export function getNodeContextMenuConfig(
       },
       {
         key: "ungroup",
-        label: "解散分组",
+        label: "فك المجموعة",
         icon: "icon-quxiaoguanlian",
         iconSize: 16,
         onClick: handleUngroupNodes,
       },
       {
         key: "delete-group",
-        label: "删除分组",
+        label: "حذف المجموعة",
         icon: "icon-shanchu",
         iconSize: 16,
         onClick: handleDeleteGroup,
@@ -330,21 +330,21 @@ export function getNodeContextMenuConfig(
   const config: NodeContextMenuConfig[] = [
     {
       key: "pi-create-task",
-      label: "创建为 PI 任务",
+      label: "إنشاء كمهمة PI",
       icon: <FlagOutlined />,
       visible: node => node.type === NodeTypeEnum.Pipeline && !isEmbedEnvironment(),
       onClick: node => { void import("@/features/pi-editor/dialogs").then(m => m.createPiTaskFromNode(getFullNodeName(node.data.label))).catch(error => message.error(String(error))); },
     },
     {
       key: "debug-set-entry",
-      label: "设为入口节点",
+      label: "تعيين كعقدة دخول",
       icon: <FlagOutlined />,
       onClick: handleSetDebugEntry,
       visible: (node) => node.type === NodeTypeEnum.Pipeline,
     },
     {
       key: "debug-run-from-node",
-      label: "从此节点运行",
+      label: "تشغيل من هذه العقدة",
       icon: <PlayCircleOutlined />,
       onClick: (node) => handleDebugRunMode(node, "run-from-node"),
       visible: (node) => node.type === NodeTypeEnum.Pipeline,
@@ -353,11 +353,11 @@ export function getNodeContextMenuConfig(
           "run-from-node",
           options.debugCapabilities,
         ),
-      disabledTip: "当前 LocalBridge 未暴露 run-from-node 能力",
+      disabledTip: "LocalBridge الحالي لا يوفر ميزة run-from-node",
     },
     {
       key: "debug-single-node-run",
-      label: "单节点运行",
+      label: "تشغيل عقدة واحدة",
       icon: <PlayCircleOutlined />,
       onClick: (node) => handleDebugRunMode(node, "single-node-run"),
       visible: (node) => node.type === NodeTypeEnum.Pipeline,
@@ -366,11 +366,11 @@ export function getNodeContextMenuConfig(
           "single-node-run",
           options.debugCapabilities,
         ),
-      disabledTip: "当前 LocalBridge 未暴露 single-node-run 能力",
+      disabledTip: "LocalBridge الحالي لا يوفر ميزة single-node-run",
     },
     {
       key: "debug-recognition-only",
-      label: "仅识别",
+      label: "التعرف فقط",
       icon: <PlayCircleOutlined />,
       onClick: (node) => handleDebugRunMode(node, "recognition-only"),
       visible: (node) => node.type === NodeTypeEnum.Pipeline,
@@ -379,17 +379,17 @@ export function getNodeContextMenuConfig(
           "recognition-only",
           options.debugCapabilities,
         ),
-      disabledTip: "当前 LocalBridge 未暴露 recognition-only 能力",
+      disabledTip: "LocalBridge الحالي لا يوفر ميزة recognition-only",
     },
     {
       key: "debug-action-only",
-      label: "仅动作",
+      label: "الإجراء فقط",
       icon: <PlayCircleOutlined />,
       onClick: (node) => handleDebugRunMode(node, "action-only"),
       visible: (node) => node.type === NodeTypeEnum.Pipeline,
       disabled: () =>
         isDebugRunModeUnavailable("action-only", options.debugCapabilities),
-      disabledTip: "当前 LocalBridge 未暴露 action-only 能力",
+      disabledTip: "LocalBridge الحالي لا يوفر ميزة action-only",
       danger: true,
     },
     {
@@ -399,7 +399,7 @@ export function getNodeContextMenuConfig(
     // 复制节点名
     {
       key: "copy-node-name",
-      label: "复制节点名",
+      label: "نسخ اسم العقدة",
       icon: "icon-a-copyfubenfuzhi",
       iconSize: 16,
       onClick: handleCopyNodeName,
@@ -407,7 +407,7 @@ export function getNodeContextMenuConfig(
     // 编辑 JSON (所有节点)
     {
       key: "edit-json",
-      label: "编辑 JSON",
+      label: "تحرير JSON",
       icon: "icon-JSON",
       iconSize: 16,
       onClick: handleEditNodeJson,
@@ -415,7 +415,7 @@ export function getNodeContextMenuConfig(
     // 复制便签内容 (仅 Sticker 节点)
     {
       key: "copy-sticker-content",
-      label: "复制便签内容",
+      label: "نسخ محتوى الملاحظة",
       icon: "icon-fuzhi",
       iconSize: 16,
       onClick: handleCopyStickerContent,
@@ -424,7 +424,7 @@ export function getNodeContextMenuConfig(
     // 复制 Reco JSON (仅 Pipeline 节点)
     {
       key: "copy-reco-json",
-      label: "复制 Reco JSON",
+      label: "نسخ Reco JSON",
       icon: "icon-kapianshibie",
       iconSize: 18,
       onClick: handleCopyRecoJSON,
@@ -433,7 +433,7 @@ export function getNodeContextMenuConfig(
     // 保存为模板 (仅 Pipeline 节点)
     {
       key: "save-as-template",
-      label: "保存为模板",
+      label: "حفظ كقالب",
       icon: "icon-biaodanmoban",
       iconSize: 16,
       onClick: handleSaveAsTemplate,
@@ -442,42 +442,42 @@ export function getNodeContextMenuConfig(
     // 便签颜色子菜单 (仅 Sticker 节点)
     {
       key: "sticker-color",
-      label: "便签颜色",
+      label: "لون الملاحظة",
       icon: "icon-tiaoseban",
       iconSize: 16,
       visible: (node) => node.type === NodeTypeEnum.Sticker,
       children: [
         {
           key: "color-yellow",
-          label: "黄色",
+          label: "أصفر",
           onClick: (node) => handleSetStickerColor(node, "yellow"),
           checked: (node) =>
             (node.data as StickerNodeDataType).color === "yellow",
         },
         {
           key: "color-green",
-          label: "绿色",
+          label: "أخضر",
           onClick: (node) => handleSetStickerColor(node, "green"),
           checked: (node) =>
             (node.data as StickerNodeDataType).color === "green",
         },
         {
           key: "color-blue",
-          label: "蓝色",
+          label: "أزرق",
           onClick: (node) => handleSetStickerColor(node, "blue"),
           checked: (node) =>
             (node.data as StickerNodeDataType).color === "blue",
         },
         {
           key: "color-pink",
-          label: "粉色",
+          label: "وردي",
           onClick: (node) => handleSetStickerColor(node, "pink"),
           checked: (node) =>
             (node.data as StickerNodeDataType).color === "pink",
         },
         {
           key: "color-purple",
-          label: "紫色",
+          label: "بنفسجي",
           onClick: (node) => handleSetStickerColor(node, "purple"),
           checked: (node) =>
             (node.data as StickerNodeDataType).color === "purple",
@@ -487,7 +487,7 @@ export function getNodeContextMenuConfig(
     // 端点位置子菜单 (除 Sticker 和 Group 节点外)
     {
       key: "node-direction",
-      label: "端点位置",
+      label: "موضع نقطة الربط",
       icon: "icon-lianjie",
       iconSize: 16,
       visible: (node) =>
@@ -510,7 +510,7 @@ export function getNodeContextMenuConfig(
     // 删除
     {
       key: "delete-node",
-      label: "删除",
+      label: "حذف",
       icon: "icon-shanchu",
       iconSize: 16,
       onClick: handleDeleteNode,

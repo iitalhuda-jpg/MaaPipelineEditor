@@ -45,13 +45,13 @@ export function TemplateImageEditor({ path, image, root, onClose }: {
     img.onload = () => {
       if (!active) return;
       if (img.naturalWidth * img.naturalHeight > 32 * 1024 * 1024) {
-        setError("图片过大，无法在模板编辑器中编辑"); return;
+        setError("الصورة كبيرة جدًا، لا يمكن تحريرها في محرر القوالب"); return;
       }
       setLoaded(img);
       setHistory([{ crop: { x: 0, y: 0, width: img.naturalWidth, height: img.naturalHeight }, strokes: [] }]);
       initialize.current(img);
     };
-    img.onerror = () => active && setError("模板图片加载失败，请关闭后重试");
+    img.onerror = () => active && setError("فشل تحميل صورة القالب، يرجى الإغلاق والمحاولة مجددًا");
     img.src = original || image.url;
     return () => { active = false; };
   }, [original, image.url]);
@@ -72,7 +72,7 @@ export function TemplateImageEditor({ path, image, root, onClose }: {
   function close() {
     if (saving) return;
     if (!dirty) { onClose(); return; }
-    modal.confirm({ title: "放弃未保存的模板修改？", content: "原文件尚未更改。", okText: "放弃修改", cancelText: "继续编辑", onOk: onClose });
+    modal.confirm({ title: "التخلي عن تعديلات القالب غير المحفوظة؟", content: "الملف الأصلي لم يتغير بعد.", okText: "تجاهل التعديلات", cancelText: "متابعة التحرير", onOk: onClose });
   }
   function point(event: PointerEvent<HTMLDivElement>): Point {
     const rect = canvasRef.current!.getBoundingClientRect();
@@ -116,9 +116,9 @@ export function TemplateImageEditor({ path, image, root, onClose }: {
     setSaving(true); setError("");
     try {
       await resourceProtocol.saveTemplateImage(path, image.absPath, original, exportTemplate(loaded, edit));
-      message.success("模板已保存，引用该图片的节点会使用更新后的模板");
+      message.success("تم حفظ القالب، وستستخدم العقد التي تشير إلى هذه الصورة النسخة المحدثة");
       onClose();
-    } catch (cause) { setError(cause instanceof Error ? cause.message : "保存失败"); }
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "فشل الحفظ"); }
     finally { setSaving(false); }
   }
   function download() {
@@ -129,38 +129,38 @@ export function TemplateImageEditor({ path, image, root, onClose }: {
     anchor.click();
   }
 
-  return <Modal open title="模板图片编辑" width="min(1120px, calc(100vw - 32px))"
+  return <Modal open title="تحرير صورة القالب" width="min(1120px, calc(100vw - 32px))"
     onCancel={close} mask={{ closable: false }} keyboard={!saving} closable={!saving}
     styles={{ body: { maxHeight: "calc(100vh - 190px)", overflow: "auto" } }}
     footer={<div className={styles.footer}>
-      <span style={{ color: token.colorTextSecondary }}>{dirty ? "有未保存的修改" : "原图"} · 保存将影响所有引用此图片的节点</span>
-      <Button onClick={close} disabled={saving}>关闭</Button>
-      <Button onClick={download} disabled={!loaded || saving}>导出 PNG</Button>
+      <span style={{ color: token.colorTextSecondary }}>{dirty ? "توجد تعديلات غير محفوظة" : "الصورة الأصلية"} · الحفظ سيؤثر على جميع العقد التي تشير إلى هذه الصورة</span>
+      <Button onClick={close} disabled={saving}>إغلاق</Button>
+      <Button onClick={download} disabled={!loaded || saving}>تصدير PNG</Button>
       <Button type="primary" loading={saving} onClick={save}
-        disabled={!dirty || !connected || currentRoot !== root || !original || !/\.png$/i.test(image.absPath)}>保存到原文件</Button>
+        disabled={!dirty || !connected || currentRoot !== root || !original || !/\.png$/i.test(image.absPath)}>حفظ في الملف الأصلي</Button>
     </div>}>
     <div className={styles.meta} style={{ color: token.colorTextSecondary }} title={image.absPath}>{path} · {image.width} × {image.height}</div>
     <div className={styles.toolbar}>
       <Radio.Group value={tool} onChange={(event) => setTool(event.target.value)} disabled={!loaded || saving}
-        options={[{ label: "移动", value: "pan" }, { label: "裁剪", value: "crop" }, { label: "绿色遮罩", value: "brush" }, { label: "擦除遮罩", value: "eraser" }]} optionType="button" />
-      {(tool === "brush" || tool === "eraser") && <label>笔刷 <InputNumber aria-label="笔刷大小" min={1} max={200} value={brushSize} onChange={(value) => setBrushSize(value ?? 1)} /> px</label>}
-      <Button disabled={!dirty || saving} onClick={() => { setFuture((items) => [...items, history[history.length - 1]]); setHistory((items) => items.slice(0, -1)); }}>撤销</Button>
-      <Button disabled={!future.length || saving} onClick={() => { setHistory((items) => [...items, future[future.length - 1]]); setFuture((items) => items.slice(0, -1)); }}>重做</Button>
-      <Button disabled={!dirty || saving} onClick={() => commit(history[0])}>恢复原图</Button>
+        options={[{ label: "تحريك", value: "pan" }, { label: "قص", value: "crop" }, { label: "قناع أخضر", value: "brush" }, { label: "مسح القناع", value: "eraser" }]} optionType="button" />
+      {(tool === "brush" || tool === "eraser") && <label>الفرشاة <InputNumber aria-label="حجم الفرشاة" min={1} max={200} value={brushSize} onChange={(value) => setBrushSize(value ?? 1)} /> px</label>}
+      <Button disabled={!dirty || saving} onClick={() => { setFuture((items) => [...items, history[history.length - 1]]); setHistory((items) => items.slice(0, -1)); }}>تراجع</Button>
+      <Button disabled={!future.length || saving} onClick={() => { setHistory((items) => [...items, future[future.length - 1]]); setFuture((items) => items.slice(0, -1)); }}>إعادة</Button>
+      <Button disabled={!dirty || saving} onClick={() => commit(history[0])}>استعادة الصورة الأصلية</Button>
     </div>
     <div className={styles.toolbar}>
-      <Button onClick={viewport.handleZoomOut} disabled={!loaded}>缩小</Button>
+      <Button onClick={viewport.handleZoomOut} disabled={!loaded}>تصغير</Button>
       <span>{Math.round(viewport.scale * 100)}%</span>
-      <Button onClick={viewport.handleZoomIn} disabled={!loaded}>放大</Button>
-      <Button onClick={() => loaded && fit(loaded)} disabled={!loaded}>适配窗口</Button>
+      <Button onClick={viewport.handleZoomIn} disabled={!loaded}>تكبير</Button>
+      <Button onClick={() => loaded && fit(loaded)} disabled={!loaded}>ملاءمة النافذة</Button>
       <Button disabled={!loaded} onClick={() => {
         viewport.setScale(1);
         const container = viewport.containerRef.current;
         if (container && loaded) viewport.setPanOffset({ x: (container.clientWidth - loaded.naturalWidth) / 2, y: (container.clientHeight - loaded.naturalHeight) / 2 });
-      }}>原始尺寸</Button>
+      }}>الحجم الأصلي</Button>
       {edit && loaded && <>
         {(["x", "y", "width", "height"] as const).map((key) => <label key={key}>
-          {{ x: "X", y: "Y", width: "宽", height: "高" }[key]} <InputNumber aria-label={`裁剪${key}`} size="small" precision={0}
+          {{ x: "X", y: "Y", width: "العرض", height: "الارتفاع" }[key]} <InputNumber aria-label={`قص ${key}`} size="small" precision={0}
             min={key === "x" || key === "y" ? 0 : 1} disabled={saving} value={edit.crop[key]} style={{ width: 75 }}
             max={key === "x" ? loaded.naturalWidth - edit.crop.width : key === "y" ? loaded.naturalHeight - edit.crop.height : key === "width" ? loaded.naturalWidth - edit.crop.x : loaded.naturalHeight - edit.crop.y}
             onChange={(value) => {
@@ -172,14 +172,14 @@ export function TemplateImageEditor({ path, image, root, onClose }: {
               commit({ ...edit, crop: { ...edit.crop, [key]: Math.max(min, Math.min(max, Math.round(value))) } });
             }} />
         </label>)}
-        <Button disabled={saving} onClick={() => commit({ ...edit, crop: history[0].crop })}>全图</Button>
+        <Button disabled={saving} onClick={() => commit({ ...edit, crop: history[0].crop })}>الصورة كاملة</Button>
       </>}
     </div>
     {error && <div role="alert" style={{ color: token.colorError, marginBottom: 8 }}>{error}</div>}
-    {(!connected || currentRoot !== root) && <p role="alert">本地服务已断开或项目已切换，可先导出编辑结果。</p>}
+    {(!connected || currentRoot !== root) && <p role="alert">انقطعت الخدمة المحلية أو تم تغيير المشروع، يمكنك تصدير نتيجة التحرير أولًا.</p>}
     <div ref={viewport.containerRef} className={styles.viewport} style={{ background: token.colorFillSecondary, borderColor: token.colorBorder }}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-      {!loaded && <span>{error ? "无法载入模板" : "正在加载模板…"}</span>}
+      {!loaded && <span>{error ? "تعذر تحميل القالب" : "جارٍ تحميل القالب…"}</span>}
       {loaded && edit && <div style={{ position: "absolute", left: 0, top: 0, transformOrigin: "top left", width: loaded.naturalWidth, height: loaded.naturalHeight,
         transform: `translate(${viewport.panOffset.x}px, ${viewport.panOffset.y}px) scale(${viewport.scale})`,
         cursor: viewport.getBaseCursorStyle() || (tool === "pan" ? "grab" : "crosshair") }}>
@@ -188,7 +188,7 @@ export function TemplateImageEditor({ path, image, root, onClose }: {
           outline: `${1 / viewport.scale}px solid ${token.colorPrimary}`, boxShadow: "0 0 0 100000px #0005" }} />
       </div>}
     </div>
-    <p style={{ color: token.colorTextSecondary, marginBottom: 0 }}>滚轮缩放，空格或中键拖动。裁剪框内的内容将被保存。橡皮擦仅移除本次新增的遮罩；使用绿色遮罩时，请在节点中启用 green_mask。</p>
-    {!/\.png$/i.test(image.absPath) && <p>当前格式仅支持导出 PNG，覆盖保存支持 PNG 模板。</p>}
+    <p style={{ color: token.colorTextSecondary, marginBottom: 0 }}>تكبير/تصغير بعجلة الفأرة، والسحب بالمسافة أو الزر الأوسط. ما داخل إطار القص سيُحفظ. الممحاة تزيل القناع المضاف في هذه الجلسة فقط؛ عند استخدام القناع الأخضر فعّل green_mask في العقدة.</p>
+    {!/\.png$/i.test(image.absPath) && <p>الصيغة الحالية تدعم التصدير بصيغة PNG فقط، والحفظ فوق الملف يدعم قوالب PNG.</p>}
   </Modal>;
 }

@@ -44,17 +44,17 @@ const STARTER_PROMPTS = [
   {
     key: "inspect",
     icon: <SearchOutlined />,
-    label: "检查当前 Pipeline",
+    label: "فحص Pipeline الحالي",
   },
   {
     key: "explain",
     icon: <NodeIndexOutlined />,
-    label: "解释选中的节点",
+    label: "شرح العقدة المحددة",
   },
   {
     key: "improve",
     icon: <ToolOutlined />,
-    label: "优化流程结构",
+    label: "تحسين بنية سير العمل",
   },
 ];
 
@@ -190,11 +190,11 @@ function AIHistoryPanelContent({
             `上下文已压缩（${result.tokensBefore} → ${result.tokensAfter} tokens）`,
           );
         } else {
-          message.info("当前 Session 没有达到可压缩的上下文长度");
+          message.info("سياق الجلسة الحالية لم يبلغ الحد القابل للضغط");
         }
       } catch (error) {
         setDraft(goal);
-        message.error(error instanceof Error ? error.message : "上下文压缩失败");
+        message.error(error instanceof Error ? error.message : "فشل ضغط السياق");
       }
       return;
     }
@@ -202,7 +202,7 @@ function AIHistoryPanelContent({
       await harnessRunner.start(goal, { sessionId: activeSessionId });
     } catch (error) {
       setDraft(goal);
-      message.error(error instanceof Error ? error.message : "无法启动 AI Run");
+      message.error(error instanceof Error ? error.message : "تعذر بدء تشغيل AI");
     }
   }, [activeSessionId, isAnyRunRunning, message, setDraft]);
 
@@ -241,33 +241,33 @@ function AIHistoryPanelContent({
   const handleSemanticLayout = useCallback(async () => {
     if (isAnyRunRunning) return;
     if (nodeCount === 0) {
-      message.error("当前画布没有可重排的节点");
+      message.error("لا توجد عقد في اللوحة الحالية لإعادة ترتيبها");
       return;
     }
     try {
-      await harnessRunner.start("AI 语义重排当前画布", {
+      await harnessRunner.start("إعادة ترتيب اللوحة الحالية بالذكاء الاصطناعي", {
         sessionId: activeSessionId,
         profileId: SEMANTIC_LAYOUT_PROFILE_ID,
       });
     } catch (error) {
-      message.error(error instanceof Error ? error.message : "无法启动 AI 重排");
+      message.error(error instanceof Error ? error.message : "تعذر بدء إعادة الترتيب بالذكاء الاصطناعي");
     }
   }, [activeSessionId, isAnyRunRunning, message, nodeCount]);
 
   const handleBusinessArchitecture = useCallback(async () => {
     if (isAnyRunRunning) return;
     if (nodeCount === 0) {
-      message.error("当前画布没有可梳理的节点");
+      message.error("لا توجد عقد في اللوحة الحالية لتنظيمها");
       return;
     }
     try {
-      await harnessRunner.start("梳理当前 Pipeline 的业务流程架构", {
+      await harnessRunner.start("تنظيم البنية الانسيابية لـ Pipeline الحالي", {
         sessionId: activeSessionId,
         profileId: BUSINESS_ARCHITECTURE_PROFILE_ID,
       });
     } catch (error) {
       message.error(
-        error instanceof Error ? error.message : "无法生成流程架构",
+        error instanceof Error ? error.message : "تعذر إنشاء البنية الانسيابية",
       );
     }
   }, [
@@ -280,11 +280,11 @@ function AIHistoryPanelContent({
   const handleClear = useCallback(() => {
     if (!activeSession || activeSession.runIds.length === 0) return;
     modal.confirm({
-      title: "清空当前 Session？",
-      content: "该 Session 的 Run 和事件将从内存中移除。",
-      okText: "清空",
+      title: "مسح الجلسة الحالية؟",
+      content: "سيتم حذف تشغيلات هذه الجلسة وأحداثها من الذاكرة.",
+      okText: "مسح",
       okType: "danger",
-      cancelText: "取消",
+        cancelText: "إلغاء",
       onOk: () => clearSession(activeSession.id),
     });
   }, [activeSession, clearSession, modal]);
@@ -293,10 +293,10 @@ function AIHistoryPanelContent({
     (sessionId: string, title: string) => {
       modal.confirm({
         title: `删除「${title}」？`,
-        content: "该 Session 的 Run 和事件将从内存中移除。",
-        okText: "删除",
+        content: "سيتم حذف تشغيلات هذه الجلسة وأحداثها من الذاكرة.",
+        okText: "حذف",
         okType: "danger",
-        cancelText: "取消",
+      cancelText: "إلغاء",
         onOk: () => deleteSession(sessionId),
       });
     },
@@ -304,7 +304,7 @@ function AIHistoryPanelContent({
   );
 
   const sessionSwitcher = (
-    <nav className={style.sessionPopover} aria-label="AI Session 列表">
+    <nav className={style.sessionPopover} aria-label="قائمة جلسات AI">
       <Conversations
         rootClassName={style.sessionList}
         items={conversationItems}
@@ -314,7 +314,7 @@ function AIHistoryPanelContent({
           setSessionSwitcherOpen(false);
         }}
         creation={{
-          label: "新建 Session",
+          label: "جلسة جديدة",
           onClick: () => {
             createSession();
             setSessionSwitcherOpen(false);
@@ -331,7 +331,7 @@ function AIHistoryPanelContent({
             items: [
               {
                 key: "delete",
-                label: "删除 Session",
+                label: "حذف الجلسة",
                 icon: <DeleteOutlined />,
                 danger: true,
                 disabled: sessions.length <= 1 || sessionRunning,
@@ -378,7 +378,7 @@ function AIHistoryPanelContent({
           <WikiAnchor
             path="10.工作流面板/70.MPE%20Harness.html"
             title="MPE Harness"
-            description="AI 对话、流程探索与自动化编辑"
+            description="محادثة الذكاء الاصطناعي واستكشاف سير العمل والتحرير الآلي"
           />
         </div>
       }
@@ -400,7 +400,7 @@ function AIHistoryPanelContent({
               <Button
                 type="text"
                 className={style.sessionSwitcher}
-                aria-label="切换 Session"
+                aria-label="تبديل الجلسة"
                 icon={<HistoryOutlined />}
               >
                 <span className={style.activeSessionTitle} title={activeSession?.title}>
@@ -409,13 +409,13 @@ function AIHistoryPanelContent({
                 <DownOutlined className={style.sessionSwitcherArrow} />
               </Button>
             </Popover>
-            <Tooltip title="清空当前 Session" placement="left">
+            <Tooltip title="مسح الجلسة الحالية" placement="left">
               <Button
                 type="text"
                 size="small"
                 danger
                 disabled={!activeSession?.runIds.length || isCurrentSessionRunning}
-                aria-label="清空当前 Session"
+                aria-label="مسح الجلسة الحالية"
                 icon={<ClearOutlined />}
                 onClick={handleClear}
               />
@@ -425,7 +425,7 @@ function AIHistoryPanelContent({
           <PiContextBar />
           <div className={style.messageList}>
             {sessionRuns.length === 0 ? (
-              <section className={style.emptyState} aria-label="开始新对话">
+              <section className={style.emptyState} aria-label="بدء محادثة جديدة">
                 <Welcome
                   rootClassName={style.emptyWelcome}
                   classNames={{
@@ -435,10 +435,10 @@ function AIHistoryPanelContent({
                   title={
                     <span className={style.emptyBrand}>
                       <img src={MPE_LOGO_URL} alt="MPE Harness" />
-                      <span>从当前项目开始</span>
+                      <span>ابدأ من المشروع الحالي</span>
                     </span>
                   }
-                  description="查询 PI 配置与流程逻辑，或让 Harness 编辑草稿和当前画布。"
+                  description="استعلم عن إعدادات PI ومنطق سير العمل، أو اطلب من Harness تحرير المسودة واللوحة الحالية."
                   variant="borderless"
                 />
                 <Prompts
@@ -473,7 +473,7 @@ function AIHistoryPanelContent({
               <div
                 className={style.commandMenu}
                 role="listbox"
-                aria-label="Harness 命令"
+                aria-label="أوامر Harness"
               >
                 {commandOptions.map((command, index) => (
                   <button
@@ -504,7 +504,7 @@ function AIHistoryPanelContent({
               <Button
                 size="small"
                 icon={<ApartmentOutlined />}
-                aria-label="流程架构"
+                aria-label="البنية الانسيابية"
                 disabled={nodeCount === 0 || isAnyRunRunning}
                 onClick={() => void handleBusinessArchitecture()}
               >
@@ -513,7 +513,7 @@ function AIHistoryPanelContent({
               <Button
                 size="small"
                 icon={<PartitionOutlined />}
-                aria-label="AI 重排"
+                aria-label="إعادة ترتيب بالذكاء الاصطناعي"
                 disabled={isAnyRunRunning || nodeCount === 0}
                 onClick={() => void handleSemanticLayout()}
               >
@@ -532,7 +532,7 @@ function AIHistoryPanelContent({
               }}
               autoSize={{ minRows: 1, maxRows: 5 }}
               styles={{ input: { fontSize: 14, lineHeight: "22px" } }}
-              placeholder="输入目标或问题"
+              placeholder="أدخل هدفًا أو سؤالًا"
               disabled={isAnyRunRunning && !isCurrentSessionRunning}
             />
           </div>

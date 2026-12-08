@@ -53,10 +53,10 @@ export function initializeDesktopSession(): () => void {
         return;
       }
       modal.confirm({
-        title: "结束编辑会话",
-        content: unsavedPi ? "PI 文件有未保存草稿，退出会丢弃这些修改。请取消并返回编辑器保存，或明确放弃草稿。" + (running ? "当前任务也会停止。" : "") : "当前任务将随服务一起停止。",
-        okText: unsavedPi ? "放弃 PI 草稿并退出" : "停止任务并退出",
-        cancelText: "取消",
+        title: "إنهاء جلسة التعديل",
+        content: unsavedPi ? "ملف PI يحتوي على مسودة غير محفوظة، سيؤدي الخروج إلى التخلص من هذه التعديلات. يرجى الإلغاء والعودة إلى المحرر للحفظ، أو التخلي صراحة عن المسودة." + (running ? "سيتم إيقاف المهمة الحالية أيضاً." : "") : "ستتوقف المهمة الحالية مع الخدمة.",
+        okText: unsavedPi ? "تخلي عن مسودة PI والخروج" : "إيقاف المهمة والخروج",
+        cancelText: "إلغاء",
         closable: false,
         maskClosable: false,
         keyboard: false,

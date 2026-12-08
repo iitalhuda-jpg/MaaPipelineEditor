@@ -28,13 +28,13 @@ export function OptionalFeatureHosts({
       {allowAIHistory && showAIHistory && (
         <LazyFeature
           loader={loadAIHistoryFeature}
-          loadingLabel="正在加载 AI 功能包"
+          loadingLabel="يتم تحميل حزمة ميزة AI"
         />
       )}
       {allowBusinessArchitecture && activeArchitectureDocument && (
         <LazyFeature
           loader={loadBusinessArchitecturePanel}
-          loadingLabel="正在加载流程架构功能包"
+          loadingLabel="يتم تحميل حزمة ميزة بنية التدفق"
         />
       )}
     </>

@@ -71,15 +71,15 @@ const EdgeInfoElem = memo(
       <>
         <div className={style.info}>
           <div className={style["info-item"]}>
-            <span className={style.label}>源节点</span>
+            <span className={style.label}>العقدة المصدر</span>
             <span className={style.content}>{sourceLabel}</span>
           </div>
           <div className={style["info-item"]}>
-            <span className={style.label}>目标节点</span>
+            <span className={style.label}>العقدة الهدف</span>
             <span className={style.content}>{targetLabel}</span>
           </div>
           <div className={style["info-item"]}>
-            <span className={style.label}>连接类型</span>
+            <span className={style.label}>نوع الاتصال</span>
             <span className={style.content}>
               {tags.map((tag, index) => (
                 <Tag key={index} color={tag.color}>
@@ -89,7 +89,7 @@ const EdgeInfoElem = memo(
             </span>
           </div>
           <div className={style["info-item"]}>
-            <span className={style.label}>顺序</span>
+            <span className={style.label}>الترتيب</span>
             <span className={style.content}>
               <InputNumber
                 size="small"
@@ -159,8 +159,8 @@ function EdgePanel() {
         (node) => node.id === currentEdge.target,
       );
       return {
-        sourceLabel: sourceNode?.data.label ?? "未知",
-        targetLabel: currentTargetNode?.data.label ?? "未知",
+        sourceLabel: sourceNode?.data.label ?? "غير معروف",
+        targetLabel: currentTargetNode?.data.label ?? "غير معروف",
         targetIsAnchor: currentTargetNode?.type === NodeTypeEnum.Anchor,
       };
     }),
@@ -252,12 +252,12 @@ function EdgePanel() {
         <div className="header-left">
         </div>
         <div className="header-center">
-          <div className="title">连接设置</div>
-          <WikiAnchor path="10.工作流面板/40.连接.html" title="连接" description="节点间连接与流程编排" />
+          <div className="title">إعدادات الاتصال</div>
+          <WikiAnchor path="10.工作流面板/40.连接.html" title="الاتصال" description="الربط بين العقد وتنظيم سير العمل" />
         </div>
         <div className="header-right">
           {currentEdge && (
-            <Tooltip placement="top" title="删除连接">
+            <Tooltip placement="top" title="حذف الاتصال">
               <IconFont
                 className="icon-interactive"
                 name="icon-shanchu"

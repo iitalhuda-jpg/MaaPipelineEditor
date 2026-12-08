@@ -72,7 +72,7 @@ describe("crossFileService node navigation", () => {
       crossFileService.navigateToNodeByName("MissingNode"),
     ).resolves.toEqual({
       success: false,
-      message: "未找到节点: MissingNode",
+      message: "لم يتم العثور على العقدة: MissingNode",
     });
     expect(searchNodes).toHaveBeenCalledOnce();
     expect(postMessage).not.toHaveBeenCalled();

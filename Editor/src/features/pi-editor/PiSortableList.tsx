@@ -13,7 +13,7 @@ function SortableRow({ id, label, disabled, className, children }: {
 }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id, disabled });
   const handle = <button type="button" ref={setActivatorNodeRef} className={styles.handle} {...attributes} {...listeners}
-    disabled={disabled} aria-label={`拖动排序 ${label}`} title="拖动排序；空格开始，方向键移动，空格确认，Esc 取消"
+    disabled={disabled} aria-label={`سحب للترتيب ${label}`} title="سحب للترتيب؛ المسافة للبدء، والأسهم للتحريك، والمسافة للتأكيد، وEsc للإلغاء"
     onClick={event => { event.preventDefault(); event.stopPropagation(); }}><HolderOutlined /></button>;
   return <div role="listitem" ref={setNodeRef} className={[styles.row, className].filter(Boolean).join(' ')} data-dragging={isDragging}
     style={{ transform: CSS.Translate.toString(transform), transition }}>{children(handle)}</div>;
@@ -34,7 +34,7 @@ export function PiSortableList<T>({ tab, pointer, items, itemKey, itemLabel, ren
   return <DndContext sensors={sensors} collisionDetection={closestCenter}
     accessibility={{ screenReaderInstructions: { draggable: '按空格开始排序，使用上下方向键移动，再按空格确认，按 Esc 取消。' }, announcements: {
       onDragStart: () => `开始调整${label}顺序。`,
-      onDragOver: ({ over }) => over ? `目标位置 ${rows.findIndex(row => row.id === over.id) + 1}。` : undefined,
+      onDragOver: ({ over }) => over ? `الموضع المستهدف ${rows.findIndex(row => row.id === over.id) + 1}.` : undefined,
       onDragEnd: () => '排序结束。', onDragCancel: () => '已取消排序。',
     } }}
     onDragStart={() => { initial.current = tab.content; }}

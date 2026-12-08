@@ -6,7 +6,7 @@ const { Text } = Typography;
 export function DebugFlowScopeIntro() {
   return (
     <Space orientation="vertical" size={8} style={{ width: "100%" }}>
-      <Text>本调试模块定位为临时调试，适合在编辑流程时快速验证节点行为。</Text>
+      <Text>وحدة التصحيح هذه مخصصة للتصحيح المؤقت، وتناسب التحقق السريع من سلوك العقد أثناء تحرير المسار.</Text>
       <Text>
         使用 MPE FlowScope
         调试时，识别、执行的耗时可能会因特殊设计有部分延长，此问题不影响节点效果。

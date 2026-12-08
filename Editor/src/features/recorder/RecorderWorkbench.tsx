@@ -43,7 +43,7 @@ export default function RecorderWorkbench() {
     <Select
       className={styles.resource}
       aria-label="识别与模板资源包"
-      placeholder="选择资源包（保存模板必选）"
+      placeholder="اختر حزمة الموارد (ضروري لحفظ القالب)"
       value={validResource ? resourcePath : undefined}
       allowClear
       disabled={busy}
@@ -69,7 +69,7 @@ export default function RecorderWorkbench() {
     >
       <Modal
         open={open}
-        title={<div className={styles.title}><IconFont name="icon-luxiang" size={24} /><span>MPE Recorder</span><span className={styles.titleHint}>流程录制</span></div>}
+        title={<div className={styles.title}><IconFont name="icon-luxiang" size={24} /><span>MPE Recorder</span><span className={styles.titleHint}>تسجيل العملية</span></div>}
         width="calc(100vw - 40px)"
         styles={{ body: { height: "calc(100dvh - 128px)", minHeight: 300 } }}
         footer={null}
@@ -95,34 +95,34 @@ export default function RecorderWorkbench() {
                   useRecorderStore.getState().setRecording(!recording)
                 }
               >
-                {detailsOpen ? "继续录制" : recording ? "暂停录制" : "开始录制"}
+                {detailsOpen ? "استمر في التسجيل" : recording ? "إيقاف التسجيل مؤقتًا" : "بدء التسجيل"}
               </Button>
-              <div className={styles.recordStatus} title={detailsOpen ? "点击继续录制，返回实时画面" : recording ? "点击画面自动记录步骤" : "点击操作设备，不记录步骤"}>
-                <strong>{detailsOpen ? "步骤回看" : recording ? "录制中" : "自由操作"}</strong>
+              <div className={styles.recordStatus} title={detailsOpen ? "انقر لمتابعة التسجيل، العودة إلى الشاشة الحية" : recording ? "انقر على الشاشة لتسجيل الخطوات تلقائيًا" : "انقر على الجهاز، لا تسجل الخطوات"}>
+                <strong>{detailsOpen ? "مراجعة الخطوات" : recording ? "تسجيل جاري" : "تشغيل حر"}</strong>
               </div>
-              <span className={`${styles.connection} ${connected ? styles.connected : ""}`}>{connected ? "设备已连接" : "设备未连接"}</span>
+              <span className={`${styles.connection} ${connected ? styles.connected : ""}`}>{connected ? "الجهاز متصل" : "الجهاز غير متصل"}</span>
               {!detailsOpen && connected && <span className={styles.hint}>{live.actualFrameRate} / {live.refreshRate} FPS</span>}
               {analyzing > 0 && (
                 <>
-                  <span className={styles.hint}>{analyzing} 步文字分析中</span>
+                  <span className={styles.hint}>{analyzing} خطوة قيد التحليل النصي</span>
                   <Button
                     size="small"
                     onClick={() => useRecorderStore.getState().skipSuggestions()}
                   >
-                    跳过文字分析
+تجاوز التحليل النصي
                   </Button>
                 </>
               )}
             </div>
             <div className={styles.exportControls}>
-              <span className={styles.hint}>{steps.length} 个步骤</span>
+              <span className={styles.hint}>{steps.length} خطوة</span>
               {resourceSelect}
               <Button
                 type="primary"
                 disabled={busy || steps.length === 0 || analyzing > 0}
                 onClick={() => actions.generate()}
               >
-                生成草稿
+إنشاء مسودة
               </Button>
             </div>
           </header>
@@ -135,31 +135,31 @@ export default function RecorderWorkbench() {
           </div>
           <footer className={styles.bottomBar}>
             <span className={styles.hint}>
-              {live.error || "生成草稿后，可在画布调整顺序、识别条件和动作参数。"}
+              {live.error || "بعد إنشاء المسودة، يمكنك تعديل ترتيب الظروف التعرف ومعاملات الإجراءات على اللوحة."}
             </span>
             <span className={styles.grow} />
-            <span className={styles.hint}>关闭前可应用或清除本次录制。</span>
+            <span className={styles.hint}>يمكن تطبيق أو مسح التسجيل الحالي قبل الإغلاق.</span>
           </footer>
         </div>
       </Modal>
       <Modal
         open={closeRequested}
         destroyOnHidden
-        title="结束本次录制？"
+        title="إنهاء التسجيل الحالي؟"
         onCancel={() => setCloseRequested(false)}
         closable={!busy}
         keyboard={!busy}
         mask={{ closable: false }}
         footer={<>
-          <Button disabled={busy} onClick={() => setCloseRequested(false)}>取消</Button>
-          <Button danger disabled={busy} onClick={() => useRecorderStore.getState().reset()}>清除并关闭</Button>
+          <Button disabled={busy} onClick={() => setCloseRequested(false)}>إلغاء</Button>
+          <Button danger disabled={busy} onClick={() => useRecorderStore.getState().reset()}>مسح وإغلاق</Button>
           <Button type="primary" loading={busy} disabled={busy || analyzing > 0}
-            onClick={() => actions.generate()}>应用并关闭</Button>
+            onClick={() => actions.generate()}>تطبيق وإغلاق</Button>
         </>}
       >
-        <p>本次录制有 {steps.length} 个步骤。应用会生成草稿到当前画布；清除会丢弃本次录制。</p>
+        <p>يحتوي التسجيل الحالي على {steps.length} خطوة. سيقوم التطبيق بإنشاء مسودة على اللوحة الحالية؛ المسح سيترك التسجيل الحالي.</p>
         {steps.some((step) => step.config.recognition === "TemplateMatch") && resourceSelect}
-        {analyzing > 0 && <p>{analyzing} 个步骤正在分析，请等待完成后应用，或返回面板跳过文字分析。</p>}
+        {analyzing > 0 && <p>{analyzing} خطوة قيد التحليل، يرجى الانتظار حتى الانتهاء للتطبيق، أو العودة إلى اللوحة لتجاوز التحليل النصي.</p>}
       </Modal>
     </div>
   );

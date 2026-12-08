@@ -81,7 +81,7 @@ const LiveScreenPanel = memo(() => {
       console.warn(
         "[LiveScreenPanel] 连续截图失败次数超过阈值，自动断开设备连接",
       );
-      message.warning("设备连接异常，已自动断开");
+      message.warning("اتصال الجهاز غير طبيعي، تم قطعه تلقائيًا");
       clearConnection();
     }
   }, [clearConnection]);
@@ -234,7 +234,7 @@ const LiveScreenPanel = memo(() => {
     <div className={panelClass}>
       <div className={style.header}>
         <div className={style.titleGroup}>
-          <span className={style.title}>实时画面</span>
+          <span className={style.title}>الشاشة المباشرة</span>
           <span
             className={style.frameRate}
             aria-label={`当前实际帧率 ${actualFrameRate} 帧每秒`}
@@ -244,15 +244,15 @@ const LiveScreenPanel = memo(() => {
         </div>
         <div className={style.headerActions}>
           {hasError && !isCollapsed && (
-            <span className={style.status}>截图异常</span>
+            <span className={style.status}>خطأ في الالتقاط</span>
           )}
           <Tooltip
             placement="left"
-            title={isCollapsed ? "展开实时画面" : "折叠实时画面"}
+            title={isCollapsed ? "توسيع الشاشة المباشرة" : "طي الشاشة المباشرة"}
           >
             <Button
               aria-expanded={!isCollapsed}
-              aria-label={isCollapsed ? "展开实时画面" : "折叠实时画面"}
+              aria-label={isCollapsed ? "توسيع الشاشة المباشرة" : "طي الشاشة المباشرة"}
               className={style.collapseButton}
               icon={isCollapsed ? <DownOutlined /> : <UpOutlined />}
               size="small"
@@ -270,17 +270,17 @@ const LiveScreenPanel = memo(() => {
           {isLoading && !screenImage ? (
             <div className={style.loadingContainer}>
               <Spin />
-              <span>正在获取画面...</span>
+              <span>جارٍ جلب الشاشة...</span>
             </div>
           ) : hasError && !screenImage ? (
             <div className={style.errorContainer}>
-              <span>截图失败，请检查设备连接</span>
+              <span>فشل الالتقاط، يرجى التحقق من اتصال الجهاز</span>
             </div>
           ) : screenImage ? (
             <img
               className={style.screenImage}
               src={screenImage}
-              alt="设备画面"
+              alt="شاشة الجهاز"
               draggable={false}
             />
           ) : null}

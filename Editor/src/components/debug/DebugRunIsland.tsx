@@ -51,21 +51,21 @@ function DebugRunIslandContent({ run, status: sessionStatus, stopPending, onStop
       void desktopInvoke("desktop_open_recovery").catch((error) => message.error(String(error)));
     } else {
       modal.info({
-        title: "停止尚未完成",
-        content: "当前操作尚未退出。请先保存文件并导出诊断日志，再在运行 LocalBridge 的终端结束并重新启动服务，随后重新连接。",
+        title: "لم يكتمل الإيقاف بعد",
+        content: "العملية الحالية لم تُنهَ بعد. احفظ الملفات أولًا وصدّر سجلات التشخيص، ثم أنهِ الخدمة من الطرفية التي تشغّل LocalBridge وأعد تشغيلها، ثم أعد الاتصال.",
       });
     }
   };
 
   const title = terminal
-    ? { completed: "已完成", failed: "执行失败", stopped: "已停止" }[status as "completed" | "failed" | "stopped"]
-    : stopOverdue ? "停止尚未完成" : stopping ? "正在停止…" : status === "preparing" ? "正在准备" : view.title;
+    ? { completed: "اكتمل", failed: "فشل التنفيذ", stopped: "تم الإيقاف" }[status as "completed" | "failed" | "stopped"]
+    : stopOverdue ? "لم يكتمل الإيقاف بعد" : stopping ? "جارٍ الإيقاف…" : status === "preparing" ? "جارٍ التحضير" : view.title;
   const subtitle = terminal
-    ? traceSession?.failure?.message ?? `总耗时 ${activityDuration(Date.parse(run.startedAt), now)} · 点击查看运行详情`
+    ? traceSession?.failure?.message ?? `المدة الإجمالية ${activityDuration(Date.parse(run.startedAt), now)} · انقر لعرض تفاصيل التشغيل`
     : stopOverdue
-      ? "当前操作未退出 · 请先保存文件、导出日志，再恢复服务"
+      ? "العملية الحالية لم تُنهَ · احفظ الملفات وصدّر السجلات ثم أعد تشغيل الخدمة"
     : stopping
-      ? `等待当前操作结束 · ${activityDuration(stopStartedAt, performance.now())}`
+      ? `بانتظار انتهاء العملية الحالية · ${activityDuration(stopStartedAt, performance.now())}`
       : view.subtitle;
 
   const summary = useDebugIslandSummary({
@@ -93,10 +93,10 @@ function DebugRunIslandContent({ run, status: sessionStatus, stopPending, onStop
         subtitle: summary.subtitle,
       }}
       onOpen={() => openModal("overview")}
-      openLabel="打开调试面板"
+      openLabel="فتح لوحة التصحيح"
       actions={!terminal ? stopOverdue ? [{
         key: "recover",
-        node: <Button danger shape="round" onClick={recover}>{desktopContext ? "打开环境管理" : "恢复指引"}</Button>,
+        node: <Button danger shape="round" onClick={recover}>{desktopContext ? "فتح إدارة البيئة" : "إرشادات الاستعادة"}</Button>,
       }] : [{
         key: "stop",
         node: (
@@ -110,13 +110,13 @@ function DebugRunIslandContent({ run, status: sessionStatus, stopPending, onStop
             onClick={onStop}
             className={styles.stop}
           >
-            {stopping ? "停止中" : "停止"}
+            {stopping ? "جارٍ الإيقاف" : "إيقاف"}
           </Button>
         ),
       }] : undefined}
       expandable
-      expandLabel="展开当前阶段详情"
-      collapseLabel="收起当前阶段详情"
+      expandLabel="توسيع تفاصيل المرحلة الحالية"
+      collapseLabel="طي تفاصيل المرحلة الحالية"
       details={
         <DebugRunIslandDetails
           activity={activity}

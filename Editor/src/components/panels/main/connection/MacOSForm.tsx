@@ -28,7 +28,7 @@ export const MacOSForm = memo(
             type="secondary"
             style={{ fontSize: 12, marginBottom: 6, display: "block" }}
           >
-            截图方法 <span style={{ color: "#ff4d4f" }}>*</span>
+            طريقة الالتقاط <span style={{ color: "#ff4d4f" }}>*</span>
           </Text>
           <Select
             value={screencapMethod}
@@ -38,7 +38,7 @@ export const MacOSForm = memo(
               label: m,
               value: m,
             }))}
-            placeholder="选择截图方法"
+            placeholder="اختر طريقة الالتقاط"
           />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -46,7 +46,7 @@ export const MacOSForm = memo(
             type="secondary"
             style={{ fontSize: 12, marginBottom: 6, display: "block" }}
           >
-            输入方法 <span style={{ color: "#ff4d4f" }}>*</span>
+            طريقة الإدخال <span style={{ color: "#ff4d4f" }}>*</span>
           </Text>
           <Select
             value={inputMethod}
@@ -56,7 +56,7 @@ export const MacOSForm = memo(
               label: m,
               value: m,
             }))}
-            placeholder="选择输入方法"
+            placeholder="اختر طريقة الإدخال"
           />
         </div>
       </div>
@@ -68,11 +68,11 @@ export const MacOSForm = memo(
         支持后台
       </Text>
       <Alert
-        title="权限要求"
+        title="متطلبات الأذونات"
         description={
           <div style={{ fontSize: 12 }}>
-            需授予 LocalBridge <Text strong>录屏</Text>与
-            <Text strong>辅助功能</Text>
+            يجب منح LocalBridge إذن <Text strong>تسجيل الشاشة</Text> و
+            <Text strong>إمكانية الوصول</Text>
             权限，窗口 ID 来自 MaaToolkit 桌面窗口列表。如遇权限问题，可执行{" "}
             <Text code style={{ fontSize: 11 }}>
               tccutil reset ScreenCapture

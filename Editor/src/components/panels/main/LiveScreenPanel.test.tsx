@@ -9,20 +9,18 @@ const { clearConnection, requestScreencap } = vi.hoisted(() => ({
   requestScreencap: vi.fn(),
 }));
 
-vi.mock("@/stores/connection/mfwStore", () => ({
-  useMFWStore: <T,>(
-    selector: (state: {
-      connectionStatus: string;
-      controllerId: string;
-      clearConnection: () => void;
-    }) => T,
-  ) =>
-    selector({
-      connectionStatus: "connected",
-      controllerId: "controller-1",
-      clearConnection,
-    }),
-}));
+vi.mock("@/stores/connection/mfwStore", () => {
+  const state = {
+    connectionStatus: "connected",
+    controllerId: "controller-1",
+    clearConnection,
+  };
+  const useMFWStore = Object.assign(
+    <T,>(selector: (state: typeof state) => T) => selector(state),
+    { getState: () => state },
+  );
+  return { useMFWStore };
+});
 
 vi.mock("@/stores/app/configStore", () => ({
   getLiveScreenFrameInterval: () => 1000 / 15,
@@ -57,9 +55,9 @@ describe("LiveScreenPanel", () => {
     requestScreencap.mockReturnValue(new Promise(() => undefined));
     const { unmount } = render(<LiveScreenPanel />);
     expect(emitAchievementEvent).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "折叠实时画面" }));
+    fireEvent.click(screen.getByRole("button", { name: "طي الشاشة المباشرة" }));
     expect(emitAchievementEvent).toHaveBeenCalledExactlyOnceWith("achievement:live_preview_collapsed");
-    fireEvent.click(screen.getByRole("button", { name: "展开实时画面" }));
+    fireEvent.click(screen.getByRole("button", { name: "توسيع الشاشة المباشرة" }));
     expect(emitAchievementEvent).toHaveBeenCalledTimes(1);
     unmount();
   });
@@ -103,7 +101,7 @@ describe("LiveScreenPanel", () => {
     );
 
     expect(clearConnection).not.toHaveBeenCalled();
-    expect(screen.queryByText("截图异常")).not.toBeInTheDocument();
+    expect(screen.queryByText("خطأ في الالتقاط")).not.toBeInTheDocument();
     unmount();
   });
 });

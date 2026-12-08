@@ -31,9 +31,9 @@ describe("log archive saving", () => {
     click.mockRestore();
   });
   it("propagates write errors instead of reporting success", async () => {
-    host.desktopInvoke.mockRejectedValue(new Error("磁盘已满"));
+    host.desktopInvoke.mockRejectedValue(new Error("القرص ممتلئ"));
     await expect(saveLogArchive("/diagnostics/test", "mpe.zip")).rejects.toThrow(
-      "磁盘已满",
+      "القرص ممتلئ",
     );
   });
   it("keeps browser downloads working", async () => {
@@ -69,11 +69,11 @@ describe("log archive saving", () => {
     const download = vi.fn().mockResolvedValue({ ok: false });
     vi.stubGlobal("fetch", download);
     try {
-      await expect(saveLogArchive("https://example.com", "mpe.zip")).rejects.toThrow("无效");
+      await expect(saveLogArchive("https://example.com", "mpe.zip")).rejects.toThrow("غير صالح");
       expect(download).not.toHaveBeenCalled();
-      await expect(saveLogArchive("/diagnostics/test", "mpe.zip")).rejects.toThrow("日志下载失败");
-      download.mockResolvedValue({ ok: true, blob: async () => { throw new Error("连接中断"); } });
-      await expect(saveLogArchive("/diagnostics/test", "mpe.zip")).rejects.toThrow("连接中断");
+      await expect(saveLogArchive("/diagnostics/test", "mpe.zip")).rejects.toThrow("فشل تنزيل السجل");
+      download.mockResolvedValue({ ok: true, blob: async () => { throw new Error("انقطاع الاتصال"); } });
+      await expect(saveLogArchive("/diagnostics/test", "mpe.zip")).rejects.toThrow("انقطاع الاتصال");
       expect(click).not.toHaveBeenCalled();
     } finally {
       click.mockRestore();

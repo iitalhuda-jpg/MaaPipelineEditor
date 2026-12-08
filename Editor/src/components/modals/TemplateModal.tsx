@@ -92,7 +92,7 @@ export const TemplateModal = memo(
           onConfirm(data.relative_path, greenMask, roi);
         } else if (roi && fileName) {
           resourceProtocol.refreshImages([fileName]);
-          message.warning("无法自动确定路径，已填充文件名，请手动调整");
+          message.warning("تعذر تحديد المسار تلقائيًا، تم ملء اسم الملف، يرجى التعديل يدويًا");
           onConfirm(fileName, greenMask, roi);
         }
 
@@ -385,7 +385,7 @@ export const TemplateModal = memo(
     const handleSave = useCallback(async () => {
       const usingUploadedImage = uploaded.current;
       if (!rectangle || !imageRef.current) {
-        message.warning("请先框选模板区域");
+        message.warning("يرجى تحديد منطقة القالب أولًا");
         return;
       }
 
@@ -431,7 +431,7 @@ export const TemplateModal = memo(
       );
 
       if (!blob) {
-        message.error("生成模板图片失败");
+        message.error("فشل إنشاء صورة القالب");
         return;
       }
 
@@ -452,7 +452,7 @@ export const TemplateModal = memo(
             suggestedName: defaultFilename,
             types: [
               {
-                description: "PNG 图片",
+                description: "صورة PNG",
                 accept: { "image/png": [".png"] },
               },
             ],
@@ -465,8 +465,8 @@ export const TemplateModal = memo(
           const filename = fileHandle.name;
           emitAchievementEvent("achievement:screenshot_saved");
           recordUploadedMaterial(usingUploadedImage);
-          message.success("模板已保存");
-
+          message.success("تم حفظ القالب");
+          
           // 存储待确认的数据
           pendingRoiRef.current = roi;
           pendingGreenMaskRef.current = hasGreenMask;
@@ -476,7 +476,7 @@ export const TemplateModal = memo(
           mfwProtocol.requestResolveImagePath(filename);
         } catch (err: any) {
           if (err.name !== "AbortError") {
-            message.error("保存失败: " + err.message);
+            message.error("فشل الحفظ: " + err.message);
           }
         }
       } else {
@@ -490,7 +490,7 @@ export const TemplateModal = memo(
 
         emitAchievementEvent("achievement:screenshot_saved");
         recordUploadedMaterial(usingUploadedImage);
-        message.success("模板已保存");
+        message.success("تم حفظ القالب");
 
         // 存储待确认的数据并尝试解析
         pendingRoiRef.current = roi;
@@ -524,14 +524,14 @@ export const TemplateModal = memo(
       (_props: ViewportProps) => (
         <>
           <div>
-            <span style={{ marginRight: 8, fontWeight: 500 }}>工具:</span>
+            <span style={{ marginRight: 8, fontWeight: 500 }}>الأداة:</span>
             <Radio.Group
               value={currentTool}
               onChange={(e) => setCurrentTool(e.target.value)}
             >
-              <Radio.Button value="select">框选</Radio.Button>
-              <Radio.Button value="brush">画笔</Radio.Button>
-              <Radio.Button value="eraser">橡皮擦</Radio.Button>
+              <Radio.Button value="select">تحديد</Radio.Button>
+              <Radio.Button value="brush">فرشاة</Radio.Button>
+              <Radio.Button value="eraser">ممحاة</Radio.Button>
             </Radio.Group>
             <Button
               icon={<ClearOutlined />}
@@ -539,7 +539,7 @@ export const TemplateModal = memo(
               style={{ marginLeft: 8 }}
               size="small"
             >
-              清除遮罩
+              مسح القناع
             </Button>
           </div>
         </>
@@ -636,9 +636,9 @@ export const TemplateModal = memo(
       <ScreenshotModalBase
         open={open}
         onClose={onClose}
-        title="模板图片编辑"
+        title="تحرير صورة القالب"
         width={950}
-        confirmText="保存模板"
+        confirmText="حفظ القالب"
         confirmDisabled={!rectangle}
         onConfirm={handleSave}
         renderToolbar={renderToolbar}
@@ -737,8 +737,8 @@ export const TemplateModal = memo(
                     <div style={{ fontWeight: 500, marginBottom: 4 }}>
                       负数坐标说明 (v5.6+)
                     </div>
-                    <div>• x 负数：从右边缘计算</div>
-                    <div>• y 负数：从下边缘计算</div>
+                    <div>• x السالبة: تُحسب من الحافة اليمنى</div>
+                    <div>• y السالبة: تُحسب من الحافة السفلية</div>
                     <div>• w/h 为 0：延伸至边缘</div>
                     <div>• w/h 负数：取绝对值， 作为右下角</div>
                   </div>
@@ -771,7 +771,7 @@ export const TemplateModal = memo(
                   style={{ width: 80 }}
                   disabled={!screenshot || currentTool !== "select"}
                 />
-                <Tooltip title="负数从右边缘计算">
+                <Tooltip title="السالبة تُحسب من الحافة اليمنى">
                   <span
                     style={{
                       fontSize: 10,
@@ -779,7 +779,7 @@ export const TemplateModal = memo(
                         rectangle && rectangle.x < 0 ? "#faad14" : "#bfbfbf",
                     }}
                   >
-                    {rectangle && rectangle.x < 0 ? "←右" : ""}
+                    {rectangle && rectangle.x < 0 ? "←يمين" : ""}
                   </span>
                 </Tooltip>
                 <span
@@ -802,7 +802,7 @@ export const TemplateModal = memo(
                   style={{ width: 80 }}
                   disabled={!screenshot || currentTool !== "select"}
                 />
-                <Tooltip title="负数从下边缘计算">
+                <Tooltip title="السالبة تُحسب من الحافة السفلية">
                   <span
                     style={{
                       fontSize: 10,
@@ -810,7 +810,7 @@ export const TemplateModal = memo(
                         rectangle && rectangle.y < 0 ? "#faad14" : "#bfbfbf",
                     }}
                   >
-                    {rectangle && rectangle.y < 0 ? "↑下" : ""}
+                    {rectangle && rectangle.y < 0 ? "↑أسفل" : ""}
                   </span>
                 </Tooltip>
               </Space>
@@ -835,7 +835,7 @@ export const TemplateModal = memo(
                   style={{ width: 80 }}
                   disabled={!screenshot || currentTool !== "select"}
                 />
-                <Tooltip title="0 表示延伸至右边缘，负数取绝对值并将 作为右下角">
+                <Tooltip title="0 تعني الامتداد حتى الحافة اليمنى، والسالبة تُؤخذ قيمتها المطلقة وتُعتبر الزاوية اليمنى السفلية">
                   <span
                     style={{
                       fontSize: 10,
@@ -846,7 +846,7 @@ export const TemplateModal = memo(
                     }}
                   >
                     {rectangle && rectangle.width === 0
-                      ? "→边"
+                      ? "→حافة"
                       : rectangle && rectangle.width < 0
                         ? "←→"
                         : ""}
@@ -872,7 +872,7 @@ export const TemplateModal = memo(
                   style={{ width: 80 }}
                   disabled={!screenshot || currentTool !== "select"}
                 />
-                <Tooltip title="0 表示延伸至下边缘，负数取绝对值并将 作为右下角">
+                <Tooltip title="0 تعني الامتداد حتى الحافة السفلية، والسالبة تُؤخذ قيمتها المطلقة وتُعتبر الزاوية اليمنى السفلية">
                   <span
                     style={{
                       fontSize: 10,
@@ -883,7 +883,7 @@ export const TemplateModal = memo(
                     }}
                   >
                     {rectangle && rectangle.height === 0
-                      ? "↓边"
+                      ? "↓حافة"
                       : rectangle && rectangle.height < 0
                         ? "↑↓"
                         : ""}
@@ -928,7 +928,7 @@ export const TemplateModal = memo(
                                 marginBottom: 4,
                               }}
                             >
-                              <span style={{ color: "#1890ff" }}>左上: </span>[
+                              <span style={{ color: "#1890ff" }}>أعلى يسار: </span>[
                               {resolved.split.topLeft.x},{" "}
                               {resolved.split.topLeft.y},{" "}
                               {resolved.split.topLeft.width},{" "}
@@ -937,7 +937,7 @@ export const TemplateModal = memo(
                           )}
                           {resolved.split.bottomRight && (
                             <div style={{ fontSize: 12, color: "#262626" }}>
-                              <span style={{ color: "#1890ff" }}>右下: </span>[
+                              <span style={{ color: "#1890ff" }}>أسفل يمين: </span>[
                               {resolved.split.bottomRight.x},{" "}
                               {resolved.split.bottomRight.y},{" "}
                               {resolved.split.bottomRight.width},{" "}
@@ -987,7 +987,7 @@ export const TemplateModal = memo(
                 }}
               />
               <span style={{ fontSize: 12, color: "#8c8c8c", marginLeft: 4 }}>
-                {hasGreenMask ? "已启用" : "未使用"}
+                {hasGreenMask ? "مفعّل" : "غير مستخدم"}
               </span>
             </div>
           </div>

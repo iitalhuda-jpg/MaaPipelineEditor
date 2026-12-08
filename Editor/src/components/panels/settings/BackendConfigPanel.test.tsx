@@ -49,12 +49,12 @@ describe("LocalBridge config panel lifecycle", () => {
         interface: { path: "" },
       },
     })));
-    fireEvent.change(screen.getByLabelText("入口路径"), { target: { value: "../project/interface.json" } });
+    fireEvent.change(screen.getByLabelText("مسار الدخول"), { target: { value: "../project/interface.json" } });
     view.rerender(<BackendConfigPanel />);
     view.rerender(<BackendConfigPanel />);
     expect(mocks.requestGetConfig).toHaveBeenCalledTimes(1);
     expect(mocks.requestStatus).toHaveBeenCalledTimes(1);
-    expect(screen.getByLabelText("入口路径")).toHaveValue("../project/interface.json");
+    expect(screen.getByLabelText("مسار الدخول")).toHaveValue("../project/interface.json");
     view.unmount();
     expect(mocks.configListeners.size).toBe(0);
   });
@@ -62,10 +62,10 @@ describe("LocalBridge config panel lifecycle", () => {
   it("waits for a connection and disables saving until fresh configuration arrives", () => {
     useWSStore.setState({ connected: false });
     render(<BackendConfigPanel />);
-    expect(screen.getByText("连接本地服务后，可查看和修改后端配置。")).toBeInTheDocument();
+    expect(screen.getByText("بعد الاتصال بالخدمة المحلية يمكنك عرض إعدادات الخادم الخلفي وتعديلها.")).toBeInTheDocument();
     expect(mocks.requestGetConfig).not.toHaveBeenCalled();
     act(() => useWSStore.setState({ connected: true }));
-    expect(screen.getByRole("button", { name: "保存配置" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "حفظ الإعدادات" })).toBeDisabled();
     act(() => mocks.configListeners.forEach(listener => listener({
       success: true, config: {
         server: { host: "localhost", port: 9066 },
@@ -74,11 +74,11 @@ describe("LocalBridge config panel lifecycle", () => {
         interface: { path: "" },
       },
     })));
-    expect(screen.getByRole("button", { name: "保存配置" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "حفظ الإعدادات" })).toBeEnabled();
     act(() => useWSStore.setState({ connected: false }));
     expect(mocks.configListeners.size).toBe(0);
     act(() => useWSStore.setState({ connected: true }));
-    expect(screen.getByRole("button", { name: "保存配置" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "حفظ الإعدادات" })).toBeDisabled();
     expect(mocks.requestGetConfig).toHaveBeenCalledTimes(2);
   });
 
@@ -91,14 +91,14 @@ describe("LocalBridge config panel lifecycle", () => {
       interface: { path: "" },
     };
     act(() => mocks.configListeners.forEach(listener => listener({ success: true, config })));
-    fireEvent.change(screen.getByLabelText("主机"), { target: { value: "127.0.0.1" } });
-    fireEvent.click(screen.getByRole("button", { name: "保存配置" }));
+    fireEvent.change(screen.getByLabelText("المضيف"), { target: { value: "127.0.0.1" } });
+    fireEvent.click(screen.getByRole("button", { name: "حفظ الإعدادات" }));
     await waitFor(() => expect(mocks.requestSetConfig).toHaveBeenCalledWith({
       ...config, server: { ...config.server, host: "127.0.0.1" },
     }));
     act(() => mocks.configListeners.forEach(listener => listener({ success: true, config, message: "已保存" })));
     expect(mocks.requestReload).toHaveBeenCalledTimes(1);
-    expect(screen.getByLabelText("主机")).toBeInTheDocument();
+    expect(screen.getByLabelText("المضيف")).toBeInTheDocument();
   });
 
   it("stops loading on send failure and allows a retry after timeout", () => {

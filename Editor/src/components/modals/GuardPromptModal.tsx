@@ -25,7 +25,7 @@ function getCurrentValueLabel(item: ConfigItemDef): string | null {
 
   // switch 类型
   if (item.type === "switch") {
-    return value ? "开启" : "关闭";
+    return value ? "مفعّل" : "معطّل";
   }
 
   // 其他类型直接展示值
@@ -61,7 +61,7 @@ const GuardPromptModal = memo(
     return (
       <Modal
         open
-        title={unconfiguredItems[0]?.guardPromptTitle ?? "需要先完成配置"}
+        title={unconfiguredItems[0]?.guardPromptTitle ?? "يجب إكمال الإعداد أولًا"}
         onCancel={onCancel}
         footer={
           <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
@@ -77,7 +77,7 @@ const GuardPromptModal = memo(
               }}
               onClick={handleGoToSettings}
             >
-              前往配置
+              الذهاب إلى الإعدادات
             </button>
             <button
               style={{
@@ -91,7 +91,7 @@ const GuardPromptModal = memo(
               }}
               onClick={handleContinue}
             >
-              确认并继续
+              تأكيد والمتابعة
             </button>
           </div>
         }
@@ -99,7 +99,7 @@ const GuardPromptModal = memo(
       >
         <div style={{ marginBottom: 12 }}>
           {unconfiguredItems[0]?.guardPromptDescription ??
-            "以下配置项尚未设置，可能影响功能使用："}
+            "الإعدادات التالية لم تُضبط بعد، وقد تؤثر على عمل بعض الميزات:"}
         </div>
         <ul style={{ paddingLeft: 20, margin: 0 }}>
           {unconfiguredItems.map((item) => {

@@ -107,14 +107,14 @@ function SettingsPanel() {
               </div>
               <Input
                 className={style.searchInput}
-                placeholder="搜索配置项..."
+                placeholder="ابحث عن عنصر إعداد..."
                 prefix={<SearchOutlined />}
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
                 allowClear
               />
-              <span className={style.hintText}>悬浮标题可查看详情</span>
-              <WikiAnchor path="20.本地服务/100.进阶配置.html" title="进阶配置" description="应用高级配置项" />
+              <span className={style.hintText}>مرّر فوق العنوان لعرض التفاصيل</span>
+              <WikiAnchor path="20.本地服务/100.进阶配置.html" title="الإعدادات المتقدمة" description="عناصر الإعدادات المتقدمة للتطبيق" />
               <CloseOutlined className={style.closeBtn} onClick={handleClose} />
             </div>
 
@@ -145,7 +145,7 @@ function SettingsPanel() {
                 {filteredItems.length === 0 ? (
                   <div className={style.emptyState}>
                     <InboxOutlined className={style.emptyIcon} />
-                    <span>未找到匹配的配置项</span>
+                    <span>لم يتم العثور على عنصر إعداد مطابق</span>
                   </div>
                 ) : groupedItems ? (
                   // 搜索模式：按 category 分组显示

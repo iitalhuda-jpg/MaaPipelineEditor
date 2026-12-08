@@ -105,14 +105,14 @@ export const TemplateMatchModal = memo(
     // 发起验证
     const handleVerify = useCallback(async () => {
       if (!screenshot) {
-        message.warning("请先截图或上传底图");
+        message.warning("يرجى التقاط لقطة شاشة أو رفع صورة خلفية أولًا");
         return;
       }
       if (!templateImage) {
         message.warning(
           templatePath
-            ? "模板图尚未加载，请稍候或确认 template 路径正确"
-            : "当前节点未设置 template 路径",
+            ? "صورة القالب لم تُحمَّل بعد، يرجى الانتظار أو التحقق من مسار template"
+            : "لم يتم ضبط مسار template للعقدة الحالية",
         );
         return;
       }
@@ -125,7 +125,7 @@ export const TemplateMatchModal = memo(
       } catch (error) {
         setIsMatching(false);
         console.error("[TemplateMatchModal] 模板图转换失败:", error);
-        message.error("模板图读取失败，请重新打开后再试");
+        message.error("تعذر قراءة صورة القالب، يرجى إعادة الفتح ثم المحاولة مجددًا");
         return;
       }
 
@@ -165,7 +165,7 @@ export const TemplateMatchModal = memo(
           if (data.success) {
             setResult(data);
           } else {
-            message.error(data.error || "模板匹配失败");
+            message.error(data.error || "فشلت مطابقة القالب");
             setResult(data);
           }
         },
@@ -353,9 +353,9 @@ export const TemplateMatchModal = memo(
       <ScreenshotModalBase
         open={open}
         onClose={onClose}
-        title="模板匹配验证"
+        title="التحقق من مطابقة القالب"
         width={950}
-        confirmText="关闭"
+        confirmText="إغلاق"
         onConfirm={onClose}
         renderCanvas={renderCanvas}
         onScreenshotChange={setScreenshot}
@@ -404,7 +404,7 @@ export const TemplateMatchModal = memo(
               <span style={{ fontSize: 12, color: "#faad14" }}>
                 {templatePath
                   ? `加载中: ${templatePath}`
-                  : "当前节点未设置 template 路径"}
+                  : "لم يتم ضبط مسار template للعقدة الحالية"}
               </span>
             )}
           </div>
@@ -496,9 +496,9 @@ export const TemplateMatchModal = memo(
               >
                 识别结果
                 {result.hit ? (
-                  <Tag color="success">命中</Tag>
+                  <Tag color="success">تطابق</Tag>
                 ) : (
-                  <Tag color="error">未命中</Tag>
+                  <Tag color="error">لا يوجد تطابق</Tag>
                 )}
               </div>
               {result.best && (
@@ -507,7 +507,7 @@ export const TemplateMatchModal = memo(
                   <span style={{ color: "#52c41a", fontWeight: 600 }}>
                     {result.best.score.toFixed(4)}
                   </span>
-                  {"  "}框: [{result.best.x}, {result.best.y}, {result.best.width},{" "}
+                  {"  "}الإطار: [{result.best.x}, {result.best.y}, {result.best.width},{" "}
                   {result.best.height}]
                 </div>
               )}

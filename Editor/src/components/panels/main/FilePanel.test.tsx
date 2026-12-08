@@ -32,13 +32,13 @@ describe("project Home navigation", () => {
 
   it("keeps Home outside file tabs and returns to the same active file", () => {
     render(<FilePanel />);
-    fireEvent.click(screen.getByRole("button", { name: "Interface 项目首页" }));
+    fireEvent.click(screen.getByRole("button", { name: "الصفحة الرئيسية لـ Interface" }));
     expect(useWorkspaceStore.getState().view).toBe("home");
     expect(useFileStore.getState().files).toHaveLength(1);
     expect(screen.queryByRole("tab", { selected: true })).toBeNull();
-    expect(screen.queryByPlaceholderText("文件名")).toBeNull();
+    expect(screen.queryByPlaceholderText("اسم الملف")).toBeNull();
     fireEvent.click(screen.getByRole("tab", { name: /Example/ }));
     expect(useWorkspaceStore.getState().view).toBe("canvas");
-    expect(screen.getByPlaceholderText("文件名")).toHaveValue("Example");
+    expect(screen.getByPlaceholderText("اسم الملف")).toHaveValue("Example");
   });
 });

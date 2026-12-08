@@ -210,7 +210,7 @@ export const ColorModal = memo(
         case "HSV":
           return { count: 3, labels: ["H", "S", "V"], max: [180, 255, 255] };
         case "GRAY":
-          return { count: 1, labels: ["灰度"], max: [255] };
+          return { count: 1, labels: ["رمادي"], max: [255] };
       }
     }, [colorMode]);
 
@@ -243,13 +243,13 @@ export const ColorModal = memo(
       const canvas = canvasRef.current;
       const img = imageRef.current;
       if (!canvas || !img) {
-        message.warning("请先等待截图加载");
+        message.warning("يرجى انتظار تحميل لقطة الشاشة أولًا");
         return;
       }
 
       const channelInfo = getChannelInfo();
       if (lowerBound.length !== channelInfo.count || upperBound.length !== channelInfo.count) {
-        message.warning("颜色边界通道数与当前颜色模式不匹配");
+        message.warning("عدد قنوات حدود اللون لا يتطابق مع وضع الألوان الحالي");
         return;
       }
 
@@ -334,7 +334,7 @@ export const ColorModal = memo(
 
         const percentage = ((count / totalPixels) * 100).toFixed(2);
         message.success(
-          `匹配到 ${count.toLocaleString()} 个像素（${percentage}%）`
+          `تمت مطابقة ${count.toLocaleString()} بكسل (${percentage}%)`
         );
       });
     }, [lowerBound, upperBound, colorMode, rgbToHsv, rgbToGray, getChannelInfo]);
@@ -398,7 +398,7 @@ export const ColorModal = memo(
         }
 
         setPickedColor(color);
-        message.success(`取色成功: ${displayText}`);
+        message.success(`تم اختيار اللون: ${displayText}`);
       },
       [colorMode, rgbToHsv, rgbToGray]
     );
@@ -406,7 +406,7 @@ export const ColorModal = memo(
     // 确定回填
     const handleConfirm = useCallback(() => {
       if (!pickedColor) {
-        message.warning("请先在截图上点击取色");
+        message.warning("يرجى النقر على اللون في لقطة الشاشة أولًا");
         return;
       }
 
@@ -611,10 +611,10 @@ export const ColorModal = memo(
     // 根据 targetKey 生成标题
     const title =
       targetKey === "lower"
-        ? "颜色取点工具 - 下界颜色"
+        ? "أداة اختيار اللون - اللون الأدنى"
         : targetKey === "upper"
-        ? "颜色取点工具 - 上界颜色"
-        : "颜色取点工具";
+        ? "أداة اختيار اللون - اللون الأعلى"
+        : "أداة اختيار اللون";
 
     // 格式化颜色显示文本
     const formatColorText = useCallback(
@@ -693,9 +693,9 @@ export const ColorModal = memo(
             size="small"
           >
             <Space orientation="vertical">
-              <Radio value="RGB">RGB（3通道）</Radio>
-              <Radio value="HSV">HSV（3通道）</Radio>
-              <Radio value="GRAY">灰度（1通道）</Radio>
+              <Radio value="RGB">RGB (3 قنوات)</Radio>
+              <Radio value="HSV">HSV (3 قنوات)</Radio>
+              <Radio value="GRAY">رمادي (قناة واحدة)</Radio>
             </Space>
           </Radio.Group>
         </div>

@@ -122,7 +122,7 @@ export const NodePreviewContent = memo(({ node }: { node: NodeListItemInfo }) =>
           <IconFont name={nodeTypeIconConfig.name} size={16} style={{ marginRight: 6 }} />
           <span className={style["preview-label"]}>{node.label}</span>
         </div>
-        <div className={style["preview-info"]}>外部引用节点</div>
+        <div className={style["preview-info"]}>عقدة مرجع خارجي</div>
       </div>
     );
   }
@@ -135,7 +135,7 @@ export const NodePreviewContent = memo(({ node }: { node: NodeListItemInfo }) =>
           <IconFont name={nodeTypeIconConfig.name} size={16} style={{ marginRight: 6 }} />
           <span className={style["preview-label"]}>{node.label}</span>
         </div>
-        <div className={style["preview-info"]}>重定向节点</div>
+        <div className={style["preview-info"]}>عقدة إعادة توجيه</div>
       </div>
     );
   }
@@ -150,7 +150,7 @@ export const NodePreviewContent = memo(({ node }: { node: NodeListItemInfo }) =>
         <div className={style["preview-header"]} style={{ backgroundColor: "#f9e066", borderBottom: "none" }}>
           <span className={style["preview-label"]}>{node.label}</span>
         </div>
-        <div className={style["preview-info"]}>便签贴纸</div>
+        <div className={style["preview-info"]}>ملاحظة</div>
       </div>
     );
   }
@@ -163,7 +163,7 @@ export const NodePreviewContent = memo(({ node }: { node: NodeListItemInfo }) =>
           <IconFont name="icon-kuangxuanzhong" size={16} style={{ marginRight: 6 }} />
           <span className={style["preview-label"]}>{node.label}</span>
         </div>
-        <div className={style["preview-info"]}>分组框</div>
+        <div className={style["preview-info"]}>إطار مجموعة</div>
       </div>
     );
   }
@@ -234,7 +234,7 @@ export const NodePreviewContent = memo(({ node }: { node: NodeListItemInfo }) =>
         <div className={style["preview-section"]}>
           <div className={style["section-header"]}>
             <IconFont name="icon-gengduo" size={12} />
-            <span>其他参数</span>
+            <span>معاملات أخرى</span>
           </div>
           <div className={style["param-list"]}>
             {Object.entries(node.others!).slice(0, 2).map(([key, value]) => (

@@ -15,7 +15,7 @@ export interface DebugArtifactSelectorGroup {
 
 export function DebugArtifactSelector({
   box,
-  emptyText = "没有可查看的 artifact 引用。",
+  emptyText = "لا توجد مراجع مخرجات يمكن عرضها.",
   groups,
   overlayGroups,
   overlays,

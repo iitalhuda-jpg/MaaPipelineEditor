@@ -36,7 +36,7 @@ export function DebugRuntimeHost() {
   return shouldMountRuntime ? (
     <LazyFeature
       loader={loadDebugModal}
-      loadingLabel="正在加载调试功能包"
+      loadingLabel="جارٍ تحميل حزمة التصحيح"
       componentProps={{ onRuntimeReady: handleRuntimeReady }}
     />
   ) : null;

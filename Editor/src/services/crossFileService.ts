@@ -335,7 +335,7 @@ class CrossFileService {
     message?: string;
   }> {
     if (!nodeName.trim()) {
-      return { success: false, message: "节点名为空" };
+      return { success: false, message: "اسم العقدة فارغ" };
     }
 
     if (isEmbedEnvironment()) {
@@ -350,7 +350,7 @@ class CrossFileService {
     });
 
     if (matchedNodes.length === 0) {
-      return { success: false, message: `未找到节点: ${nodeName}` };
+      return { success: false, message: `لم يتم العثور على العقدة: ${nodeName}` };
     }
 
     const nodeInfo = matchedNodes[0];
@@ -361,9 +361,9 @@ class CrossFileService {
       nodeInfo,
       message: success
         ? nodeInfo.isCurrentFile
-          ? `已定位到节点: ${nodeInfo.label}`
-          : `已跳转到 ${nodeInfo.relativePath} 并定位节点: ${nodeInfo.label}`
-        : "跳转失败",
+          ? `تم التحديد إلى العقدة: ${nodeInfo.label}`
+          : `تم الترحيل إلى ${nodeInfo.relativePath} وتحديد العقدة: ${nodeInfo.label}`
+        : "فشل الترحيل",
     };
   }
 
@@ -630,7 +630,7 @@ class CrossFileService {
     return allNodes.map((n) => ({
       value: n.fullName, // 总是使用带前缀的完整节点名
       label: n.fullName, // 显示完整节点名
-      description: n.isCurrentFile ? "当前文件" : n.relativePath,
+      description: n.isCurrentFile ? "الملف الحالي" : n.relativePath,
       nodeInfo: n,
     }));
   }

@@ -98,10 +98,10 @@ export function useStarReminder(isEmbed: boolean): void {
 
       notification.open({
         key: NOTIFICATION_KEY,
-        title: isMseEmbed ? "支持 MSE 与 MPE" : "支持 MaaPipelineEditor",
+        title: isMseEmbed ? "دعم MSE و MPE" : "دعم MaaPipelineEditor",
         description: isMseEmbed
-          ? "使用顺手的话，欢迎为 MSE 和 MPE 点个 Star⭐！"
-          : "如果 MaaPipelineEditor 对您有帮助，欢迎为项目点个 Star⭐！",
+          ? "إذا أعجبك الاستخدام، يرجى النجمة لـ MSE و MPE ⭐!"
+          : "إذا كان MaaPipelineEditor مفيداً لك، يرجى النجمة للمشروع ⭐!",
         actions: (
           <Flex vertical gap={8} className={style.actions}>
             <Flex vertical gap={8}>
@@ -114,7 +114,7 @@ export function useStarReminder(isEmbed: boolean): void {
                   onClick={() => openRepository(target)}
                   className={style.repositoryButton}
                 >
-                  {isMseEmbed ? target.name : "前往 GitHub"}
+                  {isMseEmbed ? target.name : "الذهاب إلى GitHub"}
                 </Button>
               ))}
             </Flex>
@@ -124,10 +124,10 @@ export function useStarReminder(isEmbed: boolean): void {
                 size="small"
                 onClick={dismissPermanently}
               >
-                不再提醒
+                عدم التذكير مرة أخرى
               </Button>
               <Button size="small" onClick={close}>
-                稍后提醒
+                تذكير لاحقاً
               </Button>
             </Flex>
           </Flex>

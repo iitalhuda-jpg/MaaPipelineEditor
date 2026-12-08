@@ -48,7 +48,7 @@ export const FieldPanelToolbarLeft = memo(
 
     return (
       <div style={{ display: "flex", gap: 8 }}>
-        <Tooltip placement="top" title={"复制节点名"}>
+        <Tooltip placement="top" title={"نسخ اسم العقدة"}>
           <IconFont
             className="icon-interactive"
             name="icon-xiaohongshubiaoti"
@@ -57,7 +57,7 @@ export const FieldPanelToolbarLeft = memo(
           />
         </Tooltip>
         {showCopyRecoButton && (
-          <Tooltip placement="top" title="复制 Reco JSON">
+          <Tooltip placement="top" title="نسخ Reco JSON">
             <IconFont
               className="icon-interactive"
               name="icon-kapianshibie"
@@ -67,7 +67,7 @@ export const FieldPanelToolbarLeft = memo(
           </Tooltip>
         )}
         {currentNode && (
-          <Tooltip placement="top" title="编辑 JSON">
+          <Tooltip placement="top" title="تحرير JSON">
             <IconFont
               className="icon-interactive"
               name="icon-JSON"
@@ -104,8 +104,8 @@ export const FieldPanelToolbarRight = memo(
         (currentNode.type === NodeTypeEnum.Anchor && !isEmbed));
     const navigationEnabled = !isEmbed || hostNodeNavigation;
     const navigationTitle = navigationEnabled
-      ? "跳转到目标节点"
-      : "宿主未声明节点导航能力";
+      ? "الانتقال إلى العقدة الهدف"
+      : "المضيف لم يُعلن عن قدرة التنقل بين العقد";
 
     const handleSaveTemplate = () => {
       if (!currentNode || currentNode.type !== NodeTypeEnum.Pipeline) {
@@ -129,7 +129,7 @@ export const FieldPanelToolbarRight = memo(
 
       const label = currentNode.data.label;
       if (!label) {
-        message.warning("节点名为空");
+        message.warning("اسم العقدة فارغ");
         return;
       }
 
@@ -166,7 +166,7 @@ export const FieldPanelToolbarRight = memo(
         )}
         {showPipelineButtons && (
           <>
-            <Tooltip placement="top" title="保存为模板">
+            <Tooltip placement="top" title="حفظ كقالب">
               <IconFont
                 className="icon-interactive"
                 name="icon-biaodanmoban"
@@ -174,7 +174,7 @@ export const FieldPanelToolbarRight = memo(
                 onClick={handleSaveTemplate}
               />
             </Tooltip>
-            <Tooltip placement="top" title="删除节点">
+            <Tooltip placement="top" title="حذف العقدة">
               <IconFont
                 className="icon-interactive"
                 name="icon-shanchu"

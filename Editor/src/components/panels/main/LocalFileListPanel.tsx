@@ -95,7 +95,7 @@ export const LocalFileListPanel: React.FC = () => {
 
     // 设置刷新状态
     setRefreshing(true);
-    message.info("正在刷新文件列表...");
+    message.info("جارٍ تحديث قائمة الملفات...");
 
     // 发送请求
     localServer.send("/etl/refresh_file_list", {});
@@ -105,7 +105,7 @@ export const LocalFileListPanel: React.FC = () => {
   // 打开文件
   const handleOpenFile = (file: LocalFileInfo) => {
     if (!localServer.isConnected()) {
-      message.warning("请先连接本地服务");
+      message.warning("يرجى الاتصال بالخدمة المحلية أولًا");
       return;
     }
 
@@ -142,27 +142,27 @@ export const LocalFileListPanel: React.FC = () => {
       <div className={classNames("header", styles.header)}>
         <div className={styles.title}>
           <FolderOutlined />
-          <span className={styles.titleText}>本地文件</span>
+          <span className={styles.titleText}>الملفات المحلية</span>
           <span style={{ marginLeft: -12, marginTop: 2 }}>
-            <WikiAnchor path="20.本地服务/10.本地文件管理.html" title="本地文件管理" description="浏览 Pipeline 与 Interface 项目文件" />
+            <WikiAnchor path="20.本地服务/10.本地文件管理.html" title="إدارة الملفات المحلية" description="استعراض ملفات Pipeline وInterface للمشروع" />
           </span>
         </div>
         <div className={styles.actions}>
-          <Tooltip title="刷新文件列表">
+          <Tooltip title="تحديث قائمة الملفات">
             <Button
               type="text"
               size="small"
               icon={<ReloadOutlined />}
-              aria-label="刷新文件列表"
+              aria-label="تحديث قائمة الملفات"
               onClick={handleRefresh}
             />
           </Tooltip>
-          <Tooltip title="关闭">
+          <Tooltip title="إغلاق">
             <Button
               type="text"
               size="small"
               icon={<CloseOutlined />}
-              aria-label="关闭文件面板"
+              aria-label="إغلاق لوحة الملفات"
               onClick={closePanel}
             />
           </Tooltip>
@@ -190,14 +190,14 @@ export const LocalFileListPanel: React.FC = () => {
       <div className={styles.searchBar}>
         <Input
           placeholder={fileType === 'pipeline' ? '搜索 Pipeline 文件…' : '搜索 Interface 文件…'}
-          aria-label="搜索文件"
+          aria-label="بحث في الملفات"
           prefix={<SearchOutlined />}
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
           allowClear
         />
-        {fileType === 'interface' && <Tooltip title="新建 PI 文件">
-          <Button type="text" icon={<PlusOutlined />} aria-label="新建 PI 文件" disabled={!project} onClick={createPiFileDialog} />
+        {fileType === 'interface' && <Tooltip title="إنشاء ملف PI جديد">
+          <Button type="text" icon={<PlusOutlined />} aria-label="إنشاء ملف PI جديد" disabled={!project} onClick={createPiFileDialog} />
         </Tooltip>}
       </div>
 
@@ -206,11 +206,11 @@ export const LocalFileListPanel: React.FC = () => {
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
             description={
-              files.length === 0 ? "暂无文件，点击刷新加载" : "未找到匹配的文件"
+              files.length === 0 ? "لا توجد ملفات، انقر على التحديث للتحميل" : "لم يتم العثور على ملفات مطابقة"
             }
           />
         ) : (
-          <section aria-label="Pipeline 文件">
+          <section aria-label="ملفات Pipeline">
             {filteredFiles.map(file => <LocalFileRow key={file.file_path}
               name={file.file_name} relativePath={file.relative_path} path={file.file_path}
               badge={file.bundle_name} onOpen={() => handleOpenFile(file)}

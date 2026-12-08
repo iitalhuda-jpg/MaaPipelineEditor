@@ -49,12 +49,12 @@ const versionLinks = [
   {
     key: "stable",
     href: "https://mpe.codax.site/stable",
-    text: "稳定版",
+    text: "الإصدار المستقر",
   },
   {
     key: "preview",
     href: "https://kqcoxn.github.io/MaaPipelineEditor/",
-    text: "预览版",
+    text: "الإصدار التجريبي",
   },
   { key: "yamaape", href: "https://yamaape.codax.site", text: "YAMaaPE" },
 ];
@@ -85,7 +85,7 @@ const ConnectionButton: React.FC = () => {
   // 嵌入模式下显示 EmbedBridge，并说明本地服务能力边界
   if (isEmbed) {
     return (
-      <Tooltip title="EmbedBridge 嵌入模式">
+      <Tooltip title="وضع التضمين EmbedBridge">
         <Button
           type="primary"
           icon={<LinkOutlined />}
@@ -119,21 +119,21 @@ const ConnectionButton: React.FC = () => {
           icon: <LinkOutlined />,
           text: "MPE LocalBridge",
           type: "primary" as const,
-          tooltip: "点击断开本地服务连接",
+          tooltip: "انقر لفصل الاتصال بالخدمة المحلية",
         };
       case "connecting":
         return {
           icon: <LoadingOutlined />,
-          text: "连接服务中...",
+          text: "جاري الاتصال بالخدمة...",
           type: "default" as const,
-          tooltip: "正在连接本地服务",
+          tooltip: "جاري الاتصال بالخدمة المحلية",
         };
       case "disconnected":
         return {
           icon: <DisconnectOutlined />,
-          text: "未连接本地服务",
+          text: "غير متصل بالخدمة المحلية",
           type: "default" as const,
-          tooltip: "点击连接本地服务",
+          tooltip: "انقر للاتصال بالخدمة المحلية",
         };
     }
   };
@@ -173,7 +173,7 @@ function getDeviceDisplayName(deviceInfo: NonNullable<DeviceInfo>) {
   if ("class_name" in deviceInfo && deviceInfo.class_name) {
     return deviceInfo.class_name;
   }
-  return "未知设备";
+  return "جهاز غير معروف";
 }
 
 // 设备连接按钮
@@ -186,7 +186,7 @@ const DeviceConnectionButton: React.FC<{ onOpenPanel: () => void }> = ({
 
   // 获取设备名称
   const getDeviceName = () => {
-    if (!deviceInfo) return "未知设备";
+    if (!deviceInfo) return "جهاز غير معروف";
     const name = getDeviceDisplayName(deviceInfo);
     return name.length > 15 ? name.substring(0, 15) + "..." : name;
   };
@@ -198,7 +198,7 @@ const DeviceConnectionButton: React.FC<{ onOpenPanel: () => void }> = ({
     return (
       <Tooltip
         placement="bottom"
-        title={isConnecting ? "正在连接设备" : "点击管理设备连接"}
+        title={isConnecting ? "جاري الاتصال بالجهاز" : "انقر لإدارة اتصال الجهاز"}
       >
         <Button
           type={isConnecting ? "default" : "primary"}
@@ -222,14 +222,14 @@ const DeviceConnectionButton: React.FC<{ onOpenPanel: () => void }> = ({
             maxWidth: "140px",
           }}
         >
-          {isConnecting ? "连接设备中..." : getDeviceName()}
+          {isConnecting ? "جاري الاتصال بالجهاز..." : getDeviceName()}
         </Button>
       </Tooltip>
     );
   }
 
   return (
-    <Tooltip placement="bottom" title="设备连接配置">
+    <Tooltip placement="bottom" title="تكوين اتصال الجهاز">
       <Button
         type="default"
         size="small"
@@ -243,7 +243,7 @@ const DeviceConnectionButton: React.FC<{ onOpenPanel: () => void }> = ({
           maxWidth: "140px",
         }}
       >
-        连接设备
+        اتصال الجهاز
       </Button>
     </Tooltip>
   );
@@ -291,8 +291,8 @@ function Header() {
     <>
       {isNarrowScreen && (
         <Alert
-          title="页面宽度过窄"
-          description="当前页面宽度过小，可能影响使用体验，建议使用更大的屏幕或调整浏览器窗口大小。"
+          title="عرض الصفحة ضيق جدًا"
+          description="عرض الصفحة الحالي صغير جدًا، قد يؤثر على تجربة الاستخدام، يفضل استخدام شاشة أكبر أو تعديل حجم نافذة المتصفح."
           type="warning"
           closable
           banner
@@ -329,7 +329,7 @@ function Header() {
             <Tag variant="filled" color="purple">
               MFW v{globalConfig.mfwVersion}
             </Tag>
-            <WikiAnchor path="10.工作流面板/50.文件与视口.html" title="文件与视口" description="文件管理与视口操作" />
+            <WikiAnchor path="10.ورقة العمل/50.الملفات والعرض.html" title="الملفات والعرض" description="إدارة الملفات وعمليات العرض" />
           </div>
         </div>
         <div className={style.right}>
@@ -370,11 +370,11 @@ function Header() {
             {updateInfo && (
               <Tooltip
                 title={
-                  <span>
-                    发现新版本：{updateInfo.latestVersion}，点击前往下载
-                    <br />
-                    在线使用时可按 {getShortcut("refresh").label} 快捷刷新页面缓存以更新
-                  </span>
+                    <span>
+                      تم اكتشاف إصدار جديد: {updateInfo.latestVersion}، انقر للتحميل
+                      <br />
+                      عند الاستخدام عبر الإنترنت، يمكن الضغط على {getShortcut("refresh").label} لتحديث ذاكرة التخزين المؤقت للصفحة
+                    </span>
                 }
               >
                 <Tag
@@ -387,7 +387,7 @@ function Header() {
                     );
                   }}
                 >
-                  新版本可用
+                  إصدار جديد متاح
                 </Tag>
               </Tooltip>
             )}
@@ -395,7 +395,7 @@ function Header() {
           <div className={style.theme}>
             <Tooltip
               placement="bottom"
-              title={isDark ? "切换到亮色模式" : "切换到暗色模式"}
+              title={isDark ? "التبديل إلى وضع الضوء" : "التبديل إلى وضع الظلام"}
             >
               <Button
                 type="text"
@@ -403,12 +403,12 @@ function Header() {
                 icon={isDark ? <MoonOutlined /> : <SunOutlined />}
                 onClick={toggleTheme}
                 className={style.themeButton}
-                aria-label={isDark ? "切换到亮色模式" : "切换到暗色模式"}
+                aria-label={isDark ? "التبديل إلى وضع الضوء" : "التبديل إلى وضع الظلام"}
               />
             </Tooltip>
           </div>
           <div className={style.links}>
-            <Tooltip placement="bottom" title="Pipeline协议">
+            <Tooltip placement="bottom" title="بروتوكول Pipeline">
               <img
                 className="icon-interactive"
                 style={{ width: 29 }}
@@ -420,7 +420,7 @@ function Header() {
                 }}
               />
             </Tooltip>
-            <Tooltip placement="bottom" title="更新日志">
+            <Tooltip placement="bottom" title="سجل التحديثات">
               <IconFont
                 className="icon-interactive"
                 name="icon-gengxinrizhi"

@@ -114,7 +114,7 @@ export const OCRModal = memo(
           const tempCanvas = document.createElement("canvas");
           const tempCtx = tempCanvas.getContext("2d");
           if (!tempCtx || !imageRef.current) {
-            throw new Error("无法创建画布");
+            throw new Error("تعذر إنشاء اللوحة");
           }
 
           tempCanvas.width = Math.round(roi.width);
@@ -257,7 +257,7 @@ export const OCRModal = memo(
         } catch (error) {
           message.error(
             `前端OCR识别失败: ${
-              error instanceof Error ? error.message : "未知错误"
+              error instanceof Error ? error.message : "خطأ غير معروف"
             }`,
           );
           setOcrSuccess(false);
@@ -272,7 +272,7 @@ export const OCRModal = memo(
     const requestNativeOCR = useCallback(
       (roi: Rectangle) => {
         if (!screenshot) {
-          message.warning("请先截图或上传底图");
+          message.warning("يرجى التقاط لقطة شاشة أو رفع صورة خلفية أولًا");
           return;
         }
         if (isOCRing) {
@@ -327,30 +327,30 @@ export const OCRModal = memo(
           }
         } else if (data.error) {
           // 构建详细的错误提示
-          let errorTitle = "OCR 识别失败";
+          let errorTitle = "فشل التعرف بـ OCR";
           let errorContent: React.ReactNode = data.error;
 
           // 处理特定的错误码
           if (data.code === "MFW_OCR_RESOURCE_NOT_CONFIGURED") {
             errorContent =
-              "OCR 资源路径未配置，请运行 'mpelb config set-resource' 并按提示输入后重启服务";
+              "مسار موارد OCR غير مضبوط، يرجى تشغيل 'mpelb config set-resource' واتباع التعليمات ثم إعادة تشغيل الخدمة";
           } else if (
             (data.code === "MFW_RESOURCE_LOAD_FAILED" ||
               data.code === "MFW_TASK_SUBMIT_FAILED") &&
             data.detail
           ) {
             // 资源加载失败或任务提交失败，展示详细信息
-            const reason = data.detail.reason || "未知原因";
+            const reason = data.detail.reason || "سبب غير معروف";
             const resourceDir = data.detail.resource_dir || "";
             const suggestions: string[] = data.detail.suggestions || [];
 
-            errorTitle = "OCR 资源加载失败";
+            errorTitle = "فشل تحميل موارد OCR";
             let content = `原因: ${reason}`;
             if (resourceDir) {
               content += `\n\n资源目录:\n${resourceDir}`;
             }
             if (suggestions.length > 0) {
-              content += "\n\n排查建议:";
+              content += "\n\nاقتراحات للتشخيص:";
               suggestions.forEach((s) => {
                 content += `\n• ${s}`;
               });
@@ -571,7 +571,7 @@ export const OCRModal = memo(
     // 确定回填
     const handleConfirm = useCallback(() => {
       if (!ocrText) {
-        message.warning("请先框选区域进行识别");
+        message.warning("يرجى تحديد المنطقة أولًا للتعرف");
         return;
       }
 
@@ -591,7 +591,7 @@ export const OCRModal = memo(
     // 确定回填并同时填充 ROI
     const handleConfirmWithROI = useCallback(() => {
       if (!ocrText) {
-        message.warning("请先框选区域进行识别");
+        message.warning("يرجى تحديد المنطقة أولًا للتعرف");
         return;
       }
 
@@ -710,9 +710,9 @@ export const OCRModal = memo(
       <ScreenshotModalBase
         open={open}
         onClose={onClose}
-        title="OCR 文字识别预览"
+        title="معاينة التعرف على النص OCR"
         width={900}
-        confirmText="填充文本"
+        confirmText="ملء النص"
         confirmDisabled={!ocrText}
         onConfirm={handleConfirm}
         extraButtons={
@@ -774,9 +774,9 @@ export const OCRModal = memo(
                     <div style={{ fontWeight: 500, marginBottom: 4 }}>
                       前端OCR（Tesseract.js）
                     </div>
-                    <div>• 基于当前已截取的图片识别</div>
-                    <div>• 支持100+多语言混合识别</div>
-                    <div>• 速度较快（初次需要加载模型）</div>
+                    <div>• التعرف على الصورة الملتقطة حاليًا</div>
+                    <div>• يدعم أكثر من 100 لغة بشكل مختلط</div>
+                    <div>• سرعة جيدة (يتطلب تحميل النموذج في المرة الأولى)</div>
                     <div style={{ color: "#52c41a", marginTop: 4 }}>
                       ✓ 无需额外配置资源位置
                     </div>
@@ -799,9 +799,9 @@ export const OCRModal = memo(
                     <div style={{ fontWeight: 500, marginBottom: 4 }}>
                       原生OCR（MaaFramework）
                     </div>
-                    <div>• 使用本地 OCR 模型识别</div>
-                    <div>• 基于当前固定底图识别，所见即所得</div>
-                    <div>• 速度较慢，无后处理</div>
+                    <div>• التعرف باستخدام نموذج OCR المحلي</div>
+                    <div>• التعرف على الخلفية الثابتة الحالية، ما تراه هو ما تحصل عليه</div>
+                    <div>• بطيء، دون معالجة لاحقة</div>
                   </div>
                 }
               >
@@ -850,8 +850,8 @@ export const OCRModal = memo(
                     <div style={{ fontWeight: 500, marginBottom: 4 }}>
                       负数坐标说明 (v5.6+)
                     </div>
-                    <div>• x 负数：从右边缘计算</div>
-                    <div>• y 负数：从下边缘计算</div>
+                    <div>• x السالبة: تُحسب من الحافة اليمنى</div>
+                    <div>• y السالبة: تُحسب من الحافة السفلية</div>
                     <div>• w/h 为 0：延伸至边缘</div>
                     <div>• w/h 负数：取绝对值， 作为右下角</div>
                   </div>
@@ -884,7 +884,7 @@ export const OCRModal = memo(
                   style={{ width: 80 }}
                   disabled={!screenshot}
                 />
-                <Tooltip title="负数从右边缘计算">
+                <Tooltip title="السالبة تُحسب من الحافة اليمنى">
                   <span
                     style={{
                       fontSize: 10,
@@ -892,7 +892,7 @@ export const OCRModal = memo(
                         rectangle && rectangle.x < 0 ? "#faad14" : "#bfbfbf",
                     }}
                   >
-                    {rectangle && rectangle.x < 0 ? "←右" : ""}
+                    {rectangle && rectangle.x < 0 ? "←يمين" : ""}
                   </span>
                 </Tooltip>
                 <span
@@ -915,7 +915,7 @@ export const OCRModal = memo(
                   style={{ width: 80 }}
                   disabled={!screenshot}
                 />
-                <Tooltip title="负数从下边缘计算">
+                <Tooltip title="السالبة تُحسب من الحافة السفلية">
                   <span
                     style={{
                       fontSize: 10,
@@ -923,7 +923,7 @@ export const OCRModal = memo(
                         rectangle && rectangle.y < 0 ? "#faad14" : "#bfbfbf",
                     }}
                   >
-                    {rectangle && rectangle.y < 0 ? "↑下" : ""}
+                    {rectangle && rectangle.y < 0 ? "↑أسفل" : ""}
                   </span>
                 </Tooltip>
               </Space>
@@ -948,7 +948,7 @@ export const OCRModal = memo(
                   style={{ width: 80 }}
                   disabled={!screenshot}
                 />
-                <Tooltip title="0 表示延伸至右边缘，负数取绝对值并将 作为右下角">
+                <Tooltip title="0 تعني الامتداد حتى الحافة اليمنى، والسالبة تُؤخذ قيمتها المطلقة وتُعتبر الزاوية اليمنى السفلية">
                   <span
                     style={{
                       fontSize: 10,
@@ -959,7 +959,7 @@ export const OCRModal = memo(
                     }}
                   >
                     {rectangle && rectangle.width === 0
-                      ? "→边"
+                      ? "→حافة"
                       : rectangle && rectangle.width < 0
                         ? "←→"
                         : ""}
@@ -985,7 +985,7 @@ export const OCRModal = memo(
                   style={{ width: 80 }}
                   disabled={!screenshot}
                 />
-                <Tooltip title="0 表示延伸至下边缘，负数取绝对值并将 作为右下角">
+                <Tooltip title="0 تعني الامتداد حتى الحافة السفلية، والسالبة تُؤخذ قيمتها المطلقة وتُعتبر الزاوية اليمنى السفلية">
                   <span
                     style={{
                       fontSize: 10,
@@ -996,7 +996,7 @@ export const OCRModal = memo(
                     }}
                   >
                     {rectangle && rectangle.height === 0
-                      ? "↓边"
+                      ? "↓حافة"
                       : rectangle && rectangle.height < 0
                         ? "↑↓"
                         : ""}
@@ -1041,7 +1041,7 @@ export const OCRModal = memo(
                                 marginBottom: 4,
                               }}
                             >
-                              <span style={{ color: "#1890ff" }}>左上: </span>[
+                              <span style={{ color: "#1890ff" }}>أعلى يسار: </span>[
                               {resolved.split.topLeft.x},{" "}
                               {resolved.split.topLeft.y},{" "}
                               {resolved.split.topLeft.width},{" "}
@@ -1050,7 +1050,7 @@ export const OCRModal = memo(
                           )}
                           {resolved.split.bottomRight && (
                             <div style={{ fontSize: 12, color: "#262626" }}>
-                              <span style={{ color: "#1890ff" }}>右下: </span>[
+                              <span style={{ color: "#1890ff" }}>أسفل يمين: </span>[
                               {resolved.split.bottomRight.x},{" "}
                               {resolved.split.bottomRight.y},{" "}
                               {resolved.split.bottomRight.width},{" "}
@@ -1104,7 +1104,7 @@ export const OCRModal = memo(
                     识别中...
                     {isLoadingModel &&
                       ocrMode === "frontend" &&
-                      "（首次加载模型中）"}
+                      "(جارٍ تحميل النموذج لأول مرة)"}
                   </span>
                 )}
                 {!isOCRing && ocrSuccess === true && (
@@ -1136,7 +1136,7 @@ export const OCRModal = memo(
                 setOcrText(e.target.value);
                 if (ocrSuccess !== null) setOcrSuccess(null);
               }}
-              placeholder="在截图上框选区域后，系统将自动识别文字"
+              placeholder="بعد تحديد المنطقة على لقطة الشاشة، سيتعرف النظام على النص تلقائيًا"
               rows={4}
               style={{ resize: "none" }}
               disabled={isOCRing}

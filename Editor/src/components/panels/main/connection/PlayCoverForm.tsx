@@ -34,10 +34,10 @@ export const PlayCoverForm = memo(
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <AppleOutlined style={{ color: "#1890ff", fontSize: 20 }} />
           <div>
-            <Text strong>PlayCover 连接</Text>
+            <Text strong>اتصال PlayCover</Text>
             <br />
             <Text type="secondary" style={{ fontSize: 12 }}>
-              连接 macOS 上运行的 iOS 应用
+              الاتصال بتطبيقات iOS التي تعمل على macOS
             </Text>
           </div>
         </div>
@@ -48,13 +48,13 @@ export const PlayCoverForm = memo(
           type="secondary"
           style={{ fontSize: 12, marginBottom: 6, display: "block" }}
         >
-          PlayCover 地址 <span style={{ color: "#ff4d4f" }}>*</span>
+          عنوان PlayCover <span style={{ color: "#ff4d4f" }}>*</span>
         </Text>
         <input
           type="text"
           value={address}
           onChange={(e) => onAddressChange(e.target.value)}
-          placeholder="例如: 127.0.0.1:1234"
+          placeholder="مثال: 127.0.0.1:1234"
           style={{
             width: "100%",
             padding: "8px 12px",
@@ -71,13 +71,13 @@ export const PlayCoverForm = memo(
           type="secondary"
           style={{ fontSize: 12, marginBottom: 6, display: "block" }}
         >
-          设备 UUID <span style={{ color: "#ff4d4f" }}>*</span>
+          UUID الجهاز <span style={{ color: "#ff4d4f" }}>*</span>
         </Text>
         <input
           type="text"
           value={uuid}
           onChange={(e) => onUuidChange(e.target.value)}
-          placeholder="例如: 12345678-1234-1234-1234-123456789abc"
+          placeholder="مثال: 12345678-1234-1234-1234-123456789abc"
           style={{
             width: "100%",
             padding: "8px 12px",
@@ -94,13 +94,13 @@ export const PlayCoverForm = memo(
           type="secondary"
           style={{ fontSize: 12, marginBottom: 6, display: "block" }}
         >
-          设备名称 (可选)
+          اسم الجهاز (اختياري)
         </Text>
         <input
           type="text"
           value={name}
           onChange={(e) => onNameChange(e.target.value)}
-          placeholder="自定义设备名称"
+          placeholder="اسم جهاز مخصص"
           style={{
             width: "100%",
             padding: "8px 12px",

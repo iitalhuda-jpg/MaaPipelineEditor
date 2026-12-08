@@ -9,7 +9,7 @@ export const MfwJsonEditor = memo((props: EditorProps) => {
   return (
     <LazyFeature
       loader={loadMonacoEditor}
-      loadingLabel="正在加载 JSON 编辑器功能包"
+      loadingLabel="يتم تحميل حزمة ميزة محرر JSON"
       componentProps={props}
       mode="inline"
     />

@@ -23,7 +23,7 @@ describe('PI source editing', () => {
     expect(reordered).toContain('{"name":"B" /*b*/},{"name":"A" /*a*/}');
   });
   it('retains invalid drafts and reports an actionable syntax location', () => {
-    expect(readJson('{\n "task": [').error).toMatch(/第 2 行/);
+    expect(readJson('{\n "task": [').error).toMatch(/السطر 2/);
     expect(() => editJson('{bad', '/name', 'A')).toThrow();
   });
 });

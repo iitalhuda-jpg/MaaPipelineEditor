@@ -154,7 +154,7 @@ export const useEmbedStore = create<EmbedState>()(
           saveOperation: {
             status: "error",
             requestId: null,
-            error: error ?? "宿主保存失败",
+            error: error ?? "فشل حفظ المضيف",
           },
         });
         return;
@@ -189,7 +189,7 @@ export const useEmbedStore = create<EmbedState>()(
           : {
               status: "error",
               requestId: null,
-              error: error ?? "从宿主同步失败",
+              error: error ?? "فشل المزامنة من المضيف",
             },
       });
     },

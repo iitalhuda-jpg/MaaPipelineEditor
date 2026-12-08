@@ -325,7 +325,7 @@ function MainFlow() {
         if (blocked.length > 0) {
           sendToParent("mpe:error", {
             code: "capability_denied",
-            message: "当前为只读模式，禁止修改节点",
+            message: "الوضع للقراءة فقط،يمنع تعديل العقد",
           });
           // 仅允许 select 类型变更通过
           const allowed = changes.filter((c) => c.type === "select");
@@ -346,7 +346,7 @@ function MainFlow() {
         if (blocked.length > 0) {
           sendToParent("mpe:error", {
             code: "capability_denied",
-            message: "当前为只读模式，禁止修改边",
+            message: "الوضع للقراءة فقط،يمنع تعديل الحواف",
           });
           const allowed = changes.filter((c) => c.type === "select");
           if (allowed.length > 0) updateEdges(allowed);
@@ -362,7 +362,7 @@ function MainFlow() {
       if (readOnly) {
         sendToParent("mpe:error", {
           code: "capability_denied",
-          message: "当前为只读模式，禁止添加连接",
+            message: "الوضع للقراءة فقط،يمنع إضافة اتصال",
         });
         return;
       }

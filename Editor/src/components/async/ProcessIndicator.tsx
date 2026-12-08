@@ -19,7 +19,7 @@ interface ProcessIndicatorProps {
 
 export function ProcessIndicator({
   label,
-  detail = "正在准备所需资源",
+  detail = "يتم تحضير الموارد المطلوبة",
   progress,
   mode = "fullscreen",
   error = false,
@@ -51,10 +51,10 @@ export function ProcessIndicator({
             <div className={style.errorAction}>
               <Button
                 icon={<ReloadOutlined />}
-                aria-label="重试加载"
+                aria-label="إعادة تحميل"
                 onClick={onRetry}
               >
-                重试加载
+                إعادة تحميل
               </Button>
             </div>
           </>
@@ -82,7 +82,7 @@ export function ProcessIndicator({
                 <div className={style.meta}>
                   <span className={style.activity}>
                     <i />
-                    处理中
+                    جاري المعالجة
                   </span>
                   <span>{Math.round(normalizedProgress)}%</span>
                 </div>

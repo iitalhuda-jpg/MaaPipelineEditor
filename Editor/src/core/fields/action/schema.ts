@@ -9,7 +9,7 @@ export const actionFieldSchema: Record<string, FieldType> = {
     key: "auto_up",
     type: FieldTypeEnum.Bool,
     default: false,
-    desc: "任务停止、正常结束或控制器销毁时，自动抬起仍按住的触点或按键。可选，默认 false；仅用于 TouchDown / KeyDown。已执行对应 TouchUp / KeyUp 的输入不会重复抬起。",
+    desc: "عند إيقاف المهمة أو إنهائها بشكل طبيعي أو تدمير وحدة التحكم، يتم رفع أي نقطة لمس أو مفتاح مضغوط تلقائيًا. اختياري، الافتراضي false؛ يُستخدم فقط لـ TouchDown / KeyDown. المدخلات التي تم تنفيذ TouchUp / KeyUp المقابل لها لن تُرفع مجددًا.",
   },
   // 点击相关
   clickTarget: {
@@ -21,13 +21,13 @@ export const actionFieldSchema: Record<string, FieldType> = {
       FieldTypeEnum.String,
     ],
     default: [0, 0, 0, 0],
-    desc: "点击目标的位置。可选，默认 true 。true: 目标为本节点中刚刚识别到的位置（即自身）。string: 填写节点名，目标为之前执行过的某节点识别到的位置。array<int, 2>: 固定坐标点 [x, y]。array<int, 4>: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。",
+    desc: "موقع الهدف للنقر. اختياري، الافتراضي true. true: الهدف هو الموقع الذي تم التعرف عليه حديثًا في العقدة الحالية (أي نفسها). string: املأ اسم العقدة، الهدف هو الموقع الذي تم التعرف عليه في عقدة سابقة تم تنفيذها. array<int, 2>: نقطة إحداثية ثابتة [x, y]. array<int, 4>: منطقة إحداثية ثابتة [x, y, w, h]، سيتم اختيار نقطة عشوائية داخل المستطيل (كلما اقترب من المركز كانت الاحتمالية أعلى، وعلى الحواف الاحتمالية أقل)، إذا أردت الشاشة الكاملة اضبطه على [0, 0, 0, 0].",
   },
   targetOffset: {
     key: "target_offset",
     type: [FieldTypeEnum.XYWH, FieldTypeEnum.IntPair],
     default: [0, 0, 0, 0],
-    desc: "在 target 的基础上额外移动再作为点击目标，四个值分别相加。可选，默认 [0, 0, 0, 0] 。",
+    desc: "في أساس الهدف، انتقال إضافي ثم作为 هدف للنقر، القيم الأربعة تُجمع بشكل منفصل. اختياري، الافتراضي [0, 0, 0, 0].",
   },
 
   // 长按相关
@@ -40,7 +40,7 @@ export const actionFieldSchema: Record<string, FieldType> = {
       FieldTypeEnum.String,
     ],
     default: [0, 0, 0, 0],
-    desc: "长按目标的位置。可选，默认 true 。true: 目标为本节点中刚刚识别到的位置（即自身）。string: 填写节点名，目标为之前执行过的某节点识别到的位置。array<int, 2>: 固定坐标点 [x, y]。array<int, 4>: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。",
+    desc: "موقع الهدف للضغط المطول. اختياري، الافتراضي true. true: الهدف هو الموقع الذي تم التعرف عليه حديثًا في العقدة الحالية (أي نفسها). string: املأ اسم العقدة، الهدف هو الموقع الذي تم التعرف عليه في عقدة سابقة تم تنفيذها. array<int, 2>: نقطة إحداثية ثابتة [x, y]. array<int, 4>: منطقة إحداثية ثابتة [x, y, w, h]، سيتم اختيار نقطة عشوائية داخل المستطيل (كلما اقترب من المركز كانت الاحتمالية أعلى، وعلى الحواف الاحتمالية أقل)، إذا أردت الشاشة الكاملة اضبطه على [0, 0, 0, 0].",
   },
   longPressDuration: {
     key: "duration",
@@ -48,7 +48,7 @@ export const actionFieldSchema: Record<string, FieldType> = {
     type: FieldTypeEnum.Int,
     default: 1000,
     step: 100,
-    desc: "长按持续时间，单位毫秒。可选，默认 1000 。",
+    desc: "مدة الضغط المطول، بالمللي ثانية. اختياري، الافتراضي 1000.",
   },
 
   // 滑动相关
@@ -61,13 +61,13 @@ export const actionFieldSchema: Record<string, FieldType> = {
       FieldTypeEnum.String,
     ],
     default: [0, 0, 0, 0],
-    desc: "滑动起点。可选，默认 true 。true: 目标为本节点中刚刚识别到的位置（即自身）。string: 填写节点名，目标为之前执行过的某节点识别到的位置。array<int, 2>: 固定坐标点 [x, y]。array<int, 4>: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。",
+    desc: "نقطة البدء للسحب. اختياري، الافتراضي true. true: الهدف هو الموقع الذي تم التعرف عليه حديثًا في العقدة الحالية (أي نفسها). string: املأ اسم العقدة، الهدف هو الموقع الذي تم التعرف عليه في عقدة سابقة تم تنفيذها. array<int, 2>: نقطة إحداثية ثابتة [x, y]. array<int, 4>: منطقة إحداثية ثابتة [x, y, w, h]، سيتم اختيار نقطة عشوائية داخل المستطيل (كلما اقترب من المركز كانت الاحتمالية أعلى، وعلى الحواف الاحتمالية أقل)، إذا أردت الشاشة الكاملة اضبطه على [0, 0, 0, 0].",
   },
   beginOffset: {
     key: "begin_offset",
     type: FieldTypeEnum.XYWH,
     default: [0, 0, 0, 0],
-    desc: "在 begin 的基础上额外移动再作为起点，四个值分别相加。可选，默认 [0, 0, 0, 0] 。",
+    desc: "في أساس نقطة البدء، انتقال إضافي ثم作为 نقطة البدء، القيم الأربعة تُجمع بشكل منفصل. اختياري، الافتراضي [0, 0, 0, 0].",
   },
   end: {
     key: "end",
@@ -79,13 +79,13 @@ export const actionFieldSchema: Record<string, FieldType> = {
       FieldTypeEnum.String,
     ],
     default: [[0, 0, 0, 0]],
-    desc: "滑动终点。可选，默认 true 。true: 目标为本节点中刚刚识别到的位置（即自身）。string: 填写节点名，目标为之前执行过的某节点识别到的位置。array<int, 2>: 固定坐标点 [x, y]。array<int, 4>: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。v4.5.x 版本新增支持 list，可用于添加滑动途径点！相较多次 swipe 的区别是多个 end 之间不会抬手，即一次折线滑动。",
+    desc: "نقطة النهاية للسحب. اختياري، الافتراضي true. true: الهدف هو الموقع الذي تم التعرف عليه حديثًا في العقدة الحالية (أي نفسها). string: املأ اسم العقدة، الهدف هو الموقع الذي تم التعرف عليه في عقدة سابقة تم تنفيذها. array<int, 2>: نقطة إحداثية ثابتة [x, y]. array<int, 4>: منطقة إحداثية ثابتة [x, y, w, h]، سيتم اختيار نقطة عشوائية داخل المستطيل (كلما اقترب من المركز كانت الاحتمالية أعلى، وعلى الحواف الاحتمالية أقل)، إذا أردت الشاشة الكاملة اضبطه على [0, 0, 0, 0]. v4.5.x يدعم الآن القائمة، يمكن استخدامها لإضافة نقاط وسيطة للسحب! الفرق عن عدة swipes هو أنه لن يتم رفع اليد بين نقاط النهاية المتعددة، أي سحب متقطع مرة واحدة.",
   },
   endOffset: {
     key: "end_offset",
     type: [FieldTypeEnum.XYWHList, FieldTypeEnum.XYWH],
     default: [[0, 0, 0, 0]],
-    desc: "在 end 的基础上额外移动再作为起点，四个值分别相加。可选，默认 [0, 0, 0, 0] 。",
+    desc: "في أساس نقطة النهاية، انتقال إضافي ثم作为 نقطة البداية، القيم الأربعة تُجمع بشكل منفصل. اختياري، الافتراضي [0, 0, 0, 0].",
   },
   swipeDuration: {
     key: "duration",
@@ -93,7 +93,7 @@ export const actionFieldSchema: Record<string, FieldType> = {
     type: [FieldTypeEnum.IntList, FieldTypeEnum.Int],
     default: [1000],
     step: 100,
-    desc: "滑动持续时间，单位毫秒。可选，默认 200 。",
+    desc: "مدة السحب، بالمللي ثانية. اختياري، الافتراضي 200.",
   },
   endHold: {
     key: "end_hold",
@@ -101,13 +101,13 @@ export const actionFieldSchema: Record<string, FieldType> = {
     type: [FieldTypeEnum.IntList, FieldTypeEnum.Int],
     default: [200],
     step: 100,
-    desc: "滑动到终点后，额外等待一定时间再抬起，单位 ms。可选，默认 0。",
+    desc: "بعد السحب إلى نقطة النهاية، انتظر وقتًا إضافيًا قبل الرفع، بالمللي ثانية. اختياري، الافتراضي 0.",
   },
   onlyHover: {
     key: "only_hover",
     type: FieldTypeEnum.Bool,
     default: true,
-    desc: "仅鼠标悬停移动，无按下/抬起动作。可选，默认 false。",
+    desc: "حرك الماوس فقط بدون ضغط/رفع. اختياري، الافتراضي false.",
   },
   scrollTarget: {
     key: "target",
@@ -118,32 +118,32 @@ export const actionFieldSchema: Record<string, FieldType> = {
       FieldTypeEnum.String,
     ],
     default: [0, 0, 0, 0],
-    desc: "滚动目标的位置，鼠标会先移动到该位置再进行滚动。可选，默认 true 。 true: 目标为本节点中刚刚识别到的位置（即自身）。 string: 填写节点名，目标为之前执行过的某节点识别到的位置。也支持 [Anchor]锚点名 格式引用锚点对应的节点 💡 v5.9。若引用的前置节点或锚点识别结果为空，则视为动作失败。 array<int, 2>: 固定坐标点 [x, y]。 array<int, 4>: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。",
+    desc: "موقع هدف التمرير، سيتحرك الماوس إلى هذا الموقع أولًا ثم يتم التمرير. اختياري، الافتراضي true. true: الهدف هو الموقع الذي تم التعرف عليه حديثًا في العقدة الحالية (أي نفسها). string: املأ اسم العقدة، الهدف هو الموقع الذي تم التعرف عليه في عقدة سابقة تم تنفيذها. كما يدعم [Anchor] صيغة اسم نقطة الربط للإشارة إلى العقدة المقابلة لنقطة الربط 💡 v5.9. إذا كانت نتيجة التعرف للعقدة السابقة أو نقطة الربط المشار إليها فارغة،则 يتم اعتباره فشل في الإجراء. array<int, 2>: نقطة إحداثية ثابتة [x, y]. array<int, 4>: منطقة إحداثية ثابتة [x, y, w, h]، سيتم اختيار نقطة عشوائية داخل المستطيل (كلما اقترب من المركز كانت الاحتمالية أعلى، وعلى الحواف الاحتمالية أقل)، إذا أردت الشاشة الكاملة اضبطه على [0, 0, 0, 0].",
   },
   scrollTargetOffset: {
     key: "target_offset",
     type: [FieldTypeEnum.XYWH, FieldTypeEnum.IntPair],
     default: [0, 0, 0, 0],
-    desc: "在 target 的基础上额外移动再作为滚动目标，四个值分别相加。可选，默认 [0, 0, 0, 0] 。",
+    desc: "في أساس الهدف، انتقال إضافي ثم作为 هدف التمرير، القيم الأربعة تُجمع بشكل منفصل. اختياري، الافتراضي [0, 0, 0, 0].",
   },
   dx: {
     key: "dx",
     type: FieldTypeEnum.Int,
     default: 0,
-    desc: "水平滚动距离，正值向右滚动，负值向左滚动。可选，默认 0 。",
+    desc: "مسافة التمرير الأفقي، الموجب verso اليمين، السالب verso اليسار. اختياري، الافتراضي 0.",
   },
   dy: {
     key: "dy",
     type: FieldTypeEnum.Int,
     default: 0,
-    desc: "垂直滚动距离，正值向上滚动，负值向下滚动。可选，默认 0 。",
+    desc: "مسافة التمرير الرأسي، الموجب verso الأعلى، السالب verso الأسفل. اختياري، الافتراضي 0.",
   },
   swipes: {
     key: "swipes",
     type: FieldTypeEnum.ObjectList,
     required: true,
     default: [{}],
-    desc: "多个滑动的数组。必选。swipes: list<object,> 多个滑动的数组。必选。 数组元素顺序没有影响，只基于 starting 确定顺序。 starting: uint 滑动起始时间，单位毫秒。可选，默认 0 。 MultiSwipe 额外字段，该滑动会在本 action 中第 starting 毫秒才开始。 begin: true | string | array<int, 2> | array<int, 4> 滑动起点。可选，默认 true 。值同 swipe-end。 begin_offset: array<int, 4> 在 begin 的基础上额外移动再作为起点，四个值分别相加。可选，默认 [0, 0, 0, 0] 。 end: true | string | array<int, 2> | array<int, 4> | list<true | string | array<int, 2> | array<int, 4>> 滑动终点。可选，默认 true 。值同 swipe-end。 💡 v4.5.x 版本新增支持 list，可用于添加滑动途径点！相较多次 swipe 的区别是多个 end 之间不会抬手，即一次折线滑动。 end_offset: array<int, 4> | list<array<int, 4>> 在 end 的基础上额外移动再作为终点，四个值分别相加。可选，默认 [0, 0, 0, 0] 。 duration: uint | list<uint,> 滑动持续时间，单位毫秒。可选，默认 200 。 end_hold: uint | list<uint,> 滑动到终点后，额外等待一定时间再抬起，单位 ms。可选，默认 0。 only_hover: bool 仅鼠标悬停移动，无按下/抬起动作。可选，默认 false。 contact: uint 触点编号，用于区分不同的触控点。可选，默认 0 。 Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）；iOS 真机支持 0..4 五个触点。Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2） 注意：在 MultiSwipe 中，如果 contact 为 0，将使用该滑动在数组中的索引作为触点编号。",
+    desc: "مجموعة من عدة إجراءات سحب. إلزامي. swipes: list<object,> مجموعة من عدة إجراءات سحب. إلزامي. ترتيب عناصر المصفوفة لا يؤثر، الترتيب يعتمد فقط على starting. starting: uint وقت بدء السحب، بالمللي ثانية. اختياري، الافتراضي 0. حقل إضافي لـ MultiSwipe، يبدأ هذا السحب في الملي ثانية starting من الإجراء. begin: true | string | array<int, 2> | array<int, 4> نقطة بداية السحب. اختياري، الافتراضي true. القيمة same as swipe-end. begin_offset: array<int, 4> في أساس نقطة البداية، انتقال إضافي ثم作为 نقطة البداية، القيم الأربعة تُجمع بشكل منفصل. اختياري، الافتراضي [0, 0, 0, 0]. end: true | string | array<int, 2> | array<int, 4> | list<true | string | array<int, 2> | array<int, 4>> نقطة نهاية السحب. اختياري، الافتراضي true. القيمة same as swipe-end. 💡 v4.5.x يدعم الآن القائمة، يمكن استخدامها لإضافة نقاط وسيطة للسحب! الفرق عن عدة swipes هو أنه لن يتم رفع اليد بين نقاط النهاية المتعددة، أي سحب متقطع مرة واحدة. end_offset: array<int, 4> | list<array<int, 4>> في أساس نقطة النهاية، انتقال إضافي ثم作为 نقطة النهاية، القيم الأربعة تُجمع بشكل منفصل. اختياري، الافتراضي [0, 0, 0, 0]. duration: uint | list<uint,> مدة السحب، بالمللي ثانية. اختياري، الافتراضي 200. end_hold: uint | list<uint,> بعد السحب إلى نقطة النهاية، انتظر وقتًا إضافيًا قبل الرفع، بالمللي ثانية. اختياري، الافتراضي 0. only_hover: boolحرك الماوس فقط بدون ضغط/رفع. اختياري، الافتراضي false. contact: uint رقم نقطة اللمس، يُستخدم لتمييز نقاط اللمس المختلفة. اختياري، الافتراضي 0. وحدة تحكم ADB:表示 رقم الإصبع (0 للإصبع الأول، 1 للإصبع الثاني، وما إلى ذلك); iOS真机 يدعم 0..4 خمس نقاط لمس. وحدة تحكم Win32:表示 رقم زر الماوس (0 للزر الأيسر، 1 للزر الأيمن، 2 للزر الأوسط، 3 لـ XBUTTON1، 4 لـ XBUTTON2) ملاحظة: في MultiSwipe، إذا كان contact 0، سيتم استخدام فهرس هذا السحب في المصفوفة كرقم نقطة اللمس.",
   },
 
   // 触控相关
@@ -152,7 +152,7 @@ export const actionFieldSchema: Record<string, FieldType> = {
     type: FieldTypeEnum.Int,
     default: [1],
     step: 1,
-    desc: "触点编号，用于区分不同的触控点。可选，默认 0 。Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）；iOS 真机支持 0..4 五个触点。Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2）",
+    desc: "رقم نقطة اللمس، يُستخدم لتمييز نقاط اللمس المختلفة. اختياري، الافتراضي 0. وحدة تحكم ADB:表示 رقم الإصبع (0 للإصبع الأول، 1 للإصبع الثاني، وما إلى ذلك); iOS真机 يدعم 0..4 خمس نقاط لمس. وحدة تحكم Win32:表示 رقم زر الماوس (0 للزر الأيسر، 1 للزر الأيمن، 2 للزر الأوسط، 3 لـ XBUTTON1، 4 لـ XBUTTON2)",
   },
   touchTarget: {
     key: "target",
@@ -163,14 +163,14 @@ export const actionFieldSchema: Record<string, FieldType> = {
       FieldTypeEnum.String,
     ],
     default: [0, 0, 0, 0],
-    desc: "触控目标的位置。可选，默认 true。true: 目标为本节点中刚刚识别到的位置（即自身）。string: 填写节点名，目标为之前执行过的某节点识别到的位置。array<int, 2>: 固定坐标点 [x, y]。array<int, 4>: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。",
+    desc: "موقع هدف اللمس. اختياري، الافتراضي true. true: الهدف هو الموقع الذي تم التعرف عليه حديثًا في العقدة الحالية (أي نفسها). string: املأ اسم العقدة، الهدف هو الموقع الذي تم التعرف عليه في عقدة سابقة تم تنفيذها. array<int, 2>: نقطة إحداثية ثابتة [x, y]. array<int, 4>: منطقة إحداثية ثابتة [x, y, w, h]، سيتم اختيار نقطة عشوائية داخل المستطيل (كلما اقترب من المركز كانت الاحتمالية أعلى، وعلى الحواف الاحتمالية أقل)، إذا أردت الشاشة الكاملة اضبطه على [0, 0, 0, 0].",
   },
   pressure: {
     key: "pressure",
     type: FieldTypeEnum.Int,
     default: [1],
     step: 1,
-    desc: "触控压力，范围取决于控制器实现。可选，默认 0。iOS 控制器不支持压力，此值不影响注入结果。",
+    desc: "ضغط اللمس، النطاق يعتمد على تنفيذ وحدة التحكم. اختياري، الافتراضي 0. وحدة التحكم iOS لا تدعم الضغط، هذه القيمة لا تؤثر على نتيجة الحقن.",
   },
 
   // 按键相关
@@ -180,14 +180,14 @@ export const actionFieldSchema: Record<string, FieldType> = {
     required: true,
     default: [1],
     step: 1,
-    desc: "要单击的键，仅支持对应控制器的虚拟按键码。必选。iOS 使用映射后的 Android keycode，如 Home 3、锁屏 26、音量 24/25；未映射按键会失败。",
+    desc: "المفتاح المراد النقر عليه، يدعم فقط رموز المفاتيح الافتراضية للوحدة التحكم المقابلة. إلزامي. iOS تستخدم keycode من Android المضاف، مثل Home 3، قفل الشاشة 26، مستوى الصوت 24/25؛ المفاتيح غير المضاف ستفشل.",
   },
   longPressKey: {
     key: "key",
     type: FieldTypeEnum.Int,
     required: true,
     default: 1,
-    desc: "要按下或松开的键，仅支持对应控制器的虚拟按键码。必选。",
+    desc: "المفتاح المراد الضغط عليه أو رفعه، يدعم فقط رموز المفاتيح الافتراضية للوحدة التحكم المقابلة. إلزامي.",
   },
   longPressKeyDuration: {
     key: "duration",
@@ -195,7 +195,7 @@ export const actionFieldSchema: Record<string, FieldType> = {
     type: FieldTypeEnum.Int,
     default: 1000,
     step: 100,
-    desc: "长按持续时间，单位毫秒。可选，默认 1000 。",
+    desc: "مدة الضغط المطول، بالمللي ثانية. اختياري، الافتراضي 1000.",
   },
 
   // 输入相关
@@ -204,7 +204,7 @@ export const actionFieldSchema: Record<string, FieldType> = {
     type: FieldTypeEnum.String,
     required: true,
     default: "",
-    desc: "要输入的文本，部分控制器仅支持 ASCII。必选。iOS 仅接受美式键盘 ASCII、Tab 和换行；含中文等不支持的字符时整体失败，不通过剪贴板输入。",
+    desc: "النص المراد إدخاله، بعض وحدات التحكم تدعم ASCII فقط. إلزامي. iOS تقبل ASCII لوحة المفاتيح الأمريكية، Tab وسطر جديد فقط؛ إذا احتوى على رموز غير مدعومة مثل الصينية، يفشل كليًا، لا يتم الإدخال عبر الحافظة.",
   },
 
   // 应用相关
@@ -213,13 +213,13 @@ export const actionFieldSchema: Record<string, FieldType> = {
     type: FieldTypeEnum.String,
     required: true,
     default: "",
-    desc: "启动入口。必选。ADB 使用包名或 activity，例如 com.hypergryph.arknights。Win32 使用可执行文件命令行，可携带参数；含空格的程序路径需用双引号包裹。macOS 和 PlayCover 支持 .app 绝对路径或 bundle ID，建议填写绝对路径；iOS 真机填写 Bundle Identifier，例如 com.apple.mobilesafari。",
+    desc: "نقطة بدء التشغيل. إلزامي. ADB يستخدم اسم الحزمة أو activity، على سبيل المثال com.hypergryph.arknights. Win32 يستخدم سطر أمر الملف القابل للتنفيذ، يمكن حمل الوسائط؛ مسار البرنامج الذي يحتوي على مسافات يجب أن يُلف بعلامات اقتباس مزدوجة. macOS و PlayCover يدعمان المسار المطلق لـ .app أو bundle ID، يفضل ملء المسار المطلق; iOS真机 املأ Bundle Identifier، على سبيل المثال com.apple.mobilesafari.",
   },
   stopPackage: {
     key: "package",
     type: FieldTypeEnum.String,
     default: "",
-    desc: "要关闭的应用。ADB 填包名。Win32 填进程可执行文件名，例如 game.exe，将终止所有同名进程；留空时终止当前控制器窗口所属进程。macOS 填 .app 绝对路径或 bundle ID，请求应用退出；PlayCover 关闭当前连接的应用并忽略 package；iOS 真机填 Bundle Identifier。",
+    desc: "التطبيق المراد إغلاقه. ADB املأ اسم الحزمة. Win32 املأ اسم الملف القابل للتنفيذ للعملية، على سبيل المثال game.exe، سيؤدي إلى إنهاء جميع العمليات ذات الاسم نفسه؛ إذا ترك فارغًا، ينهي عملية نافذة وحدة التحكم الحالية. macOS املأ المسار المطلق لـ .app أو bundle ID، طلب إغلاق التطبيق؛ PlayCover يغلق التطبيق المتصل الحالي ويتجاهل package; iOS真机 املأ Bundle Identifier.",
   },
 
   // 命令相关
@@ -228,26 +228,26 @@ export const actionFieldSchema: Record<string, FieldType> = {
     type: FieldTypeEnum.String,
     required: true,
     default: "",
-    desc: "执行的程序路径。必选。",
+    desc: "مسار البرنامج المراد تنفيذه. إلزامي.",
   },
   commandArgs: {
     key: "args",
     type: [FieldTypeEnum.StringList],
     default: [""],
-    desc: "执行的参数。可选。 支持部分运行期参数替换： {ENTRY}: 任务入口名。 {NODE}: 当前节点名。 {IMAGE}: 截图保存到文件的路径。该文件在进程退出前删除，若要持久保存请自行复制。 {BOX}: 识别命中的目标，格式为 [x, y, w, h]。 {RESOURCE_DIR}: 最后一次加载的资源文件夹路径。 {LIBRARY_DIR}: MaaFW 库所在的文件夹路径。",
+    desc: "وسائط التنفيذ. اختياري. يدعم استبدال الوسائط في وقت التشغيل جزئيًا: {ENTRY}: اسم نقطة الدخول للمهمة. {NODE}: اسم العقدة الحالية. {IMAGE}: مسار حفظ لقطة الشاشة إلى ملف. يُحذف هذا الملف قبل خروج العملية، إذا كنت تريد الحفظ الدائم يرجى نسخه بنفسك. {BOX}: الهدف الذي تم التعرف عليه، التنسيق [x, y, w, h]. {RESOURCE_DIR}: مسار مجلد الموارد المحمل آخر مرة. {LIBRARY_DIR}: مسار مجلد مكتبة MaaFW.",
   },
   detach: {
     key: "detach",
     type: FieldTypeEnum.Bool,
     default: true,
-    desc: "分离子进程，即不等待子进程执行完成，直接继续执行后面的任务。可选，默认 false。",
+    desc: "فصل العملية الفرعية، أي عدم انتظار انتهاء العملية الفرعية، ومتابعة تنفيذ المهام التالية مباشرة. اختياري، الافتراضي false.",
   },
   cmd: {
     key: "cmd",
     type: FieldTypeEnum.String,
     required: true,
     default: "",
-    desc: "要执行的 shell 命令。必选。 例如 getprop ro.build.version.sdk 或 settings put global animator_duration_scale 0。",
+    desc: "أمر shell المراد تنفيذه. إلزامي. على سبيل المثال getprop ro.build.version.sdk أو settings put global animator_duration_scale 0.",
   },
   shellTimeout: {
     key: "shell_timeout",
@@ -256,7 +256,7 @@ export const actionFieldSchema: Record<string, FieldType> = {
     type: FieldTypeEnum.Int,
     default: 20000,
     step: 1000,
-    desc: "命令执行超时时间，毫秒。可选，默认 20000（20 秒）。 设置为 -1 表示无限等待，永不超时。（注意：此动作仅对 ADB 控制器有效。命令输出可以通过 MaaTaskerGetActionDetail 在动作详情中获取。）",
+    desc: "وقت تنفيذ الأمر، بالمللي ثانية. اختياري، الافتراضي 20000 (20 ثانية). اضبطه على -1 للانتظار إلى الأبد، لن ينتهي الوقت. (ملاحظة: هذا الإجراء ينطبق فقط على وحدة تحكم ADB. يمكن الحصول على مخرجات الأمر عبر MaaTaskerGetActionDetail في تفاصيل الإجراء.)",
   },
 
   // Screencap 截图相关
@@ -264,21 +264,21 @@ export const actionFieldSchema: Record<string, FieldType> = {
     key: "filename",
     type: FieldTypeEnum.String,
     default: "",
-    desc: "保存截图的文件名（不含扩展名）。可选，默认使用 时间戳_节点名 格式。",
+    desc: "اسم ملف حفظ لقطة الشاشة (بدون امتداد). اختياري، الافتراضي يستخدم تنسيق طابع الوقت_اسم العقدة.",
   },
   screencapFormat: {
     key: "format",
     type: FieldTypeEnum.String,
     options: ["png", "jpg", "jpeg"],
     default: "jpg",
-    desc: "图片格式。可选，默认 png（无损）。可选值：png | jpg | jpeg",
+    desc: "تنسيق الصورة. اختياري، الافتراضي png (بدون فقدان). القيم الاختيارية: png | jpg | jpeg",
   },
   screencapQuality: {
     key: "quality",
     type: FieldTypeEnum.Int,
     default: 80,
     step: 10,
-    desc: "图片质量（0-100），仅对 jpg/jpeg 格式有效。可选，默认 100。png 格式始终为无损压缩，此字段无效。",
+    desc: "جودة الصورة (0-100)، تُستخدم فقط لتنسيقات jpg/jpeg. اختياري، الافتراضي 100. تنسيق png دائمًا ضغط بدون فقدان، هذا الحقل غير صالح.",
   },
 
   // 自定义动作相关
@@ -287,13 +287,13 @@ export const actionFieldSchema: Record<string, FieldType> = {
     type: FieldTypeEnum.String,
     required: true,
     default: "",
-    desc: "动作名，同注册接口传入的识别器名。同时会通过 MaaCustomActionCallback.custom_action_name 传出。必选。",
+    desc: "اسم الإجراء، نفس اسم جهاز التعرف المُمرر إلى واجهة التسجيل. سيتم أيضًا إرساله عبر MaaCustomActionCallback.custom_action_name. إلزامي.",
   },
   customActionParam: {
     key: "custom_action_param",
     type: FieldTypeEnum.Any,
     default: {},
-    desc: "动作参数，任意类型，会通过 MaaCustomActionCallback.custom_action_param 传出。可选，默认空 json，即 {} 。",
+    desc: "معلمات الإجراء، أي نوع، سيتم إرساله عبر MaaCustomActionCallback.custom_action_param. اختياري، الافتراضي json فارغ، أي {}.",
   },
   customTarget: {
     key: "target",
@@ -304,7 +304,7 @@ export const actionFieldSchema: Record<string, FieldType> = {
       FieldTypeEnum.String,
     ],
     default: [0, 0, 0, 0],
-    desc: "目标的位置，会通过 MaaCustomActionCallback.box 传出。可选，默认 true 。true: 目标为本节点中刚刚识别到的位置（即自身）。string: 填写节点名，目标为之前执行过的某节点识别到的位置。array<int, 2>: 固定坐标点 [x, y]。array<int, 4>: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。",
+    desc: "موقع الهدف، سيتم إرساله عبر MaaCustomActionCallback.box. اختياري، الافتراضي true. true: الهدف هو الموقع الذي تم التعرف عليه حديثًا في العقدة الحالية (أي نفسها). string: املأ اسم العقدة، الهدف هو الموقع الذي تم التعرف عليه في عقدة سابقة تم تنفيذها. array<int, 2>: نقطة إحداثية ثابتة [x, y]. array<int, 4>: منطقة إحداثية ثابتة [x, y, w, h]، سيتم اختيار نقطة عشوائية داخل المستطيل (كلما اقترب من المركز كانت الاحتمالية أعلى، وعلى الحواف الاحتمالية أقل)، إذا أردت الشاشة الكاملة اضبطه على [0, 0, 0, 0].",
   },
 };
 

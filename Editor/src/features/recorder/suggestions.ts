@@ -122,7 +122,7 @@ export function enqueueSuggestion(
           step.id,
           step.version,
           chooseOCR(step, response),
-          response.success ? undefined : response.error || "OCR 分析失败",
+          response.success ? undefined : response.error || "فشل تحليل OCR",
         );
     } catch (error) {
       useRecorderStore

@@ -68,18 +68,18 @@ const statusOptions: Array<{
   value: DebugNodeExecutionStatusFilter;
   label: string;
 }> = [
-  { value: "all", label: "全部状态" },
-  { value: "running", label: "运行中" },
-  { value: "succeeded", label: "成功" },
-  { value: "failed", label: "失败" },
-  { value: "visited", label: "已访问" },
+  { value: "all", label: "جميع الحالات" },
+  { value: "running", label: "قيد التشغيل" },
+  { value: "succeeded", label: "نجاح" },
+  { value: "failed", label: "فشل" },
+  { value: "visited", label: "تمت زيارتها" },
 ];
 
 const eventKindOptions: Array<{
   value: DebugNodeExecutionEventKindFilter;
   label: string;
 }> = [
-  { value: "all", label: "全部事件" },
+  { value: "all", label: "جميع الأحداث" },
   ...(
     [
       "node",
@@ -104,34 +104,34 @@ const artifactOptions: Array<{
   value: DebugNodeExecutionArtifactFilter;
   label: string;
 }> = [
-  { value: "all", label: "全部产物" },
-  { value: "with-artifact", label: "含产物" },
-  { value: "without-artifact", label: "无产物" },
+  { value: "all", label: "جميع المخرجات" },
+  { value: "with-artifact", label: "تحوي مخرجات" },
+  { value: "without-artifact", label: "بلا مخرجات" },
 ];
 
 const sortOptions: Array<{
   value: DebugNodeExecutionSortMode;
   label: string;
 }> = [
-  { value: "execution", label: "执行顺序" },
-  { value: "failure-first", label: "失败优先" },
-  { value: "latest", label: "最新优先" },
+  { value: "execution", label: "ترتيب التنفيذ" },
+  { value: "failure-first", label: "الفاشل أولًا" },
+  { value: "latest", label: "الأحدث أولًا" },
 ];
 
 const attributionModeOptions: Array<{
   value: DebugExecutionAttributionMode;
   label: string;
 }> = [
-  { value: "next", label: "Next 模式" },
-  { value: "node", label: "Pair 模式" },
+  { value: "next", label: "وضع Next" },
+  { value: "node", label: "وضع Pair" },
 ];
 
 const detailModeOptions: Array<{
   value: DebugExecutionDetailMode;
   label: string;
 }> = [
-  { value: "compact", label: "精简" },
-  { value: "detailed", label: "详细" },
+  { value: "compact", label: "مختصر" },
+  { value: "detailed", label: "مفصّل" },
 ];
 
 export function NodeExecutionPanel({
@@ -273,7 +273,7 @@ export function NodeExecutionPanel({
         allNodeExecutionRecords,
       );
       return [
-        { value: "", label: "全部节点" },
+        { value: "", label: "جميع العقد" },
         ...systemRecordOptions,
         ...nodeExecutionResolverNodes.map((node) => ({
           value: node.nodeId,
@@ -288,7 +288,7 @@ export function NodeExecutionPanel({
   );
   const runOptions = useMemo(
     () => [
-      { value: "", label: "全部运行" },
+      { value: "", label: "جميع التشغيلات" },
       ...uniqueStrings(allNodeExecutionRecords.map((record) => record.runId)).map(
         (runId) => ({
           value: runId,
@@ -320,25 +320,25 @@ export function NodeExecutionPanel({
   };
 
   if (events.length === 0) {
-    return <Empty description="暂无节点执行记录" />;
+    return <Empty description="لا توجد سجلات تنفيذ للعقد" />;
   }
 
   if (rawNodeExecutionCount === 0) {
-    return <Empty description="当前 trace 尚未出现可映射节点事件" />;
+    return <Empty description="لم تظهر بعد أحداث عقد قابلة للربط في التتبع الحالي" />;
   }
 
   return (
     <div style={panelStyle}>
-      <DebugSection title="节点执行筛选" collapsible defaultCollapsed>
+      <DebugSection title="تصفية تنفيذ العقد" collapsible defaultCollapsed>
         <Space wrap>
           <Tag>
-            运行{" "}
+            التشغيل{" "}
             {formatDebugRunDisplayName(
               summary.runId,
               findDebugRunFirstTimestamp(summary.runId, events),
             )}
           </Tag>
-          <Tag>记录 {visibleRecords.length}</Tag>
+          <Tag>السجلات {visibleRecords.length}</Tag>
           <Segmented
             size="small"
             value={nodeExecutionAttributionMode}
@@ -351,8 +351,8 @@ export function NodeExecutionPanel({
           />
           <Typography.Text type="secondary">
             {nodeExecutionAttributionMode === "next"
-              ? "Next 看跳转判断"
-              : "Pair 看识别 / 动作"}
+              ? "Next لمعرفة قرارات الانتقال"
+              : "Pair لمعرفة التعرف / الإجراء"}
           </Typography.Text>
           <Segmented
             size="small"
@@ -380,7 +380,7 @@ export function NodeExecutionPanel({
             size="small"
             allowClear
             prefix={<SearchOutlined />}
-            placeholder="搜索节点 / runtime / seq"
+            placeholder="ابحث بالعقدة / runtime / seq"
             style={{ width: 220 }}
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
@@ -456,7 +456,7 @@ export function NodeExecutionPanel({
               })
             }
           >
-            按节点折叠
+            طي حسب العقدة
           </Checkbox>
           <Button
             size="small"
@@ -464,18 +464,18 @@ export function NodeExecutionPanel({
             disabled={!selectedFlowNode}
             onClick={setSelectedFlowFilter}
           >
-            只看选中节点
+            عرض العقدة المحددة فقط
           </Button>
           <Button size="small" icon={<ClearOutlined />} onClick={clearFilters}>
-            清空筛选
+            مسح التصفية
           </Button>
         </Space>
       </DebugSection>
 
       {nodeExecutionRecords.length === 0 ? (
-        <Empty description="没有符合筛选条件的节点执行记录" />
+        <Empty description="لا توجد سجلات تنفيذ عقد تطابق عوامل التصفية" />
       ) : visibleRecords.length === 0 ? (
-        <Empty description="没有符合搜索条件的节点执行记录" />
+        <Empty description="لا توجد سجلات تنفيذ عقد تطابق البحث" />
       ) : (
         <div style={workspaceStyle}>
           <div style={scrollPaneStyle}>
@@ -559,7 +559,7 @@ function uniqueSystemRecordOptions(records: DebugNodeExecutionRecord[]) {
     if (!record.syntheticKind) continue;
     options.set(
       record.runtimeName,
-      `${formatDebugNodeDisplayName(record, record.runtimeName)} · 系统记录`,
+      `${formatDebugNodeDisplayName(record, record.runtimeName)} · سجل نظامي`,
     );
   }
   return [...options.entries()].map(([value, label]) => ({ value, label }));

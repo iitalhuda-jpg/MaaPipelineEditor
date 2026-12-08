@@ -82,7 +82,7 @@ export async function generateShareLink(): Promise<boolean> {
     const pipelineObj = flowToPipeline({ forceExportConfig: true });
 
     if (!pipelineObj || Object.keys(pipelineObj).length === 0) {
-      message.warning("当前画布为空，无法生成分享链接");
+      message.warning("اللوحة فارغة حالياً، لا يمكن إنشاء رابط مشاركة");
       return false;
     }
 
@@ -96,20 +96,20 @@ export async function generateShareLink(): Promise<boolean> {
     // 检查 URL 长度
     if (shareUrl.length > 6 * 1000 * 1000) {
       message.warning(
-        `分享链接过长（${Math.round(
+        `رابط المشاركة طويل جداً (${Math.round(
           shareUrl.length / 1000,
-        )}KB），可能在某些浏览器中无法正常使用`,
+        )} كيلو بايت)، قد لا يعمل بشكل طبيعي في بعض المتصفحات`,
       );
     }
 
     // 复制到剪贴板
     await navigator.clipboard.writeText(shareUrl);
-    message.success("分享链接已复制到剪贴板");
+    message.success("تم نسخ رابط المشاركة إلى الحافظة");
 
     return true;
   } catch (err) {
     console.error("[shareHelper] 生成分享链接失败:", err);
-    message.error("生成分享链接失败");
+    message.error("فشل إنشاء رابط المشاركة");
     return false;
   }
 }
@@ -216,7 +216,7 @@ export async function loadFromShareUrl(): Promise<boolean> {
     // 解码
     const pipelineObj = decodeShareContent(shareParam);
     if (!pipelineObj) {
-      message.error("分享链接解析失败，请检查链接是否完整");
+      message.error("فشل تحليل رابط المشاركة، يرجى التحقق من أن الرابط كامل");
       clearShareParam();
       return false;
     }
@@ -226,7 +226,7 @@ export async function loadFromShareUrl(): Promise<boolean> {
     const newFileName = useFileStore.getState().addFile({ isSwitch: true });
 
     if (!newFileName) {
-      message.error("创建新文件失败");
+      message.error("فشل إنشاء ملف جديد");
       clearShareParam();
       return false;
     }
@@ -236,18 +236,18 @@ export async function loadFromShareUrl(): Promise<boolean> {
     const success = await pipelineToFlow({ pString });
 
     if (success) {
-      message.success("已从分享链接加载 Pipeline");
+      message.success("تم تحميل Pipeline من رابط المشاركة");
       // 清除 URL 参数
       clearShareParam();
       return true;
     } else {
-      message.error("分享内容导入失败");
+      message.error("فشل استيراد محتوى المشاركة");
       clearShareParam();
       return false;
     }
   } catch (err) {
     console.error("[shareHelper] 加载分享内容失败:", err);
-    message.error("分享链接解析失败");
+    message.error("فشل تحليل رابط المشاركة");
     clearShareParam();
     return false;
   }
@@ -275,7 +275,7 @@ export async function importFromLocalFile(
 ): Promise<boolean> {
   // 检查浏览器是否支持 File System Access API
   if (!("showOpenFilePicker" in window)) {
-    message.warning("当前浏览器不支持文件选择功能，请使用 Chrome/Edge 浏览器");
+    message.warning("المتصفح الحالي لا يدعم ميزة اختيار الملفات، يرجى استخدام متصفح Chrome/Edge");
     return false;
   }
 
@@ -303,7 +303,7 @@ export async function importFromLocalFile(
     try {
       pipelineObj = JSON.parse(content);
     } catch {
-      message.error("文件内容不是有效的 JSON 格式");
+      message.error("محتوى الملف ليس بتنسيق JSON صالح");
       return false;
     }
 
@@ -312,7 +312,7 @@ export async function importFromLocalFile(
     const newFileName = useFileStore.getState().addFile({ isSwitch: true });
 
     if (!newFileName) {
-      message.error("创建新文件失败");
+      message.error("فشل إنشاء ملف جديد");
       return false;
     }
 
@@ -321,10 +321,10 @@ export async function importFromLocalFile(
     const success = await pipelineToFlow({ pString });
 
     if (success) {
-      message.success(`已从 ${file.name} 导入 Pipeline`);
+      message.success(`تم استيراد Pipeline من ${file.name}`);
       return true;
     } else {
-      message.error("文件导入失败");
+      message.error("فشل استيراد الملف");
       return false;
     }
   } catch (err: any) {
@@ -333,7 +333,7 @@ export async function importFromLocalFile(
       return false;
     }
     console.error("[shareHelper] 导入文件失败:", err);
-    message.error("导入文件失败");
+    message.error("فشل استيراد الملف");
     return false;
   }
 }

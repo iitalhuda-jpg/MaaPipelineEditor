@@ -22,5 +22,5 @@ it("验证窗口将 JSON 转义输入解码后提交，拒绝无效转义", () =
   fireEvent.keyUp(input, { key: "Enter", code: "Enter", keyCode: 13 });
   expect(change).not.toHaveBeenCalled();
   expect(validity).toHaveBeenLastCalledWith(false);
-  expect(screen.getByRole("alert")).toHaveTextContent("JSON 转义无效");
+  expect(screen.getByRole("alert")).toHaveTextContent("تشفير JSON غير صالح");
 });

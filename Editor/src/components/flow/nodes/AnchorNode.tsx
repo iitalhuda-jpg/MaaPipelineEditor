@@ -60,7 +60,7 @@ const ANodeContent = memo(
           {replicaCount > 0 && (
             <span
               className={style["replica-badge"]}
-              title={`此重定向节点共有 ${replicaCount + 1} 个视觉副本`}
+              title={`يوجد لهذه العقدة المعاد توجيهها ${replicaCount + 1} نسخة مرئية`}
             >
               +{replicaCount}
             </span>
@@ -71,7 +71,7 @@ const ANodeContent = memo(
               onOpenChange={setPopoverOpen}
               trigger="click"
               placement="right"
-              title={`定义此 Anchor 的节点 (${referenceNodes.length})`}
+              title={`العقد التي تعرّف هذا Anchor (${referenceNodes.length})`}
               content={
                 <AnchorReferenceList
                   referenceNodes={referenceNodes}
@@ -82,7 +82,7 @@ const ANodeContent = memo(
             >
               <div
                 className={style["navigate-btn"]}
-                title={`${referenceNodes.length} 个节点定义了此 Anchor`}
+                title={`${referenceNodes.length} عقدة تعرّف هذا Anchor`}
               >
                 <ExportOutlined />
               </div>
@@ -163,10 +163,10 @@ export function AnchorNode(props: NodeProps<AnchorNodeData>) {
 
         if (success) {
           message.success(
-            `已跳转到 ${node.relativePath || node.filePath} 并定位节点: ${node.label}`,
+            `تم الانتقال إلى ${node.relativePath || node.filePath} وتحديد العقدة: ${node.label}`,
           );
         } else {
-          message.warning(`跳转失败: ${node.label}`);
+          message.warning(`فشل الانتقال: ${node.label}`);
         }
       }
     },

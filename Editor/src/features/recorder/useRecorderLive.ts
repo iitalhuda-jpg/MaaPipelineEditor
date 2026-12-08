@@ -67,7 +67,7 @@ export function useRecorderLive(active = true) {
             frameCount++;
             setError(undefined);
           } else if (!/busy|skipped/.test(result.error ?? "")) {
-            setError(result.error || "画面刷新失败");
+            setError(result.error || "فشل تحديث الشاشة");
             retryDelay = 1000;
           } else retryDelay = Math.max(interval, 100);
         } catch (e) {
@@ -112,12 +112,12 @@ export function useRecorderLive(active = true) {
       !controllerId ||
       useMFWStore.getState().controllerId !== frame.controllerId
     ) {
-      message.warning("设备已变化，请等待画面刷新");
+      message.warning("تغير الجهاز، يرجى الانتظار حتى يتم تحديث الشاشة");
       return;
     }
     if (state.recording && state.steps.length >= 200) {
       state.setRecording(false);
-      message.warning("本次录制已达 200 步，请先生成草稿");
+      message.warning("وصلت التسجيل الحالي إلى 200 خطوة، يرجى إنشاء مسودة أولاً");
       return;
     }
     state.setBusy(true);
@@ -145,7 +145,7 @@ export function useRecorderLive(active = true) {
           status: result.success ? "success" : "failed",
           error: result.error,
         });
-      if (!result.success) message.error(result.error || "点击失败");
+      if (!result.success) message.error(result.error || "فشل النقر");
     } catch (e) {
       const error = e instanceof Error ? e.message : String(e);
       if (stepId)
