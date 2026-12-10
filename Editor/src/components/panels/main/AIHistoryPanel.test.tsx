@@ -89,9 +89,11 @@ describe("AIHistoryPanel", () => {
     renderPanel();
 
     fireEvent.click(await screen.findByLabelText("تبديل الجلسة"));
-    const creation = (await screen.findAllByText("جلسة جديدة")).at(-1)!;
-    fireEvent.click(creation.closest("button") ?? creation);
-    expect(useAIHarnessStore.getState().sessions).toHaveLength(2);
+    const creationButton = (await screen.findAllByText("جلسة جديدة"))
+      .map((el) => el.closest("button"))
+      .find((button): button is HTMLButtonElement => !!button?.classList.contains("ant-conversations-creation"));
+    fireEvent.click(creationButton!);
+    await waitFor(() => expect(useAIHarnessStore.getState().sessions).toHaveLength(2));
 
     const firstSession = useAIHarnessStore.getState().sessions[1];
     fireEvent.click(screen.getByLabelText("تبديل الجلسة"));
