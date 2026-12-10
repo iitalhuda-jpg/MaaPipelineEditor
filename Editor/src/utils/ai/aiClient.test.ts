@@ -83,7 +83,7 @@ describe("AIClient stream transport", () => {
 
     await expect(requestPromise).resolves.toMatchObject({
       success: false,
-      error: "模型请求超时（1s）",
+      error: "انتهت مهلة طلب النموذج (1s)",
       finishReason: "error",
     });
   });

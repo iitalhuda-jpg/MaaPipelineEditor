@@ -33,6 +33,8 @@ export default defineConfig(({ command, mode }) => {
       globals: true,
       environment: "happy-dom",
       setupFiles: ["./tests/setup.ts"],
+      isolate: true,
+      fileParallelism: false,
       coverage: {
         provider: "v8",
         reporter: ["text", "json", "html", "lcov"],

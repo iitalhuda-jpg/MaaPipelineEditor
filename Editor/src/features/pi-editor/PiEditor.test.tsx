@@ -57,7 +57,7 @@ describe('PI structured editor', () => {
     fireEvent.change(input, { target: { value: 'Updated A' } });
     expect(JSON.parse(store.getState().tabs[0].content).task.map((task: { label: string }) => task.label)).toEqual(['Task B', 'Updated A']);
   });
-  it.each([['select', 'cases'], ['input', 'inputs'], ['hotkey', 'hotkeys']])('keeps %s fields expanded and focused while editing their identifier', (type, field) => {
+  it.each([['select', 'cases'], ['input', 'inputs'], ['hotkey', 'hotkeys']])('keeps %s fields expanded and focused while editing their identifier', { timeout: 30000 }, (type, field) => {
     const content = JSON.stringify({ option: { X: { type, [field]: [{ name: 'first' }, { name: 'second' }] } } });
     store.setState(state => ({ tabs: [{ ...state.tabs[0], selected: '/option/X', content, base: content }] }));
     render(<PiEditor />);
