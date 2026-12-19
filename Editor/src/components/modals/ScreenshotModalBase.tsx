@@ -548,7 +548,6 @@ screenshotSourceRef.current = "upload";
                           ? "بانتظار التقاط الشاشة..."
                           : "الجهاز غير متصل، انقر «رفع صورة» أعلاه لاختيار صورة محلية كخلفية"}
                     </span>
-                    </span>
                     {screenshotError?.virtual && renderVirtualDisplayRecovery(true)}
                     {!isConnected && (
                       <Button

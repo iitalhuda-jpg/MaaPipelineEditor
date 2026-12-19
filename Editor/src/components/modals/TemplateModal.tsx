@@ -464,7 +464,6 @@ savingRef.current = true;
         if (result.status === "cancelled") {
           return;
         }
-        }
 
         emitAchievementEvent("achievement:screenshot_saved");
         recordUploadedMaterial(usingUploadedImage);
