@@ -7,6 +7,7 @@
 import LZString from "lz-string";
 import { message } from "@/utils/ui/antdAppApi";
 import { flowToPipeline, pipelineToFlow } from "../../core/parser";
+import { openFileWithPicker } from "../file/openFile";
 
 // URL 参数名
 const SHARE_PARAM = "shared";
@@ -53,7 +54,7 @@ function decodeShareContent(compressed: string): any | null {
   try {
     const jsonString = LZString.decompressFromEncodedURIComponent(compressed);
     if (!jsonString) {
-      console.error("[shareHelper] 解压失败：结果为空");
+      console.error("[shareHelper] فشل فك الضغط: النتيجة فارغة");
       return null;
     }
     const payload = JSON.parse(jsonString);
@@ -61,13 +62,13 @@ function decodeShareContent(compressed: string): any | null {
     // 版本检查
     if (payload.v !== SHARE_VERSION) {
       console.warn(
-        `[shareHelper] 分享版本不匹配: ${payload.v} !== ${SHARE_VERSION}`,
+        `[shareHelper] عدم تطابق إصدار المشاركة: ${payload.v} !== ${SHARE_VERSION}`,
       );
     }
 
     return payload.d;
   } catch (err) {
-    console.error("[shareHelper] 解码失败:", err);
+    console.error("[shareHelper] فشل فك الترميز:", err);
     return null;
   }
 }
@@ -82,7 +83,7 @@ export async function generateShareLink(): Promise<boolean> {
     const pipelineObj = flowToPipeline({ forceExportConfig: true });
 
     if (!pipelineObj || Object.keys(pipelineObj).length === 0) {
-      message.warning("اللوحة فارغة حالياً، لا يمكن إنشاء رابط مشاركة");
+      message.warning("اللوحة فارغة حاليًا، لا يمكن توليد رابط مشاركة");
       return false;
     }
 
@@ -96,9 +97,9 @@ export async function generateShareLink(): Promise<boolean> {
     // 检查 URL 长度
     if (shareUrl.length > 6 * 1000 * 1000) {
       message.warning(
-        `رابط المشاركة طويل جداً (${Math.round(
+        `رابط المشاركة طويل جدًا (حجمه ${Math.round(
           shareUrl.length / 1000,
-        )} كيلو بايت)، قد لا يعمل بشكل طبيعي في بعض المتصفحات`,
+        )} كيلوبايت)، قد لا يعمل في بعض المتصفحات`,
       );
     }
 
@@ -108,8 +109,8 @@ export async function generateShareLink(): Promise<boolean> {
 
     return true;
   } catch (err) {
-    console.error("[shareHelper] 生成分享链接失败:", err);
-    message.error("فشل إنشاء رابط المشاركة");
+    console.error("[shareHelper] فشل إنشاء رابط المشاركة:", err);
+    message.error("فشل توليد رابط المشاركة");
     return false;
   }
 }
@@ -216,7 +217,7 @@ export async function loadFromShareUrl(): Promise<boolean> {
     // 解码
     const pipelineObj = decodeShareContent(shareParam);
     if (!pipelineObj) {
-      message.error("فشل تحليل رابط المشاركة، يرجى التحقق من أن الرابط كامل");
+      message.error("تعذر تحليل رابط المشاركة، تحقق من اكتماله");
       clearShareParam();
       return false;
     }
@@ -246,8 +247,8 @@ export async function loadFromShareUrl(): Promise<boolean> {
       return false;
     }
   } catch (err) {
-    console.error("[shareHelper] 加载分享内容失败:", err);
-    message.error("فشل تحليل رابط المشاركة");
+    console.error("[shareHelper] فشل تحميل محتوى المشاركة:", err);
+    message.error("تعذر تحليل رابط المشاركة");
     clearShareParam();
     return false;
   }
@@ -273,29 +274,20 @@ function clearShareParam(): void {
 export async function importFromLocalFile(
   startIn?: StartInDirectory,
 ): Promise<boolean> {
-  // 检查浏览器是否支持 File System Access API
-  if (!("showOpenFilePicker" in window)) {
-    message.warning("المتصفح الحالي لا يدعم ميزة اختيار الملفات، يرجى استخدام متصفح Chrome/Edge");
-    return false;
-  }
-
   try {
-    // 打开文件选择器
-    const [fileHandle] = await (window as any).showOpenFilePicker({
+    const result = await openFileWithPicker({
+      title: "استيراد ملف Pipeline",
+      filterName: "JSON Files",
+      mimeType: "application/json",
+      extensions: [".json", ".jsonc"],
       startIn: startIn || "downloads",
-      types: [
-        {
-          description: "JSON Files",
-          accept: {
-            "application/json": [".json", ".jsonc"],
-          },
-        },
-      ],
-      multiple: false,
+      preferNativePicker: true,
     });
+    if (result.status === "cancelled") {
+      return false;
+    }
 
-    // 读取文件内容
-    const file = await fileHandle.getFile();
+    const { file } = result;
     const content = await file.text();
 
     // 解析 JSON
@@ -303,7 +295,7 @@ export async function importFromLocalFile(
     try {
       pipelineObj = JSON.parse(content);
     } catch {
-      message.error("محتوى الملف ليس بتنسيق JSON صالح");
+      message.error("محتوى الملف ليس JSON صالحًا");
       return false;
     }
 
@@ -327,12 +319,8 @@ export async function importFromLocalFile(
       message.error("فشل استيراد الملف");
       return false;
     }
-  } catch (err: any) {
-    // 用户取消选择不显示错误
-    if (err?.name === "AbortError") {
-      return false;
-    }
-    console.error("[shareHelper] 导入文件失败:", err);
+  } catch (err: unknown) {
+    console.error("[shareHelper] فشل استيراد الملف:", err);
     message.error("فشل استيراد الملف");
     return false;
   }

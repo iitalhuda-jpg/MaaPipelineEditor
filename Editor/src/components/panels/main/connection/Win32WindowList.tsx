@@ -7,6 +7,7 @@ import {
   SearchOutlined,
 } from "@ant-design/icons";
 import type { Win32Window } from "@/stores/connection/mfwStore";
+import { WIN32_DEFERRED_WINDOW } from "./connectionForm";
 import { filterControllerList } from "./listSearch";
 
 const { Text } = Typography;
@@ -22,6 +23,7 @@ interface Win32WindowListProps {
 export const Win32WindowList = memo(
   ({ windows, selectedWindow, onSelect, loading, platform = "win32" }: Win32WindowListProps) => {
     const isMacOS = platform === "macos";
+    const isDeferredSelected = !isMacOS && selectedWindow?.hwnd === "";
     const [searchText, setSearchText] = useState("");
     const filteredWindows = useMemo(
       () =>
@@ -36,13 +38,59 @@ export const Win32WindowList = memo(
     return (
       <>
         {!isMacOS && (
-          <Alert
-            title="تنبيه الأذونات"
-            description="يحتاج معظم التحكم عبر Win32 إلى تشغيل LocalBridge كمسؤول لكي يعمل بشكل صحيح. إذا فشل الاتصال أو لم يستجب التحكم، فأعد تشغيل LocalBridge بصلاحيات المسؤول."
-            type="info"
-            showIcon
-            style={{ marginBottom: 16 }}
-          />
+<>
+             <Alert
+               title="تنبيه الأذونات"
+               description="معظم تحكّم Win32 يحتاج إلى تشغيل LocalBridge كمسؤول ليعمل بشكل صحيح. إذا فشل الاتصال أو لم يستجب التحكم، جرّب إعادة تشغيل LocalBridge بصلاحيات المسؤول."
+               type="info"
+               showIcon
+               style={{ marginBottom: 12 }}
+             />
+             <div
+               role="button"
+               tabIndex={0}
+               onClick={() => onSelect(WIN32_DEFERRED_WINDOW)}
+               onKeyDown={(event) => {
+                 if (event.key === "Enter" || event.key === " ") {
+                   event.preventDefault();
+                   onSelect(WIN32_DEFERRED_WINDOW);
+                 }
+               }}
+               style={{
+                 cursor: "pointer",
+                 padding: "12px 16px",
+                 marginBottom: 12,
+                 borderRadius: 8,
+                 border: isDeferredSelected
+                   ? "2px solid #1890ff"
+                   : "1px dashed #d9d9d9",
+                 backgroundColor: isDeferredSelected ? "#e6f7ff" : "#fafafa",
+                 transition: "all 0.2s ease",
+               }}
+             >
+               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                 <DesktopOutlined
+                   style={{
+                     fontSize: 22,
+                     color: isDeferredSelected ? "#1890ff" : "#999",
+                   }}
+                 />
+                 <div style={{ flex: 1, minWidth: 0 }}>
+                   <Text strong style={{ display: "block", marginBottom: 2 }}>
+                     ربط مؤجل (دون تحديد نافذة مسبقًا، اتصال محلي)
+                   </Text>
+                   <Text type="secondary" style={{ fontSize: 12 }}>
+                     في سيناريو الإقلاع البارد نربط بواجهة فارغة، ثم نرتب النافذة أو سطح المكتب لاحقًا في الـ Pipeline عبر StartApp وBindTarget
+                   </Text>
+                 </div>
+                 {isDeferredSelected && (
+                   <CheckCircleOutlined
+                     style={{ color: "#1890ff", fontSize: 18 }}
+                   />
+                 )}
+               </div>
+             </div>
+           </>
         )}
         <Input
           placeholder={isMacOS ? "ابحث باسم النافذة أو الفئة أو معرّف النافذة..." : "ابحث باسم النافذة أو الفئة أو المقبض..."}

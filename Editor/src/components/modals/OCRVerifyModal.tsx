@@ -86,9 +86,10 @@ export const OCRVerifyModal = memo(({ open, onClose, initialParams, initialExpec
     if (!screenshot || busy || !expectedValid) return;
     invalidate();
     try {
-      if (!roiResolved) throw new Error("ROI يشير إلى عقد أخرى، يرجى تحديد منطقة التحقق أو إدخال الإحداثيات.");
+if (!roiResolved) throw new Error("ROI يشير إلى عقد أخرى، يرجى تحديد منطقة التحقق أو إدخال الإحداثيات.");
       if (initialParams.color_filter) throw new Error("color_filter يعتمد على عقد أخرى، يرجى استخدام ميزة اختبار التعرف الخاصة بالعقدة.");
       if (initialParams.model) throw new Error("نموذج OCR المخصص يحتاج موارد المشروع، يرجى استخدام ميزة اختبار التعرف الخاصة بالعقدة.");
+      if (initialParams.engine && initialParams.engine !== "Default") throw new Error(`${initialParams.engine} يحتاج إعدادًا مطابقًا في وقت التشغيل، يرجى استخدام ميزة اختبار التعرف الخاصة بالعقدة.`);
       const replacements: unknown = replace;
       const pair = (value: unknown): boolean => Array.isArray(value) && value.length === 2 && value.every(item => typeof item === "string");
       if (!pair(replacements) && !(Array.isArray(replacements) && replacements.every(pair))) {
@@ -106,6 +107,7 @@ export const OCRVerifyModal = memo(({ open, onClose, initialParams, initialExpec
         params: {
           expected, threshold, only_rec: onlyRec, order_by: orderBy, index,
           replace: replacements,
+          ...(initialParams.condition ? { condition: initialParams.condition } : {}),
           ...(initialParams.roi_offset ? { roi_offset: initialParams.roi_offset } : {}),
         },
       });
@@ -121,14 +123,14 @@ export const OCRVerifyModal = memo(({ open, onClose, initialParams, initialExpec
     boundedLayout
     previewFooter={<OCRVerificationResults result={result} busy={busy} screenshot={screenshot} />}
     extraButtons={<Button type="primary" icon={<ThunderboltOutlined />} loading={busy}
-      disabled={!expectedValid || !screenshot || !roiResolved || !!initialParams.model || !!initialParams.color_filter}
+disabled={!expectedValid || !screenshot || !roiResolved || !!initialParams.model || !!initialParams.color_filter || (!!initialParams.engine && initialParams.engine !== "Default")}
       onClick={verify}>بدء التحقق</Button>}
     confirmText="إغلاق" onConfirm={onClose} renderCanvas={renderCanvas}
     onScreenshotChange={changeScreenshot} onReset={invalidate}>
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <p className={styles.hint}>يستخدم نموذج OCR المدمج، وضبط المعاملات يقتصر على هذا التحقق فقط.</p>
       {!roiResolved && <Alert type="warning" showIcon title="ROI الحالي يشير إلى عقد أخرى، يرجى تحديد منطقة التحقق أو إدخال الإحداثيات أولًا." />}
-      {!!(initialParams.model || initialParams.color_filter) && <Alert type="warning" showIcon title="العقدة الحالية تستخدم نموذجًا مخصصًا أو color_filter، يرجى استخدام ميزة اختبار التعرف لتحميل موارد المشروع." />}
+      {!!(initialParams.model || initialParams.color_filter || (initialParams.engine && initialParams.engine !== "Default")) && <Alert type="warning" showIcon title="العقدة الحالية تستخدم نموذجًا مخصصًا أو color_filter أو محرك OCR غير افتراضي، يرجى استخدام ميزة اختبار التعرف لتحميل موارد المشروع." />}
       <label style={fieldStyle}>
         <span>النص المتوقع expected</span>
         <RegexTags value={expected} options={expectedOptions} onValidityChange={setExpectedValid}

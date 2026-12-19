@@ -45,6 +45,10 @@ func (h *MFWHandler) Handle(msg models.Message, conn *server.Connection) *models
 			conn.Send(models.Message{Path: "/lte/mfw/ios_devices", Data: map[string]any{"success": false, "error": "MaaFramework 未初始化，请检查依赖安装和服务启动日志"}})
 			return nil
 		}
+		if path == listAdbVirtualDisplaysPath {
+			h.sendAdbVirtualDisplaysError(conn, msg, "MaaFramework 未初始化，请检查依赖安装和服务启动日志")
+			return nil
+		}
 		logger.Warn("MFW", "服务未初始化，拒绝请求")
 		logger.Error("MFW", "MaaFramework 未初始化，请检查服务初始化日志；依赖缺失时运行 'mpelb deps reinstall mfw' 后重启服务")
 		h.sendMFWError(conn, mfw.ErrCodeNotInitialized,
@@ -62,6 +66,8 @@ func (h *MFWHandler) Handle(msg models.Message, conn *server.Connection) *models
 	// 设备相关路由
 	case "/etl/mfw/refresh_adb_devices":
 		h.handleRefreshAdbDevices(conn, msg)
+	case listAdbVirtualDisplaysPath:
+		go h.handleListAdbVirtualDisplays(conn, msg)
 	case "/etl/mfw/refresh_win32_windows":
 		h.handleRefreshWin32Windows(conn, msg)
 	case "/etl/mfw/refresh_linux_sockets":
@@ -80,6 +86,12 @@ func (h *MFWHandler) Handle(msg models.Message, conn *server.Connection) *models
 		go h.handleCreateLinuxController(conn, msg)
 	case "/etl/mfw/create_macos_controller":
 		go h.handleCreateMacosController(conn, msg)
+	case "/etl/mfw/create_custom_controller":
+		go h.handleCreateCustomController(conn, msg)
+	case "/etl/mfw/create_harmonyos_controller":
+		go h.handleCreateHarmonyOSController(conn, msg)
+	case "/etl/mfw/create_ipc_controller":
+		go h.handleCreateIPCController(conn, msg)
 	case "/etl/mfw/disconnect_controller":
 		go h.handleDisconnectController(conn, msg)
 	case requestScreencapPath:
@@ -542,6 +554,24 @@ func (h *MFWHandler) handleScreencap(conn *server.Connection, msg models.Message
 	useCache, _ := dataMap["use_cache"].(bool)
 	background, _ := dataMap["background"].(bool)
 
+	var virtualDisplayID string
+	if rawVirtualID, exists := dataMap["virtual_display_id"]; exists && rawVirtualID != nil {
+		strID, ok := rawVirtualID.(string)
+		if !ok {
+			conn.Send(models.Message{
+				Path: "/lte/mfw/screencap_result",
+				Data: map[string]interface{}{
+					"request_id":    requestID,
+					"controller_id": controllerID,
+					"success":       false,
+					"error":         "virtual_display_id 必须是十进制字符串",
+				},
+			})
+			return
+		}
+		virtualDisplayID = strID
+	}
+
 	resolution, err := mfw.ParseOptionalScreenshotResolution(dataMap)
 	if err != nil {
 		conn.Send(models.Message{
@@ -557,10 +587,11 @@ func (h *MFWHandler) handleScreencap(conn *server.Connection, msg models.Message
 	}
 
 	req := &mfw.ScreencapRequest{
-		ControllerID: controllerID,
-		UseCache:     useCache,
-		Background:   background,
-		Resolution:   resolution,
+		ControllerID:     controllerID,
+		UseCache:         useCache,
+		Background:       background,
+		Resolution:       resolution,
+		VirtualDisplayID: virtualDisplayID,
 	}
 	if value, ok := dataMap["output_long_side"].(float64); ok && value > 0 {
 		req.OutputLongSide = int32(value)

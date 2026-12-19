@@ -3,6 +3,11 @@ import { message } from "@/utils/ui/antdAppApi";
 
 import { BaseProtocol } from "./BaseProtocol";
 import type { LinuxControllerOptions } from "./linuxController";
+import type {
+  CustomControllerOptions,
+  HarmonyOSControllerOptions,
+  IPCControllerOptions,
+} from "./extraControllers";
 import type { IOSControllerOptions } from "./iosController";
 import type { LocalWebSocketServer } from "../server";
 import {
@@ -17,7 +22,9 @@ import {
   type DeviceInfo,
 } from "@/stores/connection/mfwStore";
 import {
+  PendingRequestManager,
   ScreencapRequestManager,
+  type AdbVirtualDisplayListResult,
   type ScreencapRequestParams,
   type ScreencapResult,
 } from "./screencapRequests";
@@ -64,6 +71,12 @@ function readLastController(): ControllerConnectionRequest | null {
 export class MFWProtocol extends BaseProtocol {
   private disconnection = new ControllerDisconnection();
   private screencapRequests = new ScreencapRequestManager();
+  private virtualDisplayRequests =
+    new PendingRequestManager<AdbVirtualDisplayListResult>(
+      "/etl/mfw/list_adb_virtual_displays",
+      12000,
+      "虚拟显示器列表请求",
+    );
   private statusUnsubscribe: (() => void) | null = null;
   // OCR结果回调函数
   private ocrCallbacks: Array<(data: any) => void> = [];
@@ -108,6 +121,7 @@ export class MFWProtocol extends BaseProtocol {
         useMFWStore.setState({ iosDiscoveryPending: false });
         this.disconnection.cancel("LocalBridge 连接已断开");
         this.screencapRequests.rejectAll("LocalBridge 连接已断开");
+        this.virtualDisplayRequests.rejectAll("LocalBridge 连接已断开");
         this.clearControllerConnection();
         this.lastConnectionDevice = null;
         this.lastConnectionRequest = null;
@@ -146,6 +160,9 @@ export class MFWProtocol extends BaseProtocol {
     // 注册截图路由
     this.wsClient.registerRoute("/lte/mfw/screencap_result", (data) =>
       this.handleScreencapResult(data),
+    );
+    this.wsClient.registerRoute("/lte/mfw/adb_virtual_displays", (data) =>
+      this.handleAdbVirtualDisplays(data),
     );
 
     // 注册 OCR 结果路由
@@ -202,6 +219,7 @@ export class MFWProtocol extends BaseProtocol {
     this.statusUnsubscribe?.();
     this.statusUnsubscribe = null;
     this.screencapRequests.rejectAll("MaaFramework 协议已注销");
+    this.virtualDisplayRequests.rejectAll("MaaFramework 协议已注销");
     this.clearControllerConnection();
     this.lastConnectionDevice = null;
     this.lastConnectionRequest = null;
@@ -491,6 +509,14 @@ export class MFWProtocol extends BaseProtocol {
   }
 
   /**
+   * 处理 ADB 虚拟显示器列表结果
+   * 路由: /lte/mfw/adb_virtual_displays
+   */
+  private handleAdbVirtualDisplays(data: AdbVirtualDisplayListResult): void {
+    this.virtualDisplayRequests.resolve(data);
+  }
+
+  /**
    * 处理操作结果（存根）
    * 路由: /lte/mfw/controller_operation_result
    */
@@ -685,14 +711,14 @@ export class MFWProtocol extends BaseProtocol {
     keyboard_method?: string;
   }): boolean {
     const mfwStore = useMFWStore.getState();
-    const window = mfwStore.win32Windows.find((w) => w.hwnd === params.hwnd);
+    const window = params.hwnd ? mfwStore.win32Windows.find((w) => w.hwnd === params.hwnd) : undefined;
     return this.sendControllerConnection(
       "/etl/mfw/create_win32_controller",
       { type: "win32", params },
       window || {
         hwnd: params.hwnd,
         class_name: "",
-        window_name: `窗口 ${params.hwnd}`,
+        window_name: params.hwnd ? `窗口 ${params.hwnd}` : "延迟绑定（连接本机）",
         screencap_methods: [params.screencap_method],
         input_methods: [params.input_method],
       },
@@ -755,13 +781,14 @@ export class MFWProtocol extends BaseProtocol {
    * 创建 Linux 控制器
    */
   public createLinuxController(params: LinuxControllerOptions): boolean {
-    const path = params.socket_path.split("/");
-    const name = path[path.length - 1];
+    const socketPath = params.weston_socket_path || params.socket_path || "";
+    const parts = socketPath.split("/").filter(Boolean);
+    const name = parts[parts.length - 1] || params.screencap_method;
     return this.sendControllerConnection(
       "/etl/mfw/create_linux_controller",
       { type: "linux", params },
       {
-        socket_path: params.socket_path,
+        socket_path: socketPath,
         name: `Linux ${name}`,
       },
     );
@@ -817,7 +844,38 @@ export class MFWProtocol extends BaseProtocol {
       case "gamepad": return this.createGamepadController(request.params);
       case "linux": return this.createLinuxController(request.params);
       case "macos": return this.createMacosController(request.params);
+      case "harmonyos": return this.createHarmonyOSController(request.params);
+      case "ipc": return this.createIPCController(request.params);
+      case "custom": return this.createCustomController(request.params);
     }
+  }
+
+  public createHarmonyOSController(params: HarmonyOSControllerOptions): boolean {
+    const label = params.name?.trim() || params.serial.trim() || "HarmonyOS 设备";
+    return this.sendControllerConnection(
+      "/etl/mfw/create_harmonyos_controller",
+      { type: "harmonyos", params },
+      { hdc_path: params.hdc_path, serial: params.serial, name: label },
+    );
+  }
+
+  public createIPCController(params: IPCControllerOptions): boolean {
+    const label = params.name?.trim() || params.connection.trim() || "IPC 控制器";
+    return this.sendControllerConnection(
+      "/etl/mfw/create_ipc_controller",
+      { type: "ipc", params },
+      { connection: params.connection, name: label },
+    );
+  }
+
+  public createCustomController(params: CustomControllerOptions): boolean {
+    const parts = params.library_path.split(/[\\/]/).filter(Boolean);
+    const label = params.name?.trim() || parts[parts.length - 1] || "自定义控制器";
+    return this.sendControllerConnection(
+      "/etl/mfw/create_custom_controller",
+      { type: "custom", params },
+      { library_path: params.library_path, name: label },
+    );
   }
 
   /** 在用户主动断开时清除自动恢复目标。 */
@@ -851,6 +909,17 @@ export class MFWProtocol extends BaseProtocol {
       };
     }
     return sent;
+  }
+
+  public listAdbVirtualDisplays(
+    controllerId: string,
+    signal?: AbortSignal,
+  ): Promise<AdbVirtualDisplayListResult> {
+    return this.virtualDisplayRequests.request(
+      this.wsClient,
+      { controller_id: controllerId },
+      signal,
+    );
   }
 
   /**

@@ -1,8 +1,10 @@
+import { desktopContext } from "@/features/desktop/host";
 import { emitAchievementEvent } from "@/features/achievements/bus";
+import { openFileWithPicker } from "@/utils/file/openFile";
 import { message } from "@/utils/ui/antdAppApi";
 import { memo, useState, useCallback, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { Modal, Button, Space, Spin, Tooltip } from "antd";
+import { Modal, Button, Space, Spin, Tooltip, Alert } from "antd";
 import {
   ReloadOutlined,
   CheckOutlined,
@@ -20,6 +22,7 @@ import {
 import { mfwProtocol } from "../../services/server";
 import { useCanvasViewport } from "../../hooks/useCanvasViewport";
 import { usePanelOccupancy } from "../../hooks/usePanelOccupancy";
+import { VirtualDisplaySelect, refreshAdbVirtualDisplays } from "../panels/main/connection/VirtualDisplaySelect";
 import styles from "@/styles/modals/ScreenshotModalBase.module.less";
 
 // 视口控制 Props
@@ -65,6 +68,7 @@ interface ScreenshotModalBaseProps {
   // 确认按钮
   confirmText?: string;
   confirmDisabled?: boolean;
+  confirmLoading?: boolean;
   onConfirm: () => void;
 
   // 额外按钮（渲染在确认按钮之前）
@@ -98,6 +102,7 @@ export const ScreenshotModalBase = memo(
     previewFooter,
         confirmText = "موافق",
     confirmDisabled = false,
+    confirmLoading = false,
     onConfirm,
     extraButtons,
     renderToolbar,
@@ -107,7 +112,14 @@ export const ScreenshotModalBase = memo(
     onImageLoaded,
     onReset,
   }: ScreenshotModalBaseProps) => {
-    const { connectionStatus, controllerId } = useMFWStore();
+    const {
+      connectionStatus,
+      controllerType,
+      controllerId,
+      selectedAdbVirtualDisplayId = null,
+      setAdbVirtualDisplayId,
+      adbVirtualDisplaysLoading = false,
+    } = useMFWStore();
     const { activate: openConnectionPanel } = usePanelOccupancy("connection");
     const resolutionMode = useConfigStore(
       (state) => state.configs.screenshotResolutionMode,
@@ -118,6 +130,8 @@ export const ScreenshotModalBase = memo(
     const expandWidth = useConfigStore((state) => state.configs.screenshotExpandWidth);
     const expandHeight = useConfigStore((state) => state.configs.screenshotExpandHeight);
     const [screenshot, setScreenshot] = useState<string | null>(null);
+    const [screenshotError, setScreenshotError] = useState<{ text: string; virtual: boolean } | null>(null);
+    const [imageSize, setImageSize] = useState<{ width: number; height: number } | null>(null);
     const [imageLoaded, setImageLoaded] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
 
@@ -125,8 +139,12 @@ export const ScreenshotModalBase = memo(
     const loadedImageRef = useRef<HTMLImageElement | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const requestAbortControllerRef = useRef<AbortController | null>(null);
+    const screenshotSourceRef = useRef<"device" | "virtual" | "upload">("device");
+    const selectedVirtualDisplayIdRef = useRef<string | null>(selectedAdbVirtualDisplayId);
+    selectedVirtualDisplayIdRef.current = selectedAdbVirtualDisplayId;
 
     const isConnected = connectionStatus === "connected" && !!controllerId;
+    const isConnectedAdb = isConnected && controllerType === "adb";
 
     // 使用视口控制 Hook
     const viewportProps = useCanvasViewport({ open, screenshot });
@@ -150,54 +168,116 @@ export const ScreenshotModalBase = memo(
     }, [onScreenshotChange, onImageLoaded, onReset]);
 
     // 请求截图
-    const requestScreenshot = useCallback(async () => {
-      if (connectionStatus !== "connected" || !controllerId) {
-        return;
-      }
+    const requestScreenshot = useCallback(
+      async (overrideVirtualDisplayId?: string | null) => {
+        if (connectionStatus !== "connected" || !controllerId) {
+          return;
+        }
 
+        const virtualDisplayId =
+          controllerType === "adb"
+            ? overrideVirtualDisplayId !== undefined
+              ? overrideVirtualDisplayId
+              : selectedVirtualDisplayIdRef.current
+            : null;
+        const usingVirtualDisplay = !!virtualDisplayId;
+
+        requestAbortControllerRef.current?.abort();
+        const abortController = new AbortController();
+        requestAbortControllerRef.current = abortController;
+        setIsLoading(true);
+        setScreenshotError(null);
+        try {
+          const result = await mfwProtocol.requestScreencap(
+            {
+              controller_id: controllerId,
+              ...getScreenshotResolutionParams({
+                screenshotResolutionMode: resolutionMode,
+                screenshotResolutionValue: resolutionValue,
+                screenshotExpandWidth: expandWidth,
+                screenshotExpandHeight: expandHeight,
+              }),
+              ...(virtualDisplayId ? { virtual_display_id: virtualDisplayId } : {}),
+            },
+            abortController.signal,
+          );
+          if (abortController.signal.aborted) return;
+
+          if (result.success && result.image) {
+            emitAchievementEvent("achievement:tool_screenshot_captured");
+            screenshotSourceRef.current = usingVirtualDisplay ? "virtual" : "device";
+            setScreenshot(result.image);
+            setScreenshotError(null);
+            setImageLoaded(false);
+            onScreenshotChangeRef.current?.(result.image, "device");
+          } else {
+            const errText = result.error || "截图失败";
+            setScreenshotError({ text: errText, virtual: usingVirtualDisplay });
+            message.error(errText);
+          }
+        } catch (error) {
+          if (!(error instanceof DOMException && error.name === "AbortError")) {
+            const errText = error instanceof Error ? error.message : "截图失败";
+            setScreenshotError({ text: errText, virtual: usingVirtualDisplay });
+            message.error(errText);
+          }
+        } finally {
+          if (requestAbortControllerRef.current === abortController) {
+            requestAbortControllerRef.current = null;
+            setIsLoading(false);
+          }
+        }
+      },
+      [
+        connectionStatus,
+        controllerType,
+        controllerId,
+        resolutionMode,
+        resolutionValue,
+        expandWidth,
+        expandHeight,
+      ],
+    );
+
+    const handleVirtualDisplayTargetChange = useCallback((nextDisplayId: string | null) => {
+      selectedVirtualDisplayIdRef.current = nextDisplayId;
+      void requestScreenshot(nextDisplayId);
+    }, [requestScreenshot]);
+
+    const applyUploadedImage = useCallback((dataUrl: string) => {
       requestAbortControllerRef.current?.abort();
-      const abortController = new AbortController();
-      requestAbortControllerRef.current = abortController;
-      setIsLoading(true);
-      try {
-        const result = await mfwProtocol.requestScreencap(
-          {
-            controller_id: controllerId,
-            ...getScreenshotResolutionParams({
-              screenshotResolutionMode: resolutionMode,
-              screenshotResolutionValue: resolutionValue,
-              screenshotExpandWidth: expandWidth,
-              screenshotExpandHeight: expandHeight,
-            }),
-          },
-          abortController.signal,
-        );
-        if (abortController.signal.aborted) return;
-
-        if (result.success && result.image) {
-          emitAchievementEvent("achievement:tool_screenshot_captured");
-          setScreenshot(result.image);
-          setImageLoaded(false);
-          onScreenshotChangeRef.current?.(result.image, "device");
-        } else {
-          message.error(result.error || "فشل التقاط الشاشة");
-        }
-      } catch (error) {
-        if (!(error instanceof DOMException && error.name === "AbortError")) {
-          message.error(error instanceof Error ? error.message : "فشل التقاط الشاشة");
-        }
-      } finally {
-        if (requestAbortControllerRef.current === abortController) {
-          requestAbortControllerRef.current = null;
-          setIsLoading(false);
-        }
-      }
-    }, [connectionStatus, controllerId, resolutionMode, resolutionValue, expandWidth, expandHeight]);
+screenshotSourceRef.current = "upload";
+      setScreenshot(dataUrl);
+      setScreenshotError(null);
+      setImageLoaded(false);
+      onScreenshotChangeRef.current?.(dataUrl, "upload");
+    }, []);
 
     // 上传本地图片作为底图
     const handleUploadClick = useCallback(() => {
+      if (desktopContext) {
+        void openFileWithPicker({
+          title: "选择本地图片",
+          filterName: "图片文件",
+          extensions: [".png", ".jpg", ".jpeg", ".bmp", ".webp"],
+        })
+          .then(async (result) => {
+            if (result.status !== "selected") return;
+            if (!result.file.mimeType.startsWith("image/")) {
+              message.warning("请选择图片文件");
+              return;
+            }
+            applyUploadedImage(await result.file.dataUrl());
+          })
+          .catch((error) => {
+            message.error(
+              error instanceof Error ? `图片读取失败：${error.message}` : "图片读取失败",
+            );
+          });
+        return;
+      }
       fileInputRef.current?.click();
-    }, []);
+    }, [applyUploadedImage]);
 
     const handleFileChange = useCallback(
       (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -214,17 +294,14 @@ export const ScreenshotModalBase = memo(
         requestAbortControllerRef.current?.abort();
         const reader = new FileReader();
         reader.onload = () => {
-          const dataUrl = reader.result as string;
-          setScreenshot(dataUrl);
-          setImageLoaded(false);
-          onScreenshotChangeRef.current?.(dataUrl, "upload");
+          applyUploadedImage(reader.result as string);
         };
         reader.onerror = () => {
           message.error("تعذر قراءة الصورة");
         };
         reader.readAsDataURL(file);
       },
-      [],
+      [applyUploadedImage],
     );
 
     // 每次打开时重新截图（已连接设备时自动截一张；未连接则等待上传）
@@ -233,6 +310,8 @@ export const ScreenshotModalBase = memo(
 
       // 清除旧截图
       setScreenshot(null);
+      setScreenshotError(null);
+      setImageSize(null);
       setImageLoaded(false);
       onScreenshotChangeRef.current?.(null);
       resetViewport();
@@ -255,6 +334,7 @@ export const ScreenshotModalBase = memo(
     useEffect(() => {
       if (!screenshot) {
         setImageLoaded(false);
+        setImageSize(null);
         loadedImageRef.current = null;
         return;
       }
@@ -263,9 +343,19 @@ export const ScreenshotModalBase = memo(
       img.onload = () => {
         // 存储到 ref 并触发重渲染
         loadedImageRef.current = img;
+        setImageSize({ width: img.naturalWidth, height: img.naturalHeight });
         setImageLoaded(true);
         // 通知子组件图片
         onImageLoadedRef.current?.(img);
+      };
+      img.onerror = () => {
+        loadedImageRef.current = null;
+        setImageLoaded(false);
+        setImageSize(null);
+        setScreenshotError({
+          text: "截图图像解码失败，请重新截图",
+          virtual: screenshotSourceRef.current === "virtual",
+        });
       };
       img.src = screenshot;
     }, [screenshot]);
@@ -275,11 +365,38 @@ export const ScreenshotModalBase = memo(
       requestAbortControllerRef.current?.abort();
       requestAbortControllerRef.current = null;
       setScreenshot(null);
+      setScreenshotError(null);
+      setImageSize(null);
       setIsLoading(false);
       resetViewport();
       onReset?.();
       onClose();
     }, [onClose, resetViewport, onReset]);
+
+    const renderVirtualDisplayRecovery = (primaryRefresh: boolean) => (
+      <Space
+        size={primaryRefresh ? 8 : 4}
+        style={primaryRefresh ? { marginTop: 12 } : undefined}
+      >
+        <Button
+          size="small"
+          type={primaryRefresh ? "primary" : "default"}
+          loading={adbVirtualDisplaysLoading}
+          onClick={() => controllerId && void refreshAdbVirtualDisplays(controllerId)}
+        >
+          刷新虚拟屏
+        </Button>
+        <Button
+          size="small"
+          onClick={() => {
+            setAdbVirtualDisplayId?.(null);
+            handleVirtualDisplayTargetChange(null);
+          }}
+        >
+          切回默认屏幕
+        </Button>
+      </Space>
+    );
 
     // Canvas 渲染 Props
     const canvasRenderProps: CanvasRenderProps | null = screenshot
@@ -344,6 +461,7 @@ export const ScreenshotModalBase = memo(
                   >
                     رفع صورة
                   </Button>
+                  {isConnectedAdb && <VirtualDisplaySelect compact onTargetChange={handleVirtualDisplayTargetChange} />}
                 </Space>
 
                 {/* 视图控制 */}
@@ -385,6 +503,16 @@ export const ScreenshotModalBase = memo(
                 )}
               </div>
 
+              {screenshot && screenshotError?.virtual && (
+                <Alert
+                  type="error"
+                  showIcon
+                  style={{ marginBottom: 8 }}
+                  title={screenshotError.text}
+                  action={renderVirtualDisplayRecovery(false)}
+                />
+              )}
+
               {/* 截图显示区 */}
               <div
                 ref={containerRef}
@@ -413,11 +541,15 @@ export const ScreenshotModalBase = memo(
                       textAlign: "center",
                     }}
                   >
-                    <span style={{ color: "#999" }}>
-                      {isConnected
-                        ? "بانتظار التقاط الشاشة..."
-                        : "الجهاز غير متصل، يرجى الضغط على «رفع صورة» بالأعلى لاختيار صورة محلية كخلفية"}
+<span style={{ color: screenshotError ? "#ff4d4f" : "#999", maxWidth: 520 }}>
+                      {screenshotError
+                        ? screenshotError.text
+                        : isConnected
+                          ? "بانتظار التقاط الشاشة..."
+                          : "الجهاز غير متصل، انقر «رفع صورة» أعلاه لاختيار صورة محلية كخلفية"}
                     </span>
+                    </span>
+                    {screenshotError?.virtual && renderVirtualDisplayRecovery(true)}
                     {!isConnected && (
                       <Button
                         type="link"
@@ -437,7 +569,8 @@ export const ScreenshotModalBase = memo(
               {screenshot && (
                 <div style={{ marginTop: 8, textAlign: "center" }}>
                   <span style={{ color: "#8c8c8c", fontSize: 12 }}>
-                    💡 تكبير/تصغير بعجلة الفأرة | اضغط مطولًا على المسافة أو الزر الأوسط للسحب
+💡 تكبير/تصغير بعجلة الفأرة | اضغط مطولًا على المسافة أو الزر الأوسط للسحب
+                    {imageSize ? ` | ${imageSize.width} × ${imageSize.height}` : ""}
                   </span>
                 </div>
               )}
@@ -499,7 +632,9 @@ export const ScreenshotModalBase = memo(
                   <Tooltip title={isConnected ? "" : "الجهاز غير متصل"}>
                     <Button
                       icon={<ReloadOutlined />}
-                      onClick={requestScreenshot}
+                      onClick={() => {
+                        void requestScreenshot();
+                      }}
                       disabled={isLoading || !isConnected}
                       size={boundedLayout ? undefined : "small"}
                     >
@@ -520,7 +655,8 @@ export const ScreenshotModalBase = memo(
                     type={boundedLayout ? "default" : "primary"}
                     icon={boundedLayout ? <CloseOutlined /> : <CheckOutlined />}
                     onClick={onConfirm}
-                    disabled={confirmDisabled}
+                    loading={confirmLoading}
+                    disabled={confirmDisabled || confirmLoading}
                     size={boundedLayout ? undefined : "small"}
                   >
                     {confirmText}

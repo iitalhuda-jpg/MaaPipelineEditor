@@ -1,4 +1,6 @@
 import { message, modal } from "@/utils/ui/antdAppApi";
+import { openFileWithPicker } from "@/utils/file/openFile";
+import { saveFileWithPicker } from "@/utils/file/saveFile";
 import { memo, useCallback, useState } from "react";
 import { App as AntdApp, Button } from "antd";
 import {
@@ -16,7 +18,7 @@ import BackendConfigPanel from "./BackendConfigPanel";
 import FieldSortModal from "../../modals/FieldSortModal";
 import { HANDLE_DIRECTION_OPTIONS } from "../../flow/nodes/constants";
 
-/**一键更改所有节点端点位置 */
+/**تطبيق فوري على مواضع جميع نقاط الربط للعقد */
 const ApplyToAllRenderer = memo(() => {
   const defaultHandleDirection = useConfigStore(
     (state) => state.configs.defaultHandleDirection,
@@ -39,11 +41,11 @@ const ApplyToAllRenderer = memo(() => {
     saveHistory(0, {
       category: "node",
       action: "update",
-      description: "تعيين مواضع نقاط الربط بالجملة",
+      description: "تعيين مواضع نقاط الربط دفعة واحدة",
       targetIds: newNodes.map((node) => node.id),
     });
     message.success(
-      `已将所有节点端点位置更改为「${
+      `تم تغيير مواضع جميع نقاط الربط إلى「${
         HANDLE_DIRECTION_OPTIONS.find((o) => o.value === defaultHandleDirection)
           ?.label
       }」`,
@@ -52,12 +54,12 @@ const ApplyToAllRenderer = memo(() => {
 
   return (
     <Button size="small" onClick={handleApplyToAll}>
-      应用到所有节点
+      تطبيق على جميع العقد
     </Button>
   );
 });
 
-/**字段排序配置 */
+/**إعداد ترتيب الحقول */
 const FieldSortRenderer = memo(() => {
   const setStatus = useConfigStore((state) => state.setStatus);
 
@@ -67,14 +69,14 @@ const FieldSortRenderer = memo(() => {
         size="small"
         onClick={() => setStatus("showFieldSortModal", true)}
       >
-        配置排序
+        ترتيب الحقول
       </Button>
       <FieldSortModal />
     </>
   );
 });
 
-/**测试 AI 配置和传输链路 */
+/**اختبار إعداد AI وسلسلة النقل */
 const TestConnectionRenderer = memo(() => {
   const [loading, setLoading] = useState(false);
   const { message: appMessage } = AntdApp.useApp();
@@ -85,11 +87,11 @@ const TestConnectionRenderer = memo(() => {
       const chat = new AIClient({
         systemPrompt: SYSTEM_PROMPTS.TEST_CONNECTION,
       });
-      const result = await chat.send("ردّ مباشرةً: تم الاتصال بخدمة الذكاء الاصطناعي بنجاح");
+      const result = await chat.send("ردّ مباشرةً: تم اتصال خدمة الذكاء الاصطناعي بنجاح");
       if (result.success) {
-        appMessage.success(`测试成功: ${result.content}`);
+        appMessage.success(`نجاح الاختبار: ${result.content}`);
       } else {
-        appMessage.error(`测试失败: ${result.error}`);
+        appMessage.error(`فشل الاختبار: ${result.error}`);
       }
     } catch (error) {
       appMessage.error(
@@ -102,19 +104,19 @@ const TestConnectionRenderer = memo(() => {
 
   return (
     <Button size="small" type="primary" loading={loading} onClick={handleTest}>
-      测试连接
+      اختبار الاتصال
     </Button>
   );
 });
 
-/**导出配置 */
+/**تصدير الإعدادات */
 const ExportConfigRenderer = memo(() => {
   const configs = useConfigStore((state) => state.configs);
   const exportTemplates = useCustomTemplateStore(
     (state) => state.exportTemplates,
   );
 
-  const handleExport = () => {
+  const handleExport = async () => {
     const exportableConfigs = getExportableConfigs(configs, []);
     const customTemplates = exportTemplates();
 
@@ -127,102 +129,110 @@ const ExportConfigRenderer = memo(() => {
     };
 
     const indent = useConfigStore.getState().configs.jsonIndent;
-    const blob = new Blob([JSON.stringify(exportData, null, indent)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `mpe-config-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    const jsonText = JSON.stringify(exportData, null, indent);
+    try {
+      const result = await saveFileWithPicker({
+        suggestedName: `mpe-config-${new Date().toISOString().slice(0, 10)}.json`,
+        title: "تصدير الإعدادات",
+        fileType: {
+          description: "ملف إعدادات JSON",
+          mimeType: "application/json",
+          extensions: [".json"],
+        },
+        getBlob: () => new Blob([jsonText], { type: "application/json" }),
+      });
+      if (result.status === "cancelled") return;
 
-    const templateCount = customTemplates.length;
-    const msg =
-      templateCount > 0
-        ? `配置导出成功（包含 ${templateCount} 个自定义模板）`
-        : "تم تصدير الإعدادات بنجاح";
-    message.success(msg);
+      const templateCount = customTemplates.length;
+      const msg =
+        templateCount > 0
+          ? `تم تصدير الإعدادات بنجاح (مع ${templateCount} قالبًا مخصصًا)`
+          : "تم تصدير الإعدادات بنجاح";
+      message.success(msg);
+    } catch (error) {
+      message.error(
+        `فشل تصدير الإعدادات: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
   };
 
   return (
     <Button size="small" onClick={handleExport}>
-      导出
+      تصدير
     </Button>
   );
 });
 
-/**导入配置 */
+/**استيراد الإعدادات */
 const ImportConfigRenderer = memo(() => {
   const replaceConfig = useConfigStore((state) => state.replaceConfig);
   const importTemplates = useCustomTemplateStore(
     (state) => state.importTemplates,
   );
 
-  const handleImport = () => {
-    const input = document.createElement("input");
-    input.type = "file";
-    input.accept = ".json";
-    input.onchange = async (e) => {
-      const file = (e.target as HTMLInputElement).files?.[0];
-      if (!file) return;
+  const handleImport = async () => {
+    try {
+      const result = await openFileWithPicker({
+        title: "استيراد الإعدادات",
+        filterName: "ملفات إعدادات JSON",
+        mimeType: "application/json",
+        extensions: [".json"],
+      });
+      if (result.status !== "selected") return;
 
-      try {
-        const text = await file.text();
-        const data = JSON.parse(text);
+      const text = await result.file.text();
+      const data = JSON.parse(text);
 
-        if (!data.configs || typeof data.configs !== "object") {
-          message.error("صيغة ملف الإعدادات غير صالحة");
-          return;
-        }
-
-        replaceConfig(data.configs);
-
-        // 成就数据合并导入，合并后回溯补发达标成就
-        if (data.achievements && typeof data.achievements === "object") {
-          const changed = useAchievementStore
-            .getState()
-            .importData(data.achievements);
-          if (changed) reevaluateAchievements();
-        }
-
-        let templateImportSuccess = false;
-        let templateCount = 0;
-        if (data.customTemplates && Array.isArray(data.customTemplates)) {
-          templateCount = data.customTemplates.length;
-          templateImportSuccess = importTemplates(data.customTemplates);
-        }
-
-        if (templateCount > 0 && templateImportSuccess) {
-          message.success(`配置导入成功（包含 ${templateCount} 个自定义模板）`);
-        } else if (templateCount > 0 && !templateImportSuccess) {
-          message.warning("تم استيراد الإعدادات بنجاح، لكن فشل استيراد القوالب المخصصة");
-        } else {
-          message.success("تم استيراد الإعدادات بنجاح");
-        }
-      } catch {
-        message.error("تعذر تحليل ملف الإعدادات");
+      if (!data.configs || typeof data.configs !== "object") {
+        message.error("صيغة ملف الإعدادات غير صالحة");
+        return;
       }
-    };
-    input.click();
+
+      replaceConfig(data.configs);
+
+      // دمج بيانات الإنجازات عند الاستيراد، ثم إعادة تقييم الإنجازات المكتملة
+      if (data.achievements && typeof data.achievements === "object") {
+        const changed = useAchievementStore
+          .getState()
+          .importData(data.achievements);
+        if (changed) reevaluateAchievements();
+      }
+
+      let templateImportSuccess = false;
+      let templateCount = 0;
+      if (data.customTemplates && Array.isArray(data.customTemplates)) {
+        templateCount = data.customTemplates.length;
+        templateImportSuccess = importTemplates(data.customTemplates);
+      }
+
+      if (templateCount > 0 && templateImportSuccess) {
+        message.success(`تم استيراد الإعدادات بنجاح (مع ${templateCount} قالبًا مخصصًا)`);
+      } else if (templateCount > 0 && !templateImportSuccess) {
+        message.warning("تم استيراد الإعدادات بنجاح، لكن فشل استيراد القوالب المخصصة");
+      } else {
+        message.success("تم استيراد الإعدادات بنجاح");
+      }
+    } catch {
+      message.error("تعذر تحليل ملف الإعدادات");
+    }
   };
 
   return (
     <Button size="small" onClick={handleImport}>
-      导入
+      استيراد
     </Button>
   );
 });
 
-/**重置默认值 */
+/**إعادة التعيين إلى الافتراضي */
 const ResetDefaultsRenderer = memo(() => {
   const resetAllConfigs = useConfigStore((state) => state.resetAllConfigs);
 
   const handleReset = () => {
     modal.confirm({
       title: "إعادة تعيين جميع الإعدادات",
-      content: "هل تريد استعادة جميع عناصر الإعدادات إلى قيمها الافتراضية؟ لا يمكن التراجع عن هذا الإجراء.",
-      okText: "تأكيد إعادة التعيين",
+      content: "هل تريد استعادة جميع عناصر الإعدادات إلى قيمها الافتراضية؟ هذه العملية غير قابلة للتراجع.",
+      okText: "تأكيد الإعادة تعيين",
       okType: "danger",
       cancelText: "إلغاء",
       onOk: () => {
@@ -234,12 +244,12 @@ const ResetDefaultsRenderer = memo(() => {
 
   return (
     <Button size="small" danger onClick={handleReset}>
-      重置默认值
+      إعادة التعيين إلى الافتراضي
     </Button>
   );
 });
 
-/**自定义渲染器注册表 */
+/**سجل مُرِّرز التخصيص */
 export const customRenderers: Record<string, React.FC> = {
   applyToAll: ApplyToAllRenderer,
   fieldSort: FieldSortRenderer,

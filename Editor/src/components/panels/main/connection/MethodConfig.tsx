@@ -1,11 +1,13 @@
-import { memo, useMemo } from "react";
-import { Alert, Select, Typography } from "antd";
+import { memo, useMemo, type ReactNode } from "react";
+import { Alert, Select, Tooltip, Typography, theme } from "antd";
 import type { AdbDevice, Win32Window } from "@/stores/connection/mfwStore";
+
+import type { ControllerTab } from "./connectionForm";
 
 const { Text } = Typography;
 
 interface MethodConfigProps {
-  activeTab: "ios" | "adb" | "win32" | "playcover" | "gamepad" | "linux" | "macos";
+  activeTab: ControllerTab;
   selectedAdbDevice: AdbDevice | null;
   selectedWin32Window: Win32Window | null;
   adbDevices: AdbDevice[];
@@ -34,6 +36,7 @@ export const MethodConfig = memo(
     onInputChange,
     isAdbManualMode = false,
   }: MethodConfigProps) => {
+    const { token } = theme.useToken();
     const usesInterception =
       activeTab === "win32" && customInput === "Interception";
 
@@ -115,41 +118,50 @@ export const MethodConfig = memo(
       allMethods,
     ]);
 
-    // PlayCover、Gamepad、Linux 和 macOS 不显示方法配置
-    if (
-      activeTab === "ios" ||
-      activeTab === "playcover" ||
-      activeTab === "gamepad" ||
-      activeTab === "linux" ||
-      activeTab === "macos"
-    ) {
+    // 仅 ADB 与 Win32 显示方法配置区
+    if (activeTab !== "adb" && activeTab !== "win32") {
       return null;
     }
+
+    const renderMaxTagPlaceholder = (omittedValues: Array<{ label?: ReactNode; value?: string | number }>) => (
+      <Tooltip
+        title={omittedValues
+          .map((item) => String(item.label ?? item.value ?? ""))
+          .filter(Boolean)
+          .join("、")}
+      >
+        <span>+{omittedValues.length}</span>
+      </Tooltip>
+    );
 
     return (
       <div
         style={{
-          padding: "16px 24px",
-          backgroundColor: "#fafafa",
-          borderBottom: "1px solid #f0f0f0",
+          padding: "10px 12px",
+          backgroundColor: token.colorFillAlter,
+          border: `1px solid ${token.colorBorderSecondary}`,
+          borderRadius: 8,
         }}
       >
-        <div style={{ display: "flex", gap: 12 }}>
-          <div style={{ flex: 1 }}>
+        <div style={{ display: "flex", gap: 10 }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
             <Text
               type="secondary"
               style={{
                 fontSize: 12,
-                marginBottom: 6,
+                marginBottom: 4,
                 display: "block",
               }}
             >
-              طريقة الالتقاط {activeTab === "adb" && "(يمكن اختيار أكثر من واحدة)"}
+طريقة التقاط الشاشة {activeTab === "adb" && "(يمكن اختيار أكثر من واحدة)"}
             </Text>
             <Select
               mode={activeTab === "adb" ? "multiple" : undefined}
+              maxTagCount={activeTab === "adb" ? "responsive" : undefined}
+              maxTagPlaceholder={activeTab === "adb" ? renderMaxTagPlaceholder : undefined}
               placeholder="اختيار تلقائي"
               allowClear
+              popupMatchSelectWidth={false}
               value={customScreencap}
               onChange={onScreencapChange}
               style={{ width: "100%" }}
@@ -166,21 +178,24 @@ export const MethodConfig = memo(
               }
             />
           </div>
-          <div style={{ flex: 1 }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
             <Text
               type="secondary"
               style={{
                 fontSize: 12,
-                marginBottom: 6,
+                marginBottom: 4,
                 display: "block",
               }}
             >
-              طريقة الإدخال {activeTab === "adb" && "(يمكن اختيار أكثر من واحدة)"}
+طريقة الإدخال {activeTab === "adb" && "(يمكن اختيار أكثر من واحدة)"}
             </Text>
             <Select
               mode={activeTab === "adb" ? "multiple" : undefined}
+              maxTagCount={activeTab === "adb" ? "responsive" : undefined}
+              maxTagPlaceholder={activeTab === "adb" ? renderMaxTagPlaceholder : undefined}
               placeholder="اختيار تلقائي"
               allowClear
+              popupMatchSelectWidth={false}
               value={customInput}
               onChange={onInputChange}
               style={{ width: "100%" }}
@@ -198,19 +213,40 @@ export const MethodConfig = memo(
             />
           </div>
         </div>
-        {activeTab === "win32" && <div style={{ marginTop: 12 }}>
-          <Text type="secondary">طريقة إدخال لوحة المفاتيح</Text>
-          <Select aria-label="طريقة إدخال لوحة المفاتيح" style={{ width: "100%" }} value={customKeyboard} onChange={onKeyboardChange}
-            options={selectedDeviceMethods.input.filter((name) => name !== "AnchoredTouch").map((name) => ({ value: name, label: name }))} />
-          {customInput === "AnchoredTouch" && <Alert type="info" showIcon title="يدعم AnchoredTouch النقر والسحب فقط، ولا يدعم عجلة الفأرة. يتطلب Windows 10 الإصدار 1809 أو أحدث؛ وقد يومض الإطار قليلًا عند تغطية النافذة المستهدفة." />}
-        </div>}
+{activeTab === "win32" && (
+          <div style={{ marginTop: 10 }}>
+            <Text
+              type="secondary"
+              style={{ fontSize: 12, marginBottom: 4, display: "block" }}
+            >
+              طريقة إدخال لوحة المفاتيح
+            </Text>
+            <Select
+              aria-label="طريقة إدخال لوحة المفاتيح"
+              style={{ width: "100%" }}
+              value={customKeyboard}
+              onChange={onKeyboardChange}
+              options={selectedDeviceMethods.input
+                .filter((name) => name !== "AnchoredTouch")
+                .map((name) => ({ value: name, label: name }))}
+            />
+            {customInput === "AnchoredTouch" && (
+              <Alert
+                type="info"
+                showIcon
+                style={{ marginTop: 8 }}
+                title="يدعم AnchoredTouch النقر والسحب فقط، ولا يدعم عجلة الفأرة. يتطلب Windows 10 الإصدار 1809 أو أحدث؛ وقد يومض الإطار قليلًا عند تغطية النافذة المستهدفة."
+              />
+            )}
+          </div>
+        )}
         {usesInterception && (
           <Alert
             type="warning"
             showIcon
-            title="متطلبات تعريف Interception"
+title="متطلبات تعريف Interception"
             description="يلزم تثبيت تعريف Interception، وتشغيله بصلاحيات لا تقل عن صلاحيات البرنامج المستهدف. تُرسل عمليات الفأرة والمفاتيح عبر التعريف، بينما يبقى إدخال النص عبر إدخال Unicode الخاص بالنظام."
-            style={{ marginTop: 12 }}
+            style={{ marginTop: 10 }}
           />
         )}
       </div>

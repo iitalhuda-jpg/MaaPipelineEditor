@@ -32,13 +32,20 @@ import { ProjectInterfaceAgentSection } from "./ProjectInterfaceAgentSection";
 
 const { Text } = Typography;
 
+type BooleanArtifactPolicyKey =
+  | "includeRawImage"
+  | "includeDrawImage"
+  | "includeActionDetail"
+  | "captureConfig";
+
 const artifactPolicyOptions: Array<{
-  value: keyof DebugArtifactPolicy;
+  value: BooleanArtifactPolicyKey;
   label: string;
 }> = [
   { value: "includeRawImage", label: "الصورة الأصلية (Raw Image)" },
   { value: "includeDrawImage", label: "صورة الرسم (Draw Image)" },
   { value: "includeActionDetail", label: "تفاصيل الإجراء (Action Detail)" },
+  { value: "captureConfig", label: "إعدادات الالتقاط الفعالة (CaptureConfig)" },
 ];
 
 export function SetupPanel({
