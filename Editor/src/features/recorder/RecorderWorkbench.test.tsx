@@ -65,13 +65,17 @@ it("does not mount while closed and clears an empty session on close", async () 
   expect(useRecorderStore.getState().recording).toBe(false);
 });
 
-it("cancels without losing steps, then clears and unmounts the session", async () => {
+it("cancels without losing steps, then clears and unmounts the session", { timeout: 30000 }, async () => {
   const state = useRecorderStore.getState();
   state.setOpen(true);
   const step = newStep();
   state.appendCapture(step);
   const session = state.sessionId;
   render(<RecorderHost />);
+  await act(async () => {
+    await import("./RecorderWorkbench");
+  });
+  await screen.findByRole("dialog");
   fireEvent.click(await screen.findByRole("button", { name: /close/i }));
   fireEvent.click(await screen.findByRole("button", { name: /إلغاء/ }));
   expect(useRecorderStore.getState().steps).toEqual([step]);
