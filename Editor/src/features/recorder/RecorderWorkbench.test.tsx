@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { newStep } from "./types";
 import { RecorderHost } from "./RecorderHost";
 import { useRecorderStore } from "./store";
@@ -11,6 +11,10 @@ beforeEach(() => {
 });
 
 const io = vi.hoisted(() => ({ generate: vi.fn(), unmount: vi.fn() }));
+beforeAll(async () => {
+  // Preload the lazy workbench so RecorderHost never suspends on first mount.
+  await import("./RecorderWorkbench");
+});
 vi.mock("./useRecorderLive", async () => {
   const { useEffect } = await import("react");
   return { useRecorderLive: () => {
